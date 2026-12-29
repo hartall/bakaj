@@ -99,7 +99,7 @@ def sprawdz_dyski(lista):
     with blok:
         u, sa = ustawienia['dysk'], set()
         for d in lista:
-            if d['wolne'] is None or not d['razem']:
+            if d['wolne'] is None or not d['razem'] or d['nazwa'].startswith('bakaj-'):  # odblokowany BitLocker jest tylko do odczytu
                 continue
             k, p = 'dysk:' + d['nazwa'], round(100 * (1 - d['wolne'] / d['razem']), 1)
             sa.add(k)

@@ -6,10 +6,12 @@ Zasady, ktorych panel nie moze obejsc:
 - dysk jest rozpoznawany po sciezce, numerze seryjnym i rozmiarze, a partycja po poczatku i rozmiarze. Gdy cos sie nie zgadza, nic nie robi,
 - stale podlaczenie dopisuje do /etc/fstab jeden wiersz ze znacznikiem x-bakaj i tylko takie wiersze umie usunac. Folder zawsze lezy w /mnt.
   Gdy cokolwiek sie nie uda, wraca poprzedni fstab,
+- zmniejszanie i rozszerzanie: najpierw kontrola systemu plikow i zakresu. Przy zmniejszaniu maleje system plikow, a dopiero potem partycja,
+  przy rozszerzaniu odwrotnie, wiec przerwanie w polowie nie obcina danych,
 - skan i test predkosci nie zmieniaja danych. Test zapisu tworzy plik tymczasowy, ktory zaraz kasuje.
 Skan i test koncza sie, gdy panel zamknie wejscie.
 """
-import fcntl, json, mmap, os, re, select, shutil, subprocess, sys, time
+import fcntl, glob, json, mmap, os, re, select, shutil, subprocess, sys, time
 
 SRODOWISKO = {'PATH': '/usr/sbin:/usr/bin:/sbin:/bin', 'LC_ALL': 'C.UTF-8'}
 BLOKADA = '/run/panel-dyski.lock'
@@ -24,6 +26,8 @@ KOLUMNY = 'NAME,PATH,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTUUID,PARTLABEL,MOUNTPOINTS,
 LINUKS, WINDOWS = '0FC63DAF-8483-4772-8E79-3D69D8477DE4', 'EBD0A0A2-B9E5-4433-87C0-68B6B72699C7'
 SYSTEMY = {'ext4': (16, LINUKS, '83'), 'ntfs': (32, WINDOWS, '7'), 'exfat': (11, WINDOWS, '7'), 'vfat': (11, WINDOWS, 'c')}
 TABELE = {'gpt': 'gpt', 'dos': 'dos'}
+JEDNOSTKI = {'ext4': (1024, 2048, 4096), 'ntfs': (4096, 8192, 16384, 32768, 65536), 'exfat': (4096, 32768, 131072, 524288), 'vfat': (4096, 8192, 16384, 32768)}
+DZIEN = 86400
 
 
 class Blad(Exception):
@@ -153,10 +157,23 @@ def typ(d, fs):
     return SYSTEMY[fs][1 if d.get('pttype') == 'gpt' else 2]
 
 
-def formatuj(p, fs, e):
+def opcje(op):
+    """Jednostka alokacji (0: domyslna) i pelne formatowanie z kontrola nosnika."""
+    j = op.get('jednostka') or 0
+    if j and j not in JEDNOSTKI[op['fs']]:
+        raise Blad('Nieobsługiwany rozmiar jednostki alokacji.')
+    return j, op.get('pelne') is True
+
+
+def formatuj(p, fs, e, j=0, pelne=False, sektor=512):
     uruchom('wipefs', '-a', '--', p)
-    uruchom(*{'ext4': ('mkfs.ext4', '-q', '-F', '-E', 'root_owner=' + WLASCICIEL, '-L', e), 'ntfs': ('mkfs.ntfs', '-Q', '-F', '-L', e),
-              'exfat': ('mkfs.exfat', '-L', e), 'vfat': ('mkfs.vfat', '-F', '32', '-n', e or 'NO NAME')}[fs], p)
+    baza = {'ext4': ('mkfs.ext4', '-q', '-F', '-E', 'root_owner=' + WLASCICIEL, '-L', e), 'ntfs': ('mkfs.ntfs', *(() if pelne else ('-Q',)), '-F', '-L', e),
+            'exfat': ('mkfs.exfat', '-L', e), 'vfat': ('mkfs.vfat', '-F', '32', '-n', e or 'NO NAME')}[fs]
+    if j:
+        baza += {'ext4': ('-b', str(j)), 'ntfs': ('-c', str(j)), 'exfat': ('-c', str(j)), 'vfat': ('-s', str(max(1, j // sektor)))}[fs]
+    if pelne:
+        baza += {'ext4': ('-c',), 'ntfs': (), 'exfat': ('-f',), 'vfat': ('-c',)}[fs]
+    uruchom(*baza, p, timeout=2 * DZIEN if pelne else 900)
     uruchom('udevadm', 'settle', '--timeout=20', wolno=True)
 
 
@@ -173,11 +190,12 @@ def czekaj(o, start):
 
 def op_formatuj(o, op):
     d, e = do_zmiany(o), etykieta(op)
+    o_ = opcje(op)
     c = partycja(d, op)
     odlacz(*czesci(d))
     if d.get('pttype') in TABELE:
         uruchom('sfdisk', '-q', '--part-type', d['path'], str(c['partn']), typ(d, op['fs']))
-    formatuj(czekaj(o, c['start'] * 512), op['fs'], e)
+    formatuj(czekaj(o, c['start'] * 512), op['fs'], e, *o_, d['log-sec'])
 
 
 def op_usun(o, op):
@@ -191,6 +209,7 @@ def op_usun(o, op):
 
 def op_utworz(o, op):
     d, e = do_zmiany(o), etykieta(op)
+    o_ = opcje(op)
     start, ile, sektor, l = liczba(op.get('start')), liczba(op.get('rozmiar')), d['log-sec'], czesci(d)
     if d.get('pttype') not in TABELE:
         raise Blad('Ten dysk nie ma tabeli partycji. Użyj „Formatuj cały dysk”.')
@@ -206,11 +225,12 @@ def op_utworz(o, op):
     odlacz(*l)
     uruchom('sfdisk', '-q', '--append', '--wipe-partitions', 'always', d['path'],
             wejscie='start=%d, size=%d, type=%s\n' % (start // sektor, ile // sektor, typ(d, op['fs'])))
-    formatuj(czekaj(o, start), op['fs'], e)
+    formatuj(czekaj(o, start), op['fs'], e, *o_, sektor)
 
 
 def op_dysk(o, op):
     d, e, tabela = do_zmiany(o), etykieta(op), op.get('tabela')
+    o_ = opcje(op)
     if tabela not in TABELE:
         raise Blad('Nieobsługiwana tabela partycji.')
     if tabela == 'dos' and d['size'] // d['log-sec'] > 2 ** 32 - 1:
@@ -221,7 +241,162 @@ def op_dysk(o, op):
     uruchom('wipefs', '-a', '--', d['path'])
     uruchom('sfdisk', '-q', '--wipe', 'always', '--wipe-partitions', 'always', d['path'],
             wejscie='label: %s\nstart=%d, type=%s\n' % (tabela, MB // d['log-sec'], SYSTEMY[op['fs']][1 if tabela == 'gpt' else 2]))
-    formatuj(czekaj(o, None), op['fs'], e)
+    formatuj(czekaj(o, None), op['fs'], e, *o_, d['log-sec'])
+
+
+def op_tabela(o, op):
+    """Pusta tabela partycji: inicjowanie nowego dysku albo zamiana GPT i MBR, gdy nie ma na nim partycji."""
+    d, tabela = do_zmiany(o), op.get('tabela')
+    if tabela not in TABELE:
+        raise Blad('Nieobsługiwana tabela partycji.')
+    if czesci(d):
+        raise Blad('Na tym dysku są partycje. Najpierw je usuń.')
+    if tabela == 'dos' and d['size'] // d['log-sec'] > 2 ** 32 - 1:
+        raise Blad('Tabela MBR obsługuje tylko 2 TB. Użyj GPT.')
+    odlacz(d)
+    uruchom('wipefs', '-a', '--', d['path'])
+    uruchom('sfdisk', '-q', '--wipe', 'always', d['path'], wejscie='label: %s\n' % tabela)
+    uruchom('udevadm', 'settle', '--timeout=20', wolno=True)
+
+
+# ---------- zmniejszanie i rozszerzanie ----------
+def kod(*a, wejscie='', timeout=DZIEN):
+    """(kod wyjscia, wszystko, co program napisal)."""
+    try:
+        r = subprocess.run(a, input=wejscie, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, errors='replace', timeout=timeout, env=SRODOWISKO, cwd='/')
+    except subprocess.TimeoutExpired:
+        raise Blad('Polecenie „%s” trwało zbyt długo.' % a[0])
+    except OSError:
+        raise Blad('Na Raspberry Pi brakuje programu „%s”.' % a[0])
+    return r.returncode, r.stdout
+
+
+def zakres(d, c):
+    """(najmniejszy, najwiekszy) rozmiar partycji w bajtach. Partycja musi byc odlaczona."""
+    fs = c.get('fstype')
+    if fs not in ('ext4', 'ntfs'):
+        raise Blad('Rozmiar można zmieniać tylko partycjom ext4 i NTFS. Dla innych nie ma na Raspberry Pi bezpiecznego narzędzia.')
+    if d.get('pttype') not in TABELE:
+        raise Blad('Ten dysk nie ma tabeli partycji. Użyj „Formatuj cały dysk”.')
+    if any((x.get('parttype') or '') in ('0x5', '0xf', '0x85') for x in czesci(d)):
+        raise Blad('Na dysku jest partycja rozszerzona. Takiego układu panel nie zmienia.')
+    start, rozmiar = c['start'] * 512, c['size']
+    koniec = min([x['start'] * 512 for x in czesci(d) if x['start'] > c['start']] + [d['size'] - MB])
+    if d['pttype'] == 'dos':
+        koniec = min(koniec, (2 ** 32 - 1) * d['log-sec'])
+    najwiekszy = rozmiar + max(0, koniec - start - rozmiar) // MB * MB
+    if fs == 'ext4':
+        n, t = kod('resize2fs', '-P', c['path'], timeout=300)
+        m, b = re.search(r'minimum size[^:]*: (\d+)', t), re.search(r'Block size:\s+(\d+)', uruchom('tune2fs', '-l', c['path']))
+        if n or not m or not b:
+            raise Blad('Nie udało się obliczyć możliwego rozmiaru. Najpierw sprawdź system plików tej partycji.')
+        najmniejszy = int(m[1]) * int(b[1])
+    else:
+        n, t = kod('ntfsresize', '--info', '--no-progress-bar', c['path'], timeout=1800)
+        m = re.search(r'resize at (\d+) bytes', t)
+        if n or not m:
+            raise Blad('Ta partycja NTFS nie została poprawnie zamknięta w Windows albo ma błędy. Podłącz ją do komputera z Windows, sprawdź dysk (chkdsk) i wyłącz system poleceniem „Zamknij”.')
+        najmniejszy = int(m[1])
+    najmniejszy = -(-(najmniejszy + max(64 * MB, najmniejszy // 50)) // MB) * MB  # zapas, bo to szacunek
+    return min(najmniejszy, rozmiar), najwiekszy
+
+
+def policz_zakres(o, op):
+    d = do_zmiany(o)
+    c = partycja(d, op)
+    odlacz(c)
+    a, b = zakres(d, c)
+    return {'ok': 'Gotowe.', 'min': a, 'max': b}
+
+
+def zmien_koniec(o, d, c, nowy):
+    """Zmienia tylko rozmiar partycji i czeka, az system go zobaczy."""
+    uruchom('sfdisk', '-q', '-N', str(c['partn']), d['path'], wejscie='size=%d\n' % (nowy // d['log-sec']))
+    for _ in range(20):
+        uruchom('udevadm', 'settle', '--timeout=20', wolno=True)
+        for x in czesci(dysk(o)):
+            if x['start'] == c['start'] and x['size'] == nowy:
+                return
+        time.sleep(.5)
+    raise Blad('System nie potwierdził nowego rozmiaru partycji. Odłącz i podłącz dysk, a potem odśwież listę.')
+
+
+def op_rozmiar(o, op):
+    d, nowy = do_zmiany(o), liczba(op.get('nowy'))
+    c = partycja(d, op)
+    odlacz(*czesci(d))
+    a, b = zakres(d, c)
+    if nowy % MB and nowy != b or not a <= nowy <= b or abs(nowy - c['size']) < MB:
+        raise Blad('Nieprawidłowy rozmiar partycji.')
+    p, mniejszy = c['path'], nowy < c['size']
+    if c['fstype'] == 'ext4':
+        if kod('e2fsck', '-f', '-p', p)[0] > 1:
+            raise Blad('Ta partycja ma błędy. Najpierw użyj „Sprawdź system plików” i napraw je. Nic nie zmieniono.')
+        if mniejszy:
+            uruchom('resize2fs', p, '%dK' % ((nowy - MB) // 1024), timeout=DZIEN)
+        zmien_koniec(o, d, c, nowy)
+        uruchom('resize2fs', p, timeout=DZIEN)
+        return
+    zgoda = {'wejscie': 'y\n', 'timeout': DZIEN}  # ntfsresize pyta o potwierdzenie; bez --force odmawia, gdy partycja ma bledy
+    if mniejszy:
+        uruchom('ntfsresize', '--no-action', '--no-progress-bar', '--size', str(nowy - MB), p, **zgoda)
+        uruchom('ntfsresize', '--no-progress-bar', '--size', str(nowy - MB), p, **zgoda)
+        zmien_koniec(o, d, c, nowy)
+    else:
+        zmien_koniec(o, d, c, nowy)
+        uruchom('ntfsresize', '--no-progress-bar', p, **zgoda)
+
+
+# ---------- sprawdzanie systemu plikow ----------
+def sprawdz(o, op):
+    """Samo skanowanie niczego nie zapisuje; naprawa jest osobno i nie dziala na dyskach chronionych."""
+    naprawa = op.get('napraw') is True
+    d = do_zmiany(o) if naprawa else dysk(o)
+    rodzaj, c = ochrona(d), partycja(d, op)
+    fs = c.get('fstype')
+    if rodzaj == 'system':
+        raise Blad('To partycja działającego systemu. Raspberry Pi sprawdza ją samo przy uruchamianiu.')
+    if rodzaj and punkty(c):
+        raise Blad('Ta partycja jest teraz podłączona na stałe, a sprawdzać można tylko odłączoną. Nic nie zmieniono.')
+    if fs not in SYSTEMY:
+        raise Blad('Tego systemu plików nie można tu sprawdzić.')
+    odlacz(c)
+    n, t = kod(*{'ext4': ('e2fsck', '-f', '-y' if naprawa else '-n'), 'ntfs': ('ntfsfix',) if naprawa else ('ntfsfix', '-n'), 'exfat': ('fsck.exfat', '-y' if naprawa else '-n'),
+                 'vfat': ('fsck.vfat', '-a' if naprawa else '-n')}[fs], c['path'])
+    if fs == 'ext4':
+        w = 'blad' if n >= 8 else 'bledy' if n & 4 else 'naprawione' if n else 'czysty'
+    elif fs == 'exfat':
+        w = {0: 'czysty', 1: 'naprawione', 4: 'bledy'}.get(n, 'blad')
+    elif fs == 'vfat':
+        w = {0: 'czysty', 1: 'naprawione' if naprawa else 'bledy'}.get(n, 'blad')
+    else:
+        w = 'bledy' if n else 'naprawione' if naprawa else 'czysty'
+    return {'ok': 'Gotowe.', 'wynik': w, 'szczegoly': [l.rstrip()[-200:] for l in re.split(r'[\r\n]+', t) if l.strip()][-12:]}
+
+
+# ---------- skanowanie i odlaczanie dyskow ----------
+def skanuj():
+    for p in glob.glob('/sys/class/scsi_host/host*/scan'):
+        try:
+            with open(p, 'w') as f:
+                f.write('- - -')
+        except OSError:
+            pass
+    uruchom('udevadm', 'settle', '--timeout=10', wolno=True)
+    return {'ok': 'Dyski przeskanowane.'}
+
+
+def wyjmij(o):
+    """Zapisuje dane, odlacza partycje i wylacza dysk w systemie. Wraca po ponownym skanowaniu albo podlaczeniu kabla."""
+    d = do_zmiany(o)
+    if not re.fullmatch(r'/dev/sd[a-z]{1,2}', d['path']):
+        raise Blad('Tego dysku nie można wyłączyć z panelu.')
+    odlacz(d, *czesci(d))
+    os.sync()
+    uruchom('blockdev', '--flushbufs', d['path'])
+    with open('/sys/block/%s/device/delete' % d['name'], 'w') as f:
+        f.write('1')
+    return {'ok': 'Dysk jest wyłączony. Możesz go odpiąć.'}
 
 
 def op_etykieta(o, op):
@@ -326,7 +501,23 @@ def op_odlacz(o, op):
         os.rmdir(folder)
 
 
-OPERACJE = {'podlacz': op_podlacz, 'odlacz': op_odlacz, 'formatuj': op_formatuj, 'usun': op_usun, 'utworz': op_utworz, 'dysk': op_dysk, 'etykieta': op_etykieta}
+def op_folder(o, op):
+    """Zmiana folderu podlaczenia. Gdy nowy sie nie uda, wraca poprzedni."""
+    c = partycja(dysk(o), op)
+    stary = [f for w, f in nasze().items() if w in zrodla(c)]
+    if len(stary) != 1:
+        raise Blad('Ta partycja nie została podłączona z panelu, więc nie można jej tu odłączyć.')
+    if op.get('nazwa') == os.path.basename(stary[0]):
+        raise Blad('Partycja jest już w tym folderze.')
+    op_odlacz(o, op)
+    try:
+        op_podlacz(o, op)
+    except Blad:
+        op_podlacz(o, dict(op, nazwa=os.path.basename(stary[0])))
+        raise
+
+
+OPERACJE = {'folder': op_folder, 'tabela': op_tabela, 'rozmiar': op_rozmiar, 'podlacz': op_podlacz, 'odlacz': op_odlacz, 'formatuj': op_formatuj, 'usun': op_usun, 'utworz': op_utworz, 'dysk': op_dysk, 'etykieta': op_etykieta}
 
 
 # ---------- S.M.A.R.T. ----------
@@ -460,6 +651,13 @@ def main(d):
                 raise Blad('Nieznana czynność.')
             OPERACJE[op['typ']](d.get('dysk'), op)
             return {'ok': 'Gotowe.'}
+        if a == 'skanuj':
+            return skanuj()
+        if a == 'wyjmij':
+            return wyjmij(d.get('dysk'))
+        if a in ('zakres', 'sprawdz'):
+            op = d.get('op') if isinstance(d.get('op'), dict) else {}
+            return (policz_zakres if a == 'zakres' else sprawdz)(d.get('dysk'), op)
         if a in ('skan', 'predkosc', 'smart-test'):
             return {'skan': skan, 'predkosc': predkosc, 'smart-test': smart_test}[a](d.get('dysk'))
     raise Blad('Nieznana czynność.')

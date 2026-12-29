@@ -69,6 +69,8 @@ def miejsca():
     wynik = []
     for d in dyski.lista():
         for c in d['czesci']:
+            if c.get('szyfr'):  # BitLocker otwarty na chwile i tylko do odczytu
+                continue
             m = c.get('punkt') or ''
             if m != '/' and not re.match(r'/(mnt|media|srv)/', m):
                 continue

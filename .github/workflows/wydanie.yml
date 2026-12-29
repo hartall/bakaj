@@ -1,0 +1,16 @@
+# Nowy znacznik vX.Y.Z tworzy osobne wydanie z paczka i opisem zmian. Istniejacego wydania nie nadpisuje.
+name: Wydanie
+on:
+  push:
+    tags: ['v*.*.*']
+permissions:
+  contents: write
+jobs:
+  wydanie:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/wydanie.py "$GITHUB_REF_NAME"
+      - run: gh release create "$GITHUB_REF_NAME" dist/bakaj-*.tar.gz --verify-tag --title "BAKAJ ${GITHUB_REF_NAME#v}" --notes-file dist/opis.md
+        env:
+          GH_TOKEN: ${{ github.token }}

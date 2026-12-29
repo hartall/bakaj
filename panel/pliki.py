@@ -30,9 +30,11 @@ def podlaczone():
     proste, wynik = {x['nazwa']: x for x in narzedzia.dyski()}, []
     for d in dyski.lista():
         cz = [{'opis': 'System' if c['punkt'] == '/' else 'Rozruch' if c['punkt'].startswith('/boot') else '', 'nazwa': c['etykieta'] or c['urzadzenie'], 'fs': c['fs'],
-               'rozmiar': c['rozmiar'], 'uzyte': c['uzyte'], 'sciezka': c['punkt']}
-              for c in d['czesci'] if not c['wolne'] and c['fs'] and c['fs'] != 'swap' and (c['punkt'] or not c['rozruch'])]
+               'rozmiar': c['rozmiar'], 'uzyte': c['uzyte'], 'sciezka': c['punkt'], 'start': c['start'], 'szyfr': c['szyfr']}
+              for c in d['czesci'] if not c['wolne'] and (c['fs'] or c['szyfr']) and c['fs'] != 'swap' and (c['punkt'] or not c['rozruch'])]
         x = proste.get(os.path.basename(d['sciezka']))
+        if not cz and d['szyfr']:  # caly dysk zaszyfrowany, bez partycji
+            cz = [{'opis': '', 'nazwa': d['model'], 'fs': d['fs'], 'rozmiar': d['rozmiar'], 'uzyte': None, 'sciezka': d['punkt'], 'start': 0, 'szyfr': d['szyfr']}]
         if not cz and x:  # pendrive bez tabeli partycji
             cz = [{'opis': '', 'nazwa': x['nazwa'], 'fs': x['system'], 'rozmiar': x['razem'], 'uzyte': x.get('uzyte'), 'sciezka': x['gdzie'] or ''}]
         wynik.append({'model': d['model'], 'rodzaj': d['rodzaj'], 'rozmiar': d['rozmiar'], 'dysk': {k: d[k] for k in ('sciezka', 'serial', 'rozmiar')}, 'czesci': cz})

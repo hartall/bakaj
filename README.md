@@ -92,7 +92,9 @@ Kolejne dyski i foldery dodasz później w panelu: **Disk Manager** oraz **Folde
 
 ## Aktualizacja, naprawa i usunięcie
 
-Uruchom to samo polecenie jeszcze raz i wybierz czynność z menu. Filmy, konta i ustawienia zostają.
+Nową wersję wgrasz w panelu: **Ustawienia → Aktualizacja systemu → Sprawdź aktualizację**. Lista zmian jest też w [wydaniach](https://github.com/hartall/bakaj/releases).
+
+Żeby naprawić albo usunąć BAKAJ, uruchom jeszcze raz to samo polecenie co przy instalacji i wybierz czynność z menu. Filmy, konta i ustawienia zostają.
 
 ## Gdy coś nie działa
 

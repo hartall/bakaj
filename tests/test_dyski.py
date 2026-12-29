@@ -10,7 +10,7 @@ with mock.patch('threading.Thread.start'):  # narzedzia.py przy wczytaniu zaczyn
     import dyski
 from bakaj.core.bledy import Blad
 
-_l = importlib.machinery.SourceFileLoader('dyski_root', os.path.join(KORZEN, 'panel', 'nosniki-root.py'))
+_l = importlib.machinery.SourceFileLoader('dyski_root', os.path.join(KORZEN, 'panel', 'partycje-root.py'))
 sys.dont_write_bytecode = True
 root = importlib.util.module_from_spec(importlib.util.spec_from_loader('dyski_root', _l))
 _l.exec_module(root)
@@ -50,7 +50,7 @@ class Podstawa(unittest.TestCase):
         fstab = os.path.join(t, 'fstab')
         with open(fstab, 'w') as f:
             f.write(FSTAB)
-        for m in (mock.patch.object(root, 'FSTAB', fstab), mock.patch.object(dyski, 'FSTAB', fstab), mock.patch.object(root, 'uruchom', self.uruchom),
+        for m in (mock.patch.object(root, 'FSTAB', fstab), mock.patch.object(dyski, 'FSTAB', fstab), mock.patch.object(dyski, 'DZIENNIK', os.path.join(t, 'dziennik.json')), mock.patch.object(root, 'uruchom', self.uruchom),
                   mock.patch.object(dyski, 'polecenie', lambda a: json.dumps({'blockdevices': self.l})), mock.patch.object(root.os.path, 'exists', lambda p: True)):
             m.start()
             self.addCleanup(m.stop)
@@ -249,7 +249,153 @@ class Zmiany(Podstawa):
         self.assertEqual(self.polecenia, [])
 
 
+class Rozmiar(Podstawa):
+    """Zmiana rozmiaru i sprawdzanie: programy sa udawane, a sfdisk zmienia tylko atrape."""
+    def setUp(self):
+        super().setUp()
+        self.kody, udawane = {}, root.uruchom
+
+        def kod(*a, **k):
+            self.polecenia.append(a)
+            return self.kody.get(a[0], (0, {'resize2fs': 'Estimated minimum size of the filesystem: 256000\n', 'ntfsresize': 'You might resize at 1048576000 bytes or 1049 MB'}.get(a[0], '')))
+
+        def uruchom(*a, wejscie=None, **k):
+            if a[0] == 'tune2fs':
+                return 'Block size:               4096\n'
+            if '-N' in a:
+                self.polecenia.append((*a, wejscie))
+                c = next(c for d in self.l if d['path'] == a[-1] for c in d['children'] if str(c['partn']) == a[a.index('-N') + 1])
+                c['size'] = int(wejscie.strip().split('=')[1]) * 512
+                return ''
+            return udawane(*a, wejscie=wejscie, **k)
+        for m in (mock.patch.object(root, 'kod', kod), mock.patch.object(root, 'uruchom', uruchom)):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def kolejnosc(self):
+        return [p[0] + ('!' if '--no-action' in p else '') for p in self.polecenia if p[0] in ('e2fsck', 'resize2fs', 'sfdisk', 'ntfsresize') and '-P' not in p and '--info' not in p]
+
+    def test_zakres(self):
+        o, d = self.ten('sdb')
+        w = root.policz_zakres(o, {'start': 40001 * MB, 'rozmiar': 10000 * MB})
+        self.assertEqual((w['min'], w['max']), (1064 * MB, 63999 * MB - 40001 * MB))
+        with self.assertRaisesRegex(root.Blad, 'ext4 i NTFS'):
+            root.policz_zakres(o, {'start': MB, 'rozmiar': 20000 * MB})
+        with self.assertRaisesRegex(root.Blad, 'chroniony'):
+            root.policz_zakres(self.ten('sda')[0], {'start': MB, 'rozmiar': 1000 * GB - MB})
+
+    def test_ext4_najpierw_system_plikow(self):
+        self.zmien('sdb', 2, typ='rozmiar', nowy=5000 * MB)
+        self.assertEqual(self.kolejnosc(), ['e2fsck', 'resize2fs', 'sfdisk', 'resize2fs'])
+        self.assertIn(('resize2fs', '/dev/sdb2', '%dK' % (4999 * 1024)), self.polecenia)
+        self.assertIn(('sfdisk', '-q', '-N', '2', '/dev/sdb', 'size=%d\n' % (5000 * 2048)), self.polecenia)
+
+    def test_rozszerzanie_najpierw_partycja(self):
+        self.zmien('sdb', 2, typ='rozmiar', nowy=12000 * MB)
+        self.assertEqual(self.kolejnosc(), ['e2fsck', 'sfdisk', 'resize2fs'])
+
+    def test_ntfs(self):
+        self.l[2]['children'][1]['fstype'] = 'ntfs'
+        self.zmien('sdb', 2, typ='rozmiar', nowy=5000 * MB)
+        self.assertEqual(self.kolejnosc(), ['ntfsresize!', 'ntfsresize', 'sfdisk'])
+        self.polecenia.clear()
+        self.zmien('sdb', 2, typ='rozmiar', nowy=6000 * MB)
+        self.assertEqual(self.kolejnosc(), ['sfdisk', 'ntfsresize'])
+
+    def test_bledy_zatrzymuja_przed_zmiana(self):
+        self.kody['e2fsck'] = (4, '')
+        with self.assertRaisesRegex(root.Blad, 'ma błędy'):
+            self.zmien('sdb', 2, typ='rozmiar', nowy=5000 * MB)
+        self.kody = {'ntfsresize': (1, 'dirty')}
+        self.l[2]['children'][1]['fstype'] = 'ntfs'
+        with self.assertRaisesRegex(root.Blad, 'Windows'):
+            self.zmien('sdb', 2, typ='rozmiar', nowy=5000 * MB)
+        self.assertNotIn('sfdisk', self.programy())
+
+    def test_zly_rozmiar(self):
+        for nowy in (MB, 10000 * MB, 63999 * MB, 5000 * MB + 1, -1, 'x', None):
+            with self.subTest(nowy=nowy), self.assertRaises(root.Blad):
+                self.zmien('sdb', 2, typ='rozmiar', nowy=nowy)
+        self.assertNotIn('sfdisk', self.programy())
+
+    def test_sprawdzanie(self):
+        o, d = self.ten('sdb')
+        op = {'start': 40001 * MB, 'rozmiar': 10000 * MB}
+        self.assertEqual(root.sprawdz(o, op)['wynik'], 'czysty')
+        self.assertIn(('e2fsck', '-f', '-n', '/dev/sdb2'), self.polecenia)
+        self.kody['e2fsck'] = (4, 'Inode 5\n')
+        w = root.sprawdz(o, op)
+        self.assertEqual((w['wynik'], w['szczegoly']), ('bledy', ['Inode 5']))
+        self.kody['e2fsck'] = (1, '')
+        self.assertEqual(root.sprawdz(o, dict(op, napraw=True))['wynik'], 'naprawione')
+        for n, nr in (('sda', 1), ('mmcblk0', 2)):
+            x, y = self.ten(n)
+            c = y['children'][nr - 1]
+            with self.subTest(dysk=n), self.assertRaises(root.Blad):
+                root.sprawdz(x, {'start': c['start'] * 512, 'rozmiar': c['size'], 'napraw': True})
+
+    def test_wylaczanie(self):
+        for n in ('sda', 'mmcblk0'):
+            with self.assertRaisesRegex(root.Blad, 'chroniony'):
+                root.wyjmij(self.ten(n)[0])
+        zapis = mock.mock_open()
+        with mock.patch.object(root, 'open', zapis, create=True), mock.patch.object(root, 'do_zmiany', lambda o: self.ten('sdb')[1]), mock.patch.object(root.os, 'sync', create=True):
+            root.wyjmij(self.ten('sdb')[0])
+        zapis.assert_called_once_with('/sys/block/sdb/device/delete', 'w')
+
+
+class Tabela(Podstawa):
+    def test_tylko_pusty_dysk(self):
+        with self.assertRaisesRegex(root.Blad, 'są partycje'):
+            self.zmien('sdb', typ='tabela', tabela='dos')
+        self.assertEqual(self.polecenia, [])
+        self.l[2]['children'] = []
+        self.zmien('sdb', typ='tabela', tabela='dos')
+        self.assertEqual(self.polecenia[-2], ('sfdisk', '-q', '--wipe', 'always', '/dev/sdb', 'label: dos\n'))
+        self.l[2].update(size=3000 * GB, children=[])
+        with self.assertRaisesRegex(root.Blad, '2 TB'):
+            self.zmien('sdb', typ='tabela', tabela='dos')
+
+    def test_jednostka_i_pelne(self):
+        self.zmien('sdb', 1, typ='formatuj', fs='ntfs', etykieta='X', jednostka=65536, pelne=True)
+        self.assertEqual([p for p in self.polecenia if p[0] == 'mkfs.ntfs'][0], ('mkfs.ntfs', '-F', '-L', 'X', '-c', '65536', '/dev/sdb1'))
+        self.polecenia.clear()
+        for j in (3, '4096; rm', 65536):
+            with self.assertRaises(root.Blad):
+                self.zmien('sdb', 1, typ='formatuj', fs='ext4', etykieta='X', jednostka=j)
+        self.assertEqual(self.polecenia, [])
+
+
 class Panel(Podstawa):
+    def test_chronione_partycje_i_dziennik(self):
+        c = self.l[2]['children'][0]
+        c['parttype'] = 'c12a7328-f81f-11d2-ba4b-00a0c93ec93b'
+        o = self.ten('sdb')[0]
+        op = {'typ': 'usun', 'dysk': o, 'start': MB, 'rozmiar': 20000 * MB}
+        with self.assertRaisesRegex(Blad, 'chroniona'):
+            dyski.zastosuj({'kolejka': [op]}, lambda: self.fail('haslo'))
+
+        def czekaj():
+            for _ in range(200):
+                if not dyski.trwa():
+                    break
+                time.sleep(.02)
+
+        def pomocnik(d):
+            self.l[2]['children'] = [x for x in self.l[2]['children'] if x is not c]
+        with mock.patch.object(dyski, 'root', pomocnik):
+            dyski.zastosuj({'kolejka': [dict(op, zgoda=True)]}, lambda: None)
+            czekaj()
+        w = dyski.dziennik()[0]
+        self.assertEqual((w['typ'], w['blad'], w['nazwa'], w['numer']), ('usun', '', 'PENDRIVE', 1))
+        self.assertNotIn('S-sdb', json.dumps(dyski.dziennik()))  # bez numerow seryjnych
+        # pomocnik mowi "gotowe", ale dysk sie nie zmienil: to ma byc blad, a nie sukces
+        with mock.patch.object(dyski, 'root', lambda d: {'ok': 'x'}), mock.patch.object(dyski, 'potwierdz', lambda x, op, f=dyski.potwierdz: f(x, op, 1)):
+            dyski.zastosuj({'kolejka': [{'typ': 'usun', 'dysk': o, 'start': 40001 * MB, 'rozmiar': 10000 * MB}]}, lambda: None)
+            czekaj()
+        self.assertTrue(dyski.praca['zle'])
+        self.assertIn('nie potwierdził', dyski.dziennik()[0]['blad'])
+
     def test_lista_dla_file_explorera(self):
         import pliki
         l = pi() + [ds('sdc', 64 * GB, [cz('sdc1', MB, 200 * MB, 1, fstype='vfat', parttypename='EFI System'), cz('sdc2', 300 * MB, 60 * GB, 2, fstype='exfat', label='WAKACJE')]),

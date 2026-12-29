@@ -5,6 +5,7 @@ import aktualizuj, kopia, telewizor
 from aktualizuj import ADMIN, NAZWA, gdzie
 from bakaj.core.bledy import Blad
 from bakaj.core.sciezki import DANE
+from bakaj.services import wydania
 from bakaj.storage import jsony
 
 TU = os.path.dirname(os.path.abspath(__file__))
@@ -157,7 +158,23 @@ def kopie():
 
 
 def stan(d=None):
-    return {'wersja': wersja(TU), 'kopie': kopie(), 'wynik': wynik()}
+    g = wydania.stan()
+    nowa = (g.get('wydanie') or {}).get('wersja', '')
+    return {'wersja': wersja(TU), 'kopie': kopie(), 'wynik': wynik(), 'github': dict(g, nowsza=starsza(wersja(TU), nowa))}
+
+
+def z_githuba(d):
+    """Pobiera ostatnie wydanie i sprawdza je tak samo jak paczke z pliku. Instaluje dopiero wgraj()."""
+    w, b = wydania.pobierz()
+    r = przygotuj(b)
+    if r['wersja'] != w:
+        raise Blad('Paczka z GitHuba ma inny numer wersji niż wydanie. Nic nie zmieniono.')
+    return dict(r, repo=wydania.repo())
+
+
+def sprawdz_github(d):
+    wydania.sprawdz(d)
+    return stan()
 
 
 def sprawdz(d):
@@ -169,6 +186,11 @@ def sprawdz(d):
         raise Blad('Wybierz paczkę.')
     if len(b) > MAKS_PACZKI:
         raise Blad('Paczka jest za duża (ponad 10 MB).')
+    return przygotuj(b)
+
+
+def przygotuj(b):
+    """Sprawdza paczke i odklada jej pliki do folderu NOWE."""
     pliki = rozpakuj(b)
     zmienione, dodane, admin = porownaj(pliki)
     pliki = {n: x for n, x in pliki.items() if n not in ADMIN}
@@ -224,4 +246,4 @@ def wgraj(d, haslo, zajety, zachowaj):
 
 
 GET = {'/api/aktualizacja': stan}
-POST = {'/api/aktualizacja-sprawdz': sprawdz}
+POST = {'/api/aktualizacja-sprawdz': sprawdz, '/api/aktualizacja-github': sprawdz_github, '/api/aktualizacja-pobierz': z_githuba}

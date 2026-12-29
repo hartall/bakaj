@@ -22,13 +22,13 @@ JEDNOSTKI = os.path.join(DOM, '.config', 'systemd', 'user')
 BIN = os.path.join(DOM, '.local', 'bin')
 ZNACZNIK = os.path.join(BAZA, '.instalator.json')  # {'gotowe': bool, 'telewizor': bool}
 PAKIETY = ('ca-certificates curl openssl cron python3 python3-cryptography python3-pil ffmpeg network-manager iputils-ping '
-           'samba samba-common-bin samba-vfs-modules smbclient smartmontools fdisk dosfstools ntfs-3g exfatprogs').split()
+           'samba samba-common-bin samba-vfs-modules smbclient smartmontools fdisk dosfstools cryptsetup-bin ntfs-3g exfatprogs').split()
 PAKIETY_TV = 'mpv chromium v4l-utils wlr-randr'.split()
 DOCKER = 'docker-ce docker-ce-cli containerd.io docker-compose-plugin'.split()
 GRUPY = ('adm', 'netdev', 'docker')  # dziennik systemu, karty sieciowe, stan kontenerow
 GRUPY_TV = ('video', 'input', 'render', 'audio')
 POMOCNICY = (('udzialy-instaluj.sh', 'SMB Manager'), ('siec-instaluj.sh', 'Activity Log i wykrywanie DHCP'),
-             ('nosniki-instaluj.sh', 'Disk Manager'), ('akt-instaluj.sh', 'aktualizacje z panelu'))
+             ('partycje-instaluj.sh', 'Disk Manager'), ('szyfr-instaluj.sh', 'zaszyfrowane dyski'), ('akt-instaluj.sh', 'aktualizacje z panelu'))
 PORTY = {8080: 'qBittorrent', 8090: 'BAKAJ', 8096: 'Jellyfin'}
 
 COMPOSE = '''services:

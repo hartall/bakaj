@@ -6,7 +6,8 @@
 3. skladnia JavaScriptu: caly skrypt strony i kazdy plik osobno (w przegladarce bez okna)
 4. nawiasy klamrowe w kazdym pliku CSS
 5. granice miedzy ekranami (granice.py)
-6. dwie funkcje o tej samej nazwie: caly skrypt strony ma wspolne nazwy, wiec druga po cichu zastapilaby pierwsza
+6. $('nazwa') w skryptach: element o takim id musi byc na stronie
+7. dwie funkcje o tej samej nazwie: caly skrypt strony ma wspolne nazwy, wiec druga po cichu zastapilaby pierwsza
 Skladni telewizor.lua nie sprawdza. Kod programu nie jest uruchamiany.
 """
 import glob, html, json, os, re, shutil, subprocess, sys, tempfile
@@ -80,6 +81,12 @@ def powtorzone(uzyte):
     bledy.extend('JavaScript: funkcja %s jest w kilku miejscach: %s' % (n, ', '.join(l)) for n, l in gdzie.items() if len(l) > 1)
 
 
+def brakujace(strona):
+    t = strona.decode('utf-8')
+    sa = set(re.findall(r'''\bid=\\?["']?([A-Za-z][\w-]*)''', t)) | set(re.findall(r'''(?:\bid:\s*|\.id=)['"]([\w-]+)''', t))
+    bledy.extend("JavaScript: $('%s'), a takiego elementu nie ma na stronie" % n for n in sorted(set(re.findall(r"\$\('([A-Za-z][\w-]*)'\)", t)) - sa))
+
+
 if __name__ == '__main__':
     strona, uzyte = buduj.zloz()
     if buduj.czytaj(buduj.WYNIK) != strona:
@@ -89,6 +96,7 @@ if __name__ == '__main__':
     bledy.extend('Granice: ' + x for x in granice.sprawdz())
     css(uzyte)
     powtorzone(uzyte)
+    brakujace(strona)
     js(strona, uzyte)
     for b in bledy:
         print('BLAD:', b)

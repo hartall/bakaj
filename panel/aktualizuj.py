@@ -11,9 +11,10 @@ FOLDERY = ('assets', 'bakaj')  # innych folderow (dane, kolejka, qBittorrent, st
 NAZWA = re.compile(r'[a-z][a-z0-9_-]{0,40}\.(?:py|sh)|panel\.html|telewizor\.lua'
                    r'|assets/[a-z0-9][a-z0-9_-]{0,60}\.(?:png|webp|jpg|svg|mp4|woff2)'
                    r'|bakaj/(?:[a-z][a-z0-9_]{0,40}/){0,4}(?:__init__|[a-z][a-z0-9_]{0,40})\.py')
-ADMIN = {'udzialy-root.py', 'siec-root.py', 'siec-komendy.sh', 'udzialy-instaluj.sh', 'siec-instaluj.sh', 'akt-root.py', 'akt-instaluj.sh', 'nosniki-root.py', 'nosniki-instaluj.sh'}  # dzialaja z prawami administratora
+ADMIN = {'udzialy-root.py', 'siec-root.py', 'siec-komendy.sh', 'udzialy-instaluj.sh', 'siec-instaluj.sh', 'akt-root.py', 'akt-instaluj.sh', 'partycje-root.py', 'partycje-instaluj.sh',
+         'szyfr-root.py', 'szyfr-instaluj.sh'}  # dzialaja z prawami administratora
 # Pliki programu, ktorych nowa wersja juz nie ma. Aktualizacja usuwa z panelu tylko te z listy, a kopia zapasowa je zachowuje.
-USUNIETE = ('diagnoza.py', 'smb-root.py', 'smb-instaluj.sh', 'dyski-root.py', 'dyski-instaluj.sh', 'assets/bakaj-intro-v1.mp4', 'unifi.py')
+USUNIETE = ('diagnoza.py', 'smb-root.py', 'smb-instaluj.sh', 'dyski-root.py', 'dyski-instaluj.sh', 'nosniki-root.py', 'nosniki-instaluj.sh', 'assets/bakaj-intro-v1.mp4', 'unifi.py')
 
 
 def wszystkie(folder):
