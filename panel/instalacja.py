@@ -59,7 +59,7 @@ def zlec(d, haslo, zajety, zachowaj):
     if co not in CZYNNOSCI:
         raise Blad('Nieznana czynność.')
     if not os.path.exists(POMOCNIK):
-        raise Blad('Najpierw włącz instalowanie aktualizacji poleceniem pokazanym w panelu.')
+        raise Blad('Najpierw włącz instalowanie aktualizacji przyciskiem na tej stronie.')
     haslo()
     powod = zajety()
     if powod:

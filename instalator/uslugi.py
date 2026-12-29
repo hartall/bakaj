@@ -2,28 +2,17 @@
 
 Kazda funkcja moze zostac uruchomiona drugi raz: sprawdza, co juz jest, i dorabia tylko reszte.
 """
-import http.client, json, os, re, sys, time, unicodedata
+import http.client, json, os, re, sys, time
 from okna import Blad, pisz
 
-DOROSLI, DZIECI = 'Dorosli', 'Dzieci'
 RODZIC, DZIECKO = 'Rodzic', 'Dziecko'
 
 
 # ---------- plan folderow ----------
-def plan(z_dziecmi, dorosli=DOROSLI, dzieci=DZIECI):
-    """[{tag, cel, tytul, rodzaj, dziecko}]. Nazwa tagu jest tez nazwa hotfolderu."""
-    w = []
-    for grupa, dziecko in ((dorosli, False), (dzieci, True)) if z_dziecmi else (('', False),):
-        for rodzaj, nazwa in (('movies', 'Filmy'), ('tvshows', 'Seriale')):
-            w.append({'tag': grupa + '-' + nazwa if grupa else nazwa, 'cel': grupa + '/' + nazwa if grupa else nazwa,
-                      'tytul': '%s (%s)' % (nazwa, grupa) if grupa else nazwa, 'rodzaj': rodzaj, 'dziecko': dziecko})
-    return w
-
-
-def nazwa_grupy(t):
-    """Nazwa folderu bez polskich liter, bo te same litery Windows i Mac zapisuja roznie. Zla nazwa: None."""
-    t = unicodedata.normalize('NFKD', t.strip().replace('ł', 'l').replace('Ł', 'L')).encode('ascii', 'ignore').decode()
-    return t if re.fullmatch(r'[A-Za-z0-9](?:[A-Za-z0-9 _-]{0,18}[A-Za-z0-9])?', t) and t.lower() not in ('pobrane', 'lost+found') else None
+def plan(n=1):
+    """[{tag, cel, tytul, rodzaj, dziecko}]: te same foldery, ktore panel tworzy na kazdym dysku (bakaj/services/przygotowanie.py)."""
+    return [{'tag': 'dysk%d-%s-%s' % (n, g, r), 'cel': 'dysk%d_%s/%s' % (n, g, r), 'tytul': r.capitalize() + dopisek, 'rodzaj': typ, 'dziecko': g != 'rodzic'}
+            for g, dopisek in (('rodzic', ' (Rodzic)'), ('dziecko', ' (Dziecko)'), ('wspolne', '')) for r, typ in (('filmy', 'movies'), ('seriale', 'tvshows'))]
 
 
 # ---------- moduly panelu ----------
@@ -122,7 +111,7 @@ def kreator(login, haslo):
     krok('POST', '/Startup/Complete')
 
 
-def jellyfin(panel, login, haslo, lista, haslo_dziecka=''):
+def jellyfin(panel, login, haslo, lista, haslo_dziecka='', z_dziecmi=True):
     """Konto administratora, polaczenie z BAKAJ, biblioteki i konto dziecka, ktore widzi tylko swoje biblioteki."""
     jf, _, _ = moduly(panel)
     if not czekaj_na_jellyfina():
@@ -142,7 +131,7 @@ def jellyfin(panel, login, haslo, lista, haslo_dziecka=''):
         jf.zapamietaj(r['AccessToken'], r['User']['Id'])
         pisz('   Jellyfin: konto %s połączone z BAKAJ.' % login)
         gdzie = biblioteki(jf, lista)
-        if any(x['dziecko'] for x in lista):
+        if z_dziecmi:
             konto_dziecka(jf, [gdzie[x['cel']] for x in lista if x['dziecko']], haslo_dziecka)
         jf.api('POST', '/Library/Refresh')
     except jf.Blad as e:

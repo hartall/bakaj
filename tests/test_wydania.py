@@ -8,6 +8,7 @@ from bakaj.core.bledy import Blad
 from bakaj.services import wydania
 
 PACZKA = b'paczka'
+PRAWDZIWE = wydania.otworz
 
 
 def wydanie(tag='v2.0.0', nazwa='bakaj-2.0.0.tar.gz', adres='https://github.com/hartall/bakaj/releases/download/v2.0.0/bakaj-2.0.0.tar.gz', skrot=None):
@@ -56,6 +57,24 @@ class Wydania(unittest.TestCase):
             self.odp = x
             with self.subTest(x=x), self.assertRaises(Blad):
                 wydania.pobierz()
+
+    def test_etap_i_ostatni_blad(self):
+        self.odp = OSError()
+        with self.assertRaises(Blad):
+            wydania.sprawdz({})
+        self.assertEqual((wydania.teraz['etap'], 'połączyć' in wydania.teraz['blad']['tekst']), ('', True))
+        self.odp = wydanie()
+        wydania.sprawdz({})
+        self.assertEqual(wydania.teraz, {'etap': '', 'blad': None})
+
+    def test_pobieranie_po_kawalku(self):
+        ile = []
+        with mock.patch.object(wydania.urllib.request, 'build_opener') as b:
+            b.return_value.open.side_effect = lambda *a, **k: io.BytesIO(b'x' * 150_000)
+            self.assertEqual(len(PRAWDZIWE('https://x', 200_000, 5, 'x', ile.append)), 150_000)
+            self.assertEqual(ile, [0, 65536, 131072, 150000])
+            with self.assertRaisesRegex(Blad, 'za duża'):
+                PRAWDZIWE('https://x', 100_000, 5, 'x')
 
     def test_opis_wydania(self):
         import wydanie as narzedzie

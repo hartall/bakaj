@@ -10,7 +10,7 @@ import setup_tv, premiery, jf, profile_tv, telewizor, ekran, pogoda, waluty
 import aktualizacja, aktywnosc, alerty, biblioteka, codziennie, dyski, historia, instalacja, kino, kontenery, kopia, logi, monitor, narzedzia, plany, pliki, pomiary, reczne
 import roje, siec, skany, skladniki, smb, torrenty, urzadzenia, wtyczki
 from bakaj.api import przekierowanie, sesje
-from bakaj.services import dostep, harmonogram, integracje, kopie_ustawien, praca, przeglad, seriale, tagi
+from bakaj.services import dostep, harmonogram, integracje, kopie_ustawien, praca, przeglad, przygotowanie, seriale, tagi, uprawnienia
 
 
 class Gotowa:
@@ -33,7 +33,7 @@ def haslo(z, d):
 
 GET = {'/api/siec': siec.stan, '/api/pulpit': pulpit, '/api/isp': narzedzia.isp, '/api/zadania': narzedzia.stan_zadan, '/api/smb': smb.stan,
        '/api/dziennik': przeglad.dziennik, '/api/alerty': alerty.stan, '/api/logi': logi.stan, '/api/kopie': kopia.info,
-       '/api/postep': praca.postep, '/api/pliki-dyski': pliki.podlaczone, '/api/dostep': dostep.stan, '/api/zajety': przeglad.zajety,
+       '/api/postep': praca.postep, '/api/pliki-dyski': pliki.podlaczone, '/api/dostep': dostep.stan, '/api/przygotowanie': przygotowanie.stan, '/api/przygotowanie-postep': przygotowanie.postep, '/api/zajety': przeglad.zajety, '/api/admin-postep': uprawnienia.postep,
        **{'/api/wykres/%g' % h: functools.partial(pomiary.wykres, h) for h in pomiary.ZAKRESY}}
 
 GET_Z = {'/api/stan': lambda z: Gotowa(przeglad.stan(), **urzadzenia.odswiez(z.ciasteczka)),
@@ -52,6 +52,8 @@ POST = {'/api/https-redirect': przekierowanie.ustaw, '/api/siec': siec.zmien, '/
         **seriale.POST, **integracje.POST, '/api/puste': lambda d: praca.uruchom(praca.bez_filmow), '/api/dyski-smart': lambda d: Gotowa(dyski.smart(d)), '/api/panel-paczka': lambda d: Gotowa(aktualizacja.paczka(), 'application/octet-stream')}
 
 POST_Z = {'/api/tagi': lambda z, d: tagi.zapisz_tagi(z.qb, d.get('tagi')),
+          '/api/admin-uruchom': lambda z, d: uprawnienia.uruchom(d, lambda: przeglad.zajety()['powod']),
+          '/api/przygotuj-dysk': lambda z, d: przygotowanie.przygotuj(z.qb, d),
           '/api/nazwy': nazwy,
           '/api/integracje-sprawdz': lambda z, d: integracje.sprawdz(z.qb, d),
           '/api/kino-ex-session': lambda z, d: kino.kino_ex.session_settings(z, d),
@@ -63,6 +65,7 @@ POST_Z = {'/api/tagi': lambda z, d: tagi.zapisz_tagi(z.qb, d.get('tagi')),
           '/api/kopia-pobierz': lambda z, d: Gotowa(kopie_ustawien.pobierz(d, haslo(z, d)), 'application/octet-stream'),
           '/api/kopia-przywroc': lambda z, d: kopie_ustawien.przywroc(d, haslo(z, d)),
           '/api/aktualizacja-wgraj': lambda z, d: aktualizacja.wgraj(d, haslo(z, d), przeglad.zajety_przed_aktualizacja, kopie_ustawien.zachowaj),
+          '/api/aktualizacja-start': lambda z, d: aktualizacja.z_githuba(d, haslo(z, d), przeglad.zajety_przed_aktualizacja, kopie_ustawien.zachowaj),
           '/api/dyski-sprawdz': lambda z, d: dyski.sprawdz_pliki(d, haslo(z, d)),
           '/api/dyski-zastosuj': lambda z, d: dyski.zastosuj(d, haslo(z, d)),
           '/api/instalacja': lambda z, d: instalacja.zlec(d, haslo(z, d), przeglad.zajety_przed_instalacja, kopie_ustawien.zachowaj),

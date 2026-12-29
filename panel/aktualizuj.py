@@ -7,6 +7,7 @@ Sciezki sa wzgledne, zawsze z ukosnikiem, np. assets/logo.webp albo bakaj/core/p
 import ast, html, json, os, pathlib, re, shutil, ssl, subprocess, sys, tempfile, time, urllib.error, urllib.request
 
 ILE_KOPII = 5
+ILE_LOGU = 200
 FOLDERY = ('assets', 'bakaj')  # innych folderow (dane, kolejka, qBittorrent, stare kopie) aktualizacja nigdy nie rusza
 NAZWA = re.compile(r'[a-z][a-z0-9_-]{0,40}\.(?:py|sh)|panel\.html|telewizor\.lua'
                    r'|assets/[a-z0-9][a-z0-9_-]{0,60}\.(?:png|webp|jpg|svg|mp4|woff2)'
@@ -103,10 +104,19 @@ class Aktualizacja:
     def __init__(self, tu, nowe, katalog, usluga, ustawienia=''):
         self.tu, self.nowe, self.katalog, self.usluga, self.ustawienia = tu, nowe, katalog, usluga, ustawienia
         self.kopie = os.path.join(katalog, 'kopie')
+        try:  # numer, wersje i dotychczasowy log wpisal panel (aktualizacja.py)
+            self.w = json.loads(czytaj(os.path.join(katalog, 'wynik.json')))
+            self.w['log'] = list(self.w.get('log') or [])
+        except (OSError, ValueError, AttributeError, TypeError):
+            self.w = {'log': []}
 
-    def powiedz(self, stan, tekst):
-        print(stan, tekst, flush=True)
-        zapisz(os.path.join(self.katalog, 'wynik.json'), json.dumps({'stan': stan, 'tekst': tekst, 'kiedy': time.time()}, ensure_ascii=False).encode())
+    def powiedz(self, stan, tekst, krok=None, ulamek=None):
+        """Zapisuje stan dla strony. krok jest jednym z KROKI w web/desktop/js/aktualizacja-panelu.js; bez niego zostaje poprzedni."""
+        if tekst != self.w.get('tekst') or not self.w['log']:
+            print(stan, tekst, flush=True)
+            self.w['log'] = (self.w['log'] + [{'t': int(time.time()), 'tekst': tekst}])[-ILE_LOGU:]
+        self.w.update(stan=stan, tekst=tekst, kiedy=time.time(), krok=krok or self.w.get('krok', ''), ulamek=ulamek)
+        zapisz(os.path.join(self.katalog, 'wynik.json'), json.dumps(self.w, ensure_ascii=False).encode())
 
     def proba(self):
         """Wczytuje nowa wersje w osobnym folderze i procesie. Zwraca opis bledu albo ''."""
@@ -184,8 +194,11 @@ class Aktualizacja:
         for n in sorted(n for n in os.listdir(self.kopie) if re.fullmatch(r'\d{8}-\d{6}', n))[:-ILE_KOPII]:
             shutil.rmtree(os.path.join(self.kopie, n), ignore_errors=True)
 
-    def podmien(self, skad, usun=()):
-        for n in pliki(skad):
+    def podmien(self, skad, usun=(), postep=None):
+        lista = pliki(skad)
+        for i, n in enumerate(lista):
+            if postep and i % 20 == 0:
+                postep(i / len(lista))
             cel = gdzie(self.tu, n)
             b = czytaj(gdzie(skad, n))
             if not os.path.exists(cel) or czytaj(cel) != b:
@@ -202,6 +215,7 @@ class Aktualizacja:
                     break
 
     def cofnij(self, kopia, dodane, powod):
+        self.powiedz('trwa', '%s Wracam do poprzedniej wersji…' % powod)
         try:
             self.podmien(kopia, dodane)
             self.restart()
@@ -222,19 +236,19 @@ class Aktualizacja:
         return 1
 
     def wykonaj(self):
-        self.powiedz('trwa', 'Sprawdzam nową wersję…')
+        self.powiedz('trwa', 'Uruchamiam nową wersję na próbę…', 'weryfikacja')
         blad = self.proba()
         if blad:
             self.powiedz('blad', 'Nowa wersja nie uruchamia się, więc nic nie zmieniono. Szczegóły: %s' % blad)
             return 1
-        self.powiedz('trwa', 'Robię kopię i podmieniam pliki…')
+        self.powiedz('trwa', 'Zapisuję kopię obecnej wersji…', 'kopia')
         kopia = self.kopia()
         dodane = [n for n in pliki(self.nowe) if not os.path.exists(gdzie(self.tu, n))]
         try:
-            self.podmien(self.nowe, do_usuniecia(self.tu, self.nowe))
+            self.podmien(self.nowe, do_usuniecia(self.tu, self.nowe), lambda u: self.powiedz('trwa', 'Podmieniam pliki…', 'wgrywanie', u))
         except OSError as e:
             return self.cofnij(kopia, dodane, 'Nie udało się zapisać plików (%s).' % (e.strerror or 'błąd dysku'))
-        self.powiedz('trwa', 'Uruchamiam panel ponownie…')
+        self.powiedz('trwa', 'Uruchamiam panel ponownie…', 'restart')
         if not self.restart() or not self.dziala():
             return self.cofnij(kopia, dodane, 'Nowa wersja nie uruchomiła się prawidłowo.')
         self.powiedz('ok', 'Panel został zaktualizowany i działa.')

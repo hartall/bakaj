@@ -11,6 +11,8 @@ function miara(p){const i=el('i',{});i.style.width=Math.min(100,Math.max(0,p))+'
 const NS='http://www.w3.org/2000/svg';
 function svg(n,w,...d){const e=document.createElementNS(NS,n);for(const k in w)e.setAttribute(k,w[k]);e.append(...d);return e}
 function ikona(n,kolor){const s=svg('svg',{class:'i','aria-hidden':'true'},svg('use',{href:'#i-'+n}));if(kolor)s.style.color='var(--'+kolor+')';return s}
+// Dysk podlaczony przez USB ma wlasna ikone, z opisem dla czytnikow ekranu.
+function ikonaDysku(usb){const s=ikona(usb?'dysk-usb':'dysk');if(usb){s.classList.add('usb');s.removeAttribute('aria-hidden');s.setAttribute('role','img');s.setAttribute('aria-label','Dysk USB');s.append(svg('title',{},'Dysk USB'))}return s}
 async function akcja(b,f){const t=b.textContent,z=[...document.querySelectorAll('button')].filter(x=>!x.disabled);z.forEach(x=>x.disabled=true);b.textContent='Chwileczkę…';
 try{await f()}catch(e){powiedz(e.message,true)}finally{b.textContent=t;z.forEach(x=>{if(x.id!='zapisz'&&x.id!='cofnij')x.disabled=false});if(b.id=='zapisz'||z.some(x=>x.id=='zapisz'))brudne(!b.zapisane);b.zapisane=false}}
 addEventListener('bakaj-wylogowano',()=>{$('panel').hidden=true;$('logowanie').hidden=false});

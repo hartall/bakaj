@@ -1,0 +1,9 @@
+/* ---------- panel boczny: stan Raspberry Pi po prawej stronie kazdej zakladki ---------- */
+/* Srodek (#tresc) jest wezszy od okna, wiec strony dopasowuja uklad do niego: @container tresc zamiast @media. */
+#tresc{min-width:0;container:tresc/inline-size}#tresc .glowka{margin-right:0}#tresc #fala{right:0}
+#bok{min-width:0}#bok .tytul .stan{margin-left:auto}#bok .tytul{gap:8px}
+@media(min-width:1151px){#bok{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ramka) transparent}#bok>section:last-child{margin-bottom:0}}
+@media(min-width:1151px) and (max-width:1550px){.uklad,.zwarty .uklad{grid-template-columns:minmax(0,1fr) 310px;gap:14px}#bok section{padding:12px 14px}#bok .bPier{gap:8px}}
+/* dyski na USB */
+#bok .dysk{grid-template-columns:26px minmax(0,1fr)}#bok .dysk>.i{width:26px;height:26px}.i.usb{color:#fb923c}
+#bok .dysk .gora>:last-child,#bok .dysk .dol>:first-child,#speedStart{white-space:nowrap}#bok .dysk .dol{flex-wrap:wrap;gap:0 10px}.dmWol td:nth-child(2){white-space:nowrap}

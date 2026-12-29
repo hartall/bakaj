@@ -5,7 +5,7 @@ const SMROLE={uzytkownik:'Użytkownik',admin:'Administrator',rodzina:'Rodzina / 
 const smBez=u=>u.ukryty&&u.nazwa.endsWith('$')?u.nazwa.slice(0,-1):u.nazwa,smDysk=u=>smbStan.dyski.find(d=>d.cel==u.cel),smPrzycisk=(t,f,k,i)=>{const b=el('button',{type:'button',className:k||''},...(i?[ikona(i)]:[]),t);b.onclick=()=>f(b);return b};
 const smIle=(o,p)=>Object.values(o).filter(x=>x==p).length,smDostep=u=>u.tylko_odczyt?Object.fromEntries(Object.entries(u.dostep).map(([k,v])=>[k,v&&'odczyt'])):u.dostep;
 const smCzysta=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').replace(/\s+/g,'_').replace(/[^\w-]/g,'').slice(0,40);
-async function smb(){const s=smbStan=await api('smb');$('smInst').hidden=s.gotowe&&!s.stary;$('smInstT').textContent=s.gotowe?'Zaktualizuj SMB Managera':'Włącz SMB Managera';$('smPolecenie').textContent=s.instalator;if(s.blad)powiedz(s.blad,true);
+async function smb(){const s=smbStan=await api('smb');$('smInst').hidden=s.gotowe&&!s.stary;$('smInstT').textContent=s.gotowe?'Zaktualizuj SMB Managera':'Włącz SMB Managera';adBlok('smPolecenie','smb',s.instalator,async()=>{await smb()});if(s.blad)powiedz(s.blad,true);
 $('smStan').replaceChildren(el('i',{className:s.dziala?'dziala':''}),el('b',{textContent:s.dziala?'Działa':'Zatrzymana'}),el('span',{textContent:'Samba '+s.wersja}));
 const w=smWolno();for(const i of['smRestart','smNowy','smKonto'])$(i).disabled=!w;
 const f=$('smFiltr').value,a=$('smAdres').value;$('smFiltr').replaceChildren(el('option',{value:'',textContent:'Wszystkie dyski'}),...s.dyski.map(d=>el('option',{value:d.cel,textContent:d.model})));$('smFiltr').value=s.dyski.some(d=>d.cel==f)?f:'';

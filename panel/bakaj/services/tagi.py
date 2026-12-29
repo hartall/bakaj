@@ -2,7 +2,7 @@
 import json, os, re, threading
 import codziennie
 from bakaj.core.bledy import Blad
-from bakaj.core.sciezki import DYSK, PANEL, TAGI
+from bakaj.core.sciezki import PANEL, TAGI
 from bakaj.storage.jsony import wczytaj, zapisz
 
 TORRENTY = os.path.join(os.path.dirname(PANEL), 'torrenty')
@@ -30,8 +30,9 @@ def sprawdz(lista):
             raise Blad('Podaj prawidłowy folder docelowy dla tagu „%s”, np. Plex/Filmy.' % n)
         if cz[0].lower() in ('pobrane', 'lost+found'):
             raise Blad('Folder „%s” jest zajęty przez pobieranie. Wybierz inny dla tagu „%s”.' % (cz[0], n))
-        d, dysk = os.path.realpath(os.path.join(DYSK, cel)), os.path.realpath(DYSK)
-        if d != os.path.join(dysk, *cz) or (os.path.lexists(d) and not os.path.isdir(d)):
+        dysk = os.path.realpath(codziennie.korzen(cel))
+        d = os.path.realpath(os.path.join(dysk, cel))
+        if os.path.isdir(dysk) and d != os.path.join(dysk, *cz) or (os.path.lexists(d) and not os.path.isdir(d)):
             raise Blad('„%s” nie jest zwykłym folderem na dysku.' % cel)
         wynik[n] = {'cel': cel, 'nazwy': t.get('nazwy') is True, 'hotfolder': t.get('hotfolder') is True}
     for a in wynik.values():
@@ -46,9 +47,13 @@ def zapisz_tagi(qb, lista):
         if not codziennie.dysk_jest():
             raise Blad('Dysk nie jest podłączony, nic nie zmieniono.')
         nowe, stare = sprawdz(lista), tagi()
+        for n, t in nowe.items():
+            if not codziennie.podlaczony(t['cel']) and stare.get(n, {}).get('cel') != t['cel']:
+                raise Blad('Dysk %d nie jest podłączony. Podłącz go albo wybierz inny folder dla tagu „%s”.' % (codziennie.numer(t['cel']) or 1, n))
         qb('app/version')  # najpierw upewnij sie, ze qBittorrent dziala
         for t in nowe.values():
-            os.makedirs(os.path.join(DYSK, t['cel']), exist_ok=True)
+            if codziennie.podlaczony(t['cel']):
+                os.makedirs(codziennie.pelna(t['cel']), exist_ok=True)
         codziennie.nowe_foldery({t['cel'] for t in nowe.values() if t['nazwy']} -
                                 {t['cel'] for t in stare.values() if t['nazwy']})
         zapisz(TAGI, nowe)
@@ -85,7 +90,7 @@ def zapisz_tagi(qb, lista):
 def foldery_dysku():
     wynik = []
     try:
-        for a in sorted(os.scandir(DYSK), key=lambda e: e.name.lower()):
+        for a in sorted(os.scandir(codziennie.DYSK), key=lambda e: e.name.lower()):
             if a.name[0] in '.@#' or a.name in ('pobrane', 'lost+found') or not a.is_dir(follow_symlinks=False):
                 continue
             pod = [b.name for b in os.scandir(a.path) if b.name[0] not in '.@#' and b.is_dir(follow_symlinks=False)]

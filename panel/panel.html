@@ -49,7 +49,7 @@ button.kwadrat{width:34px;height:34px;padding:0;display:grid;place-items:center;
 .miernik{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,90px);gap:0 12px;align-items:center;background:var(--karta);border:1px solid var(--linia);border-radius:11px;padding:9px 14px}
 .miernik>.i{width:24px;height:24px;align-self:start}.miernik strong{display:block;font-size:20px;font-weight:600;line-height:1.2}
 .miernik>svg:last-child:not(.i){width:100%;height:34px}
-.uklad{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}.uklad section{margin:0 0 16px}
+.uklad{display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:16px;align-items:start}#bok section{margin:0 0 16px}
 .net{display:grid;grid-template-columns:1fr 1fr;padding-bottom:9px;border-bottom:1px solid var(--linia);margin-bottom:10px}.net>div+div{border-left:1px solid var(--linia);padding-left:16px}.net strong{display:block;font-size:16px;font-weight:600;overflow-wrap:anywhere}.net span{display:flex;align-items:center;gap:8px;color:var(--slaby);font-size:12px}.net .i{width:15px;height:15px;color:var(--zielen);stroke-width:2.4}
 .test{display:flex;gap:10px}.test>*{flex:1 1 0;min-width:0}.test+p{margin:7px 0 0;font-size:12px}
 details summary{cursor:pointer;margin-top:4px}
@@ -111,7 +111,25 @@ thead th{font-size:12px;text-transform:uppercase;letter-spacing:.05em}.cechy the
 .sglowa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--linia)}.sglowa h2{margin:0;font-weight:700}
 .sw{display:grid;grid-template-columns:200px minmax(0,380px) minmax(0,1fr);gap:4px 18px;align-items:center;padding:9px 0;border-top:1px solid rgba(148,170,200,.12)}.sw>b{font-weight:600}.sw>input[type=time]{width:100%}.sw .szeroko{grid-column:2/4}.sw details summary{margin:0}.sw .pole{flex-wrap:wrap}.sw label.pole b{font-weight:600}
 .sstopa{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;padding-top:13px;border-top:1px solid rgba(148,170,200,.12)}.sstopa small{flex:1 1 200px}#aForm{margin:0}
-@media(max-width:900px){.sw{grid-template-columns:minmax(0,1fr)}.sw .szeroko{grid-column:1}.sw input[type=number]{width:66px}}
+@container tresc (max-width:632px){.sw{grid-template-columns:minmax(0,1fr)}.sw .szeroko{grid-column:1}.sw input[type=number]{width:66px}}
+/* ---------- aktualizacja BAKAJ: karta w Ustawieniach i okna krok po kroku; barwy tylko ze zmiennych motywu ---------- */
+.paTytul{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.paTytul .odz{padding:2px 10px;font-size:13px}
+.paMetody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.paMetoda{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--linia);border-radius:10px;background:var(--pole)}.paMetoda>*{margin:0}.paMetoda h3{display:flex;align-items:center;gap:9px;font-size:16px}
+.paMetoda input[type=text]{width:100%}.paMetoda .glowny{min-height:40px;margin-top:auto}.paMetoda>a{align-self:center;font-size:13px}
+.paIk{flex:none;width:22px;height:22px;fill:none;stroke:var(--pk-link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.paIk.paOstr{stroke:#f5a524}
+#paStrefa{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:118px;padding:14px;border:1px dashed var(--pk-kreska);border-radius:9px;text-align:center}#paStrefa p{margin:0}#paStrefa.nad{border-color:var(--pk-fokus);background:var(--pk-najazd)}
+#paPlikNazwa{font-weight:600;overflow-wrap:anywhere}#paCofanie .rzad{margin:0}#paStare{flex:1 1 220px;min-width:0}
+#paOkno{max-width:520px}#paOkno .sglowa{margin-bottom:12px}#paOkTresc>*{margin:0 0 10px}#paOkTresc ul{padding-left:20px}#paOkBlad:empty{display:none}#paOkH{display:block;margin:12px 0 0}#paOkH[hidden]{display:none}#paOkH input{width:100%}
+#paOkGuziki{justify-content:flex-end;margin-top:16px}#paProcent{font-size:18px}
+.paWersje{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:16px;font-weight:600}.paOpis{max-height:220px;overflow:auto}
+.paPasek{height:12px;border-radius:6px;background:var(--tor);overflow:hidden}.paPasek i{display:block;width:0;height:100%;border-radius:6px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 9px,transparent 9px 18px) 0 0/40px 100%,var(--pk-glowny);transition:width .5s}
+.paPasek.trwa i{animation:paPaski 1s linear infinite}.paPasek.szuka i{width:40%;animation:paSzuka 1.3s ease-in-out infinite}.paPasek.zle i{background:var(--zle)}
+@keyframes paPaski{to{background-position:42.7px 0,0 0}}@keyframes paSzuka{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.paKroki{list-style:none;padding:0!important}.paKroki li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;color:var(--slaby)}.paKroki b{font-weight:700;text-align:center}.paKroki small{font-size:12px}
+.paKroki .gotowe{color:var(--tekst)}.paKroki .gotowe b{color:#56d364}.paKroki .trwa{color:var(--tekst);font-weight:600}.paKroki .trwa b{color:var(--pk-link)}.paKroki .blad{color:var(--zle);font-weight:600}
+#paLog{max-height:180px;overflow:auto;margin:8px 0 0;padding:9px 11px;border:1px solid var(--linia);border-radius:8px;background:var(--pole);font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@container tresc (max-width:632px){.paMetody{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.paPasek i{animation:none!important;transition:none}.paPasek.szuka i{width:100%}}
 /* ---------- neon przy torrentach ---------- */
 :root{--neon:#39ff88}button.neon{flex:none;white-space:nowrap;border-color:var(--neon);background:rgba(57,255,136,.08);color:var(--neon);font-weight:700;text-shadow:0 0 8px rgba(57,255,136,.55);box-shadow:0 0 10px rgba(57,255,136,.4),inset 0 0 8px rgba(57,255,136,.14)}button.neon:hover{border-color:var(--neon);background:rgba(57,255,136,.17);box-shadow:0 0 18px rgba(57,255,136,.65),inset 0 0 10px rgba(57,255,136,.22)}
 .tlista .miara{overflow:visible}.tlista .miara i{background:var(--neon);box-shadow:0 0 8px rgba(57,255,136,.75)}@media(min-width:761px){.tlista td:nth-child(2){padding-left:10px}}
@@ -135,7 +153,8 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 #hWidok{margin-top:0}#akFiltr,#akZakres,#mZakres{width:max-content;max-width:100%;gap:4px;padding:4px;border:1px solid var(--linia);border-radius:10px;background:var(--pole)}#akFiltr button,#akZakres button{border:1px solid transparent;border-radius:7px;background:none;color:var(--slaby);font-size:14px;font-weight:600;padding:6px 14px}#akFiltr button[aria-pressed=true],#akZakres button[aria-pressed=true]{background:var(--pk-zazn,rgba(47,129,247,.2));border-color:var(--pk-zazn-ramka,rgba(47,129,247,.5));color:#fff}#akLista td{overflow-wrap:anywhere}#akLista td:first-child,#akLista td:nth-child(2),#akLista td:nth-child(3){white-space:nowrap}.miernik:has(.prad)>div{grid-column:2/4}.prad{margin-top:3px;color:#ffc680;font-size:13px;font-weight:600}.prad small{display:block;font-weight:400}
 @media(max-width:760px){.kafle{gap:10px}.kafle button{grid-template-columns:minmax(0,1fr);padding:10px 12px}.kafle button .i{grid-row:auto}.kafle button span{display:none}.siatka2{grid-template-columns:minmax(0,1fr)}.urz{grid-template-columns:12px minmax(0,1fr) auto}.urz>:nth-child(3),.urz>:nth-child(5){grid-column:2}.urz>:nth-child(4){grid-row:1;grid-column:3}.urz>:nth-child(6){grid-column:2/4}#vLista .edyt{grid-template-columns:80px minmax(0,1fr) 34px}#vLista .edyt>:nth-child(3){grid-column:1/3;grid-row:2}#ktLista .edyt{grid-template-columns:44px minmax(0,1fr) 34px}#ktLista .edyt>:nth-child(3){grid-column:2;grid-row:2}#skWynik table,#akLista table{min-width:640px}}
 [hidden]{display:none!important}
-@media(max-width:1150px){.uklad{grid-template-columns:minmax(0,1fr)}.cztery{grid-template-columns:repeat(2,minmax(0,1fr))}.tlista{max-height:420px}#bNazwy,[data-str=skaner]{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:1150px){.uklad{grid-template-columns:minmax(0,1fr)}.tlista{max-height:420px}}
+@container tresc (max-width:882px){.cztery{grid-template-columns:repeat(2,minmax(0,1fr))}#bNazwy,[data-str=skaner]{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.dwa{grid-template-columns:minmax(0,1fr)}section{padding:12px 13px}section>h2{margin:-12px -13px 12px!important;padding:8px 13px}.dup{grid-template-columns:minmax(0,1fr)}.dup>.obraz{display:none}.cechy th,.cechy td{min-width:0;padding-right:8px;font-size:14px}.cechy th[scope=row]{width:31%;min-width:0;font-size:12.5px}#bSiatka{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 10px}.filtry label{flex:1 1 130px}.filtry label:first-child{flex-basis:100%}.filtry select{width:100%;min-width:0}#bWidoki button{padding:8px 11px;font-size:15px}.tlista table,.tlista tbody{display:block}.tlista thead{display:none}.tlista tr{display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:4px 10px;padding:9px 0;border-top:1px solid var(--linia);align-items:center}.tlista td{border:0;padding:0;width:auto!important;min-width:0!important}.tlista td:nth-child(1){grid-column:1/4}.tlista td:nth-child(2){grid-column:1/-1}.tlista td:nth-child(7){grid-area:1/4}.tlista td:nth-child(3){grid-row:3;grid-column:1}.tlista td:nth-child(4):before{content:"Seedy "}.tlista td:nth-child(5):before{content:"Peery "}.tlista td:nth-child(6){grid-column:1/-1}.tlista tr.martwy{padding-left:12px}.wiersz{grid-template-columns:1fr 1fr}.wiersz>:nth-child(2){grid-column:1/-1}#panel{display:block}nav{position:static;height:auto;flex-direction:row;padding:6px;border:0;border-bottom:1px solid var(--linia)}nav b,nav small{display:none}nav a,nav button{width:auto;white-space:nowrap;padding:8px 11px;gap:8px}.koniec{margin:0;padding:0;border:0}main{padding:12px 10px 70px}.glowka{margin:-12px -10px 0;padding:8px 10px}.miernik{grid-template-columns:20px minmax(0,1fr);padding:8px 10px}.miernik>svg:last-child:not(.i){display:none}.tdodaj{flex-wrap:wrap}.tdodaj .plik{flex-basis:100%}.tdodaj select{flex:1 1 150px}input,select{font-size:16px!important}button{min-height:38px}}
 #pAlerty{display:none!important}
 #exGuide figure{position:relative;margin:8px 0 16px;overflow:hidden;border-radius:8px;background:white}
@@ -180,16 +199,6 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 #kiMoje .watchPoster button:hover{background:#193343}
 #kiMoje .watchRow .kiTytulB{font-size:16px}
 @media(max-width:800px){#kiMoje .watchRow{grid-template-columns:clamp(80px,23vw,124px) minmax(0,1fr);gap:10px;align-items:start}#kiMoje .watchRow>:last-child{grid-column:2}}
-.uklad .cztery{grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:12px}
-.uklad .miernik{grid-template-columns:19px minmax(0,1fr) 26%;gap:0 10px;padding:10px 13px;border-top-width:1px;border-left:3px solid var(--acc)}
-.uklad .miernik>.i{width:19px;height:19px;align-self:center}
-.uklad .miernik>div{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 8px}
-.uklad .miernik strong{font-size:18px;margin-left:auto}
-.uklad .miernik>div>small:last-of-type,.uklad .miernik .prad{flex-basis:100%}
-.uklad .miernik>svg:last-child:not(.i){display:block;height:35px}
-.uklad div.miernik>div{grid-column:2/4}
-.uklad div.miernik>.i{align-self:start}
-.uklad .prad{border-top:1px solid var(--linia);padding-top:6px}
 /* ---------- karta sieciowa: adresy, suwak DHCP / recznie, okienka adresow ---------- */
 .ksKarta{padding:16px 0;border-top:1px solid var(--linia)}.ksKarta:first-child{border-top:0;padding-top:4px}
 .ksGora{display:flex;align-items:center;gap:12px}.ksGora>.i{width:26px;height:26px;color:var(--pk-link,#58a6ff)}.ksGora>.odz{margin:0 0 0 auto}
@@ -218,7 +227,7 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 .dmDysk{display:block;width:100%;height:auto;padding:12px 14px;border:1px solid var(--linia);border-radius:12px;background:var(--pole);text-align:left;font-weight:400;color:var(--tekst)}
 .dmDysk[aria-pressed=true]{background:var(--pk-zazn,#12294b);border-color:var(--pk-zazn-ramka,#1f6feb)}
 .dmDysk>span{display:flex;align-items:center;justify-content:space-between;gap:8px}.dmDysk>span+span{margin-top:8px;font-size:12.5px;color:var(--slaby)}.dmDysk b{font-weight:600;overflow-wrap:anywhere}
-.dmTyp{flex:none;padding:2px 7px;border:1px solid var(--ramka);border-radius:6px;font-size:11px;font-weight:700;color:#22d3ee}.dmTyp.USB{color:#fb923c}
+.dmIk{display:flex;align-items:center;gap:9px}.dmIk .i{width:24px;height:24px}.dmTyp{flex:none;padding:2px 7px;border:1px solid var(--ramka);border-radius:6px;font-size:11px;font-weight:700;color:#22d3ee}.dmTyp.USB{color:#fb923c}
 .dmZdr{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}.dmZdr i{width:8px;height:8px;border-radius:50%;background:var(--slaby)}.dmZdr.st-dobry i{background:#2de879}.dmZdr.st-uwaga i{background:#f59e0b}.dmZdr.st-zly i{background:#ef4444}
 #dmNaglowek{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}#dmNaglowek h2{margin:0 0 6px;padding:0;border:0;font-size:20px}.dmMeta{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-size:13px;color:var(--slaby)}.dmMeta>b{padding:2px 9px;border:1px solid var(--linia);border-radius:99px;font-weight:500;color:var(--tekst)}
 .dmZakl{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--linia);border-radius:11px;background:var(--pole)}.dmZakl button{border:0;background:none;color:var(--slaby)}.dmZakl button[aria-pressed=true]{background:var(--pk-zazn,#12294b);color:#fff}
@@ -236,7 +245,7 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 #dmPraca{padding:14px 16px;border:1px solid var(--pk-zazn-ramka,#1f6feb);border-radius:12px;background:var(--karta)}#dmPraca[hidden]{display:none}#dmPraca>div:first-child{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 14px}#dmPraca .miara{margin-top:10px}#dmPraca.zle{border-color:#ef4444}
 #dmKolejka{position:sticky;bottom:12px;z-index:5;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:16px;padding:12px 16px;border:1px solid var(--pk-zazn-ramka,#1f6feb);border-radius:14px;background:var(--menu);box-shadow:0 -6px 24px rgba(0,0,0,.5)}#dmKolejka[hidden]{display:none}#dmKolejka .rzad{margin:0}#dmKolejka>div:first-child{flex:1 1 260px;min-width:0}#dmKOpis{display:block;font-size:12.5px;color:var(--slaby);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 #dmPola{display:grid;gap:12px}#dmPola label{display:grid;gap:4px}#dmPola select{width:100%}#dmPola p,#dmPola ol{margin:0}#dmPola ol{padding-left:22px;max-height:220px;overflow:auto}#dmPola input[type=range]{width:100%;accent-color:var(--akcent)}
-@media(max-width:1050px){.dmRzad{grid-template-columns:minmax(0,1fr)}}
+@container tresc (max-width:782px){.dmRzad{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){#dmKolejka{bottom:calc(72px + env(safe-area-inset-bottom))}.dmZakl{width:100%}.dmZakl button{flex:1}}
 /* ---------- SMB Manager: zakladki i dyski po lewej, udzialy, konta albo adresy po prawej ---------- */
 .smGora{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}.smGora h1{margin:0}.smGora p{display:flex;align-items:center;gap:8px;margin:4px 0 0;font-size:13px}.smGora p i{width:9px;height:9px;border-radius:50%;background:#ef4444}.smGora p i.dziala{background:#2de879;box-shadow:0 0 8px #2de879}.smGora p b{font-weight:600;color:var(--tekst)}.smGora .rzad{margin:0}
@@ -254,7 +263,7 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 .smUpr{border:1px solid var(--linia);border-radius:10px;background:var(--pole)}.smUpr>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}.smUpr>div+div{border-top:1px solid var(--linia)}.smUpr b,.smUpr span>small{display:block}.smUpr small{color:var(--slaby)}
 .smPraw{display:flex;flex-wrap:wrap;gap:6px}.smPraw button{height:auto;padding:6px 11px;font-size:12.5px}.smPraw .p-brak[aria-pressed=true]{color:#fca5a5;border-color:#ef4444;background:#ef444433}.smPraw .p-odczyt[aria-pressed=true]{color:#fcd34d;border-color:#f59e0b;background:#f59e0b33}.smPraw .p-zapis[aria-pressed=true]{color:#6ee7b7;border-color:#10b981;background:#10b98133}
 #smPola details{padding:10px 12px;border:1px solid var(--linia);border-radius:10px}#smPola summary{cursor:pointer}.smPtak{display:flex;align-items:flex-start;gap:10px;margin:12px 0}
-@media(max-width:1050px){#smUklad{grid-template-columns:minmax(0,1fr)}}
+@container tresc (max-width:782px){#smUklad{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.smDwie{grid-template-columns:minmax(0,1fr)}.smPasek input[type=search]{width:100%}}
 /* ---------- File Explorer: dwa panele plikow ---------- */
 #kPanele{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
@@ -263,7 +272,7 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 .kgora{position:relative;display:flex;flex-wrap:wrap;gap:6px;padding:12px 14px}.kdyski{display:contents}.kgora>button,.kdyski button{min-height:30px;padding:0 12px;border-radius:99px;font-size:13px}.kdyski button[aria-pressed=true]{background:var(--pk-zazn,#12294b);border-color:var(--pk-zazn-ramka,#1f6feb)}
 .kwyb{display:inline-flex;align-items:center;gap:7px}.kwyb .i{width:15px;height:15px;margin:0}.kwyb[aria-expanded=true]{border-color:var(--pk-zazn-ramka,#1f6feb)}.kwyb[aria-expanded=true] .kstrz{transform:rotate(180deg)}
 .kmenu{position:absolute;z-index:5;left:14px;top:calc(100% - 6px);box-sizing:border-box;width:min(400px,calc(100% - 28px));max-height:400px;overflow-y:auto;padding:8px;border:1px solid var(--ramka);border-radius:12px;background:var(--karta);box-shadow:0 16px 40px #000a}.kmenu[hidden]{display:none}.kmenu p{margin:8px}
-.kmDysk{display:flex;justify-content:space-between;gap:12px;padding:8px 10px 4px;font-size:12.5px;font-weight:600;color:var(--slaby)}.kmDysk small{white-space:nowrap}.kmenu button{display:block;width:100%;padding:8px 10px;border-color:transparent;background:none;text-align:left;overflow-wrap:anywhere}.kmenu button b,.kmenu button small{display:block}.kmenu button small{color:var(--slaby);font-weight:400}.kmenu button:hover,.kmenu button:focus-visible{background:var(--pk-najazd,#14233a)}.kmenu button[aria-current]{background:var(--pk-zazn,#12294b);border-color:var(--pk-zazn-ramka,#1f6feb)}
+.kmDysk{display:flex;justify-content:space-between;gap:12px;padding:8px 10px 4px;font-size:12.5px;font-weight:600;color:var(--slaby)}.kmDysk>span{display:flex;align-items:center;gap:8px}.kmDysk small{white-space:nowrap}.kmenu button{display:block;width:100%;padding:8px 10px;border-color:transparent;background:none;text-align:left;overflow-wrap:anywhere}.kmenu button b,.kmenu button small{display:block}.kmenu button small{color:var(--slaby);font-weight:400}.kmenu button:hover,.kmenu button:focus-visible{background:var(--pk-najazd,#14233a)}.kmenu button[aria-current]{background:var(--pk-zazn,#12294b);border-color:var(--pk-zazn-ramka,#1f6feb)}
 .ktyt{margin:0 14px 10px;padding:8px 12px;border:1px solid var(--linia);border-radius:9px;background:var(--pole);font:13px/1.4 Consolas,ui-monospace,monospace;color:#22d3ee;overflow-wrap:anywhere}
 .kgl,.kw{display:grid;grid-template-columns:minmax(0,1fr) 82px 86px;align-items:center;gap:0 12px;padding:0 14px}.kgl{padding-bottom:7px;border-bottom:1px solid var(--linia);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--slaby)}.kgl :nth-child(n+2),.kw>:nth-child(n+2){text-align:right}
 .klista{height:max(320px,calc(100vh - 400px));padding:5px 0;overflow-y:auto;outline-offset:-2px;touch-action:manipulation;cursor:default;scrollbar-color:var(--ramka) transparent}
@@ -272,20 +281,26 @@ dialog.szer{max-width:660px}dialog.bardzo{max-width:940px}.siatka2{display:grid;
 .kstan{min-height:58px;padding:9px 14px;border-top:1px solid var(--linia);font-size:13px;overflow-wrap:anywhere}.kstan>:last-child{color:var(--slaby)}
 @media(max-width:760px){#kPanele{grid-template-columns:minmax(0,1fr)}.kpan+.kpan{display:none}.kgl,.kw{grid-template-columns:minmax(0,1fr) 76px}.kgl :nth-child(3),.kw>:nth-child(3){display:none}.kw{min-height:42px}.kfun{width:100%}.kfun button{flex:1 1 140px}.kfun b{display:none}.klista{height:max(280px,calc(100vh - 480px))}}
 /* ---------- Foldery i tagi: schemat, drogi filmow i kreator ---------- */
-.ftSchemat{display:grid;gap:14px;margin:16px 0}.ftTor{--ft:#10b981;padding:14px 16px;border:1px solid color-mix(in srgb,var(--ft) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--ft) 8%,var(--pole))}.ftDorosli{--ft:#ec4899}.ftDla{display:block;margin-bottom:12px;color:var(--ft);font-size:15px}
-.ftTor ol{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:34px;margin:0;padding:0;list-style:none}.ftTor li{position:relative;display:grid;justify-items:center;align-content:start;gap:4px;padding:12px 8px;border:1px solid var(--linia);border-radius:12px;background:var(--karta);text-align:center}.ftTor li .i{width:24px;height:24px;margin:0;color:var(--ft)}.ftTor li small{color:var(--slaby)}.ftTor li b{overflow-wrap:anywhere}
-.ftTor li+li:before{content:"";position:absolute;left:-27px;top:50%;width:18px;height:2px;background:var(--ft)}.ftTor li+li:after{content:"";position:absolute;left:-17px;top:50%;width:8px;height:8px;border:solid var(--ft);border-width:2px 2px 0 0;transform:translateY(-3px) rotate(45deg)}
+.ftTor{--ft:#10b981;padding:14px 16px;border:1px solid color-mix(in srgb,var(--ft) 45%,transparent);border-radius:14px;background:color-mix(in srgb,var(--ft) 8%,var(--pole))}.ftDorosli{--ft:#ec4899}.ftDla{display:block;margin-bottom:12px;color:var(--ft);font-size:15px}
+.ftDzieci{--ft:#22d3ee}.ftTor table{width:100%;border-collapse:collapse}.ftTor th{padding:4px 8px;color:var(--slaby);font-size:12px;font-weight:500;text-align:left}.ftTor td{padding:8px;border-top:1px solid var(--linia);vertical-align:middle}.ftTor td small{display:block;color:var(--slaby)}.ftTor code{overflow-wrap:anywhere}#ftDrogi{display:grid;gap:14px;margin:16px 0}
+#ftDyski{display:grid;gap:12px;margin-top:14px}.ftDysk{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 18px;padding:14px 16px;border:1px solid var(--linia);border-radius:12px;background:var(--pole)}.ftIkona{flex:none;display:grid;justify-items:center;gap:3px;width:60px}.ftIkona .i{width:52px;height:52px;stroke-width:1.3}.ftIkona small{color:#fb923c;font-size:11px;font-weight:700;letter-spacing:.06em}.ftDyskOpis{flex:1 1 260px;min-width:0}.ftDyskOpis p{margin:6px 0 0}.ftDyskOpis small{color:var(--slaby);overflow-wrap:anywhere}.ftDyskNazwa{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;font-size:16px}
+.ftStan{padding:2px 10px;border:1px solid var(--ramka);border-radius:99px;color:var(--slaby);font-size:12px;font-weight:600}.ftStan.ok{color:#6ee7b7;border-color:#10b98166;background:#10b98122}.ftStan.ostrz{color:#fbbf24;border-color:#f59e0b66;background:#f59e0b22}.ftStan.zle{color:var(--zle);border-color:currentColor}
+#ftPolecenie{margin-top:14px;padding:14px 16px;border:1px solid #f59e0b88;border-radius:12px;background:#f59e0b14}#ftPolecenie h3{margin:0 0 6px}#ftPolecenie code{overflow-wrap:anywhere;user-select:all}
+#ftOkno{max-width:560px}#ftOkTresc>*{margin:0 0 10px}#ftOkTresc h3{margin-top:16px;font-size:15px}#ftOkBlad:empty{display:none}#ftOkGuziki{justify-content:flex-end;margin-top:16px}.ftDrzewo{display:grid;gap:6px;padding:12px 14px;border:1px solid var(--linia);border-radius:10px;background:var(--pole);list-style:none}.ftDrzewo li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}.ftDrzewo code{color:#22d3ee}.ftKonto{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,2fr);gap:10px;align-items:center}
 .ftKto{display:flex;flex-wrap:wrap;gap:6px}.ftKto i{padding:2px 10px;border:1px solid var(--ramka);border-radius:99px;font-size:12px;font-style:normal;font-weight:600;white-space:nowrap}.ftKto .tak{color:#6ee7b7;border-color:#10b98166;background:#10b98122}.ftKto .nie{color:var(--slaby);text-decoration:line-through}
 .ftPojecia{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.ftPojecia>div{padding:12px 14px;border:1px solid var(--linia);border-radius:12px;background:var(--pole)}.ftPojecia h3{display:flex;align-items:center;gap:8px;margin:0 0 6px;font-size:14.5px}.ftPojecia h3 .i{flex:none;margin:0;color:var(--pk-link,#58a6ff)}.ftPojecia p{margin:0}
 #tagi{display:grid;gap:12px;margin:14px 0}.ftKarta{display:grid;gap:12px;padding:14px 16px;border:1px solid var(--linia);border-radius:12px;background:var(--pole)}.ftKarta.zle{border-color:#f59e0b88}
 .ftGora{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px}.ftGora .nazwa{font-size:16px;font-weight:700}.ftGora>:first-child{margin-right:auto}.ftGora>input{flex:1 1 220px}
 .ftDroga{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:30px}.ftDroga>div{position:relative;display:grid;align-content:start;gap:5px;min-width:0}.ftDroga small{color:var(--slaby)}.ftDroga input{width:100%}.ftDroga>div>b,.ftDroga>div>span{overflow-wrap:anywhere;font-weight:500}.ftDroga>div+div:before{content:"";position:absolute;left:-21px;top:31px;width:9px;height:9px;border:solid var(--pk-link,#58a6ff);border-width:2px 2px 0 0;transform:rotate(45deg)}
 .ftKarta>.uwaga{margin:0}
-#ftNowa{display:grid;gap:16px;max-width:820px}#ftNowa fieldset{display:flex;flex-wrap:wrap;gap:10px;margin:0;padding:0;border:0}#ftNowa legend,.ftNazwa>span{margin-bottom:8px;padding:0;font-weight:600}#ftNowa fieldset label{position:relative;cursor:pointer}#ftNowa fieldset input{position:absolute;opacity:0}#ftNowa fieldset span{display:block;padding:9px 18px;border:1px solid var(--ramka);border-radius:10px;background:var(--pk-guzik,#101d31)}#ftNowa fieldset input:checked+span{background:var(--pk-zazn,#12294b);border-color:var(--pk-zazn-ramka,#1f6feb);font-weight:600}#ftNowa fieldset input:focus-visible+span{outline:2px solid var(--pk-fokus,#2f81f7);outline-offset:2px}
-.ftNazwa{display:grid}.ftNazwa input{max-width:360px}.ftPlan{display:grid;gap:6px;padding:12px 14px;border:1px dashed var(--ramka);border-radius:12px}.ftPlan b,#ftWynik b{color:#22d3ee;overflow-wrap:anywhere}#ftNowa .uwaga{margin:0}#ftNowa .uwaga:empty{display:none}#ftWynik{margin-top:16px;padding:14px 16px;border:1px solid #10b98188;border-radius:12px;background:#10b98114}#ftWynik ol{margin:8px 0 12px;padding-left:22px}#ftWynik li{margin:5px 0}
 #ftWiecej{margin-top:20px;padding-top:14px;border-top:1px solid var(--linia)}#ftWiecej summary{cursor:pointer;color:var(--slaby)}#ftWiecej[open] summary{margin-bottom:14px}#ftWiecej .dwa{margin-top:16px}
-@media(max-width:1050px){.ftPojecia{grid-template-columns:minmax(0,1fr)}.ftDroga{grid-template-columns:repeat(2,minmax(0,1fr))}.ftDroga>div:nth-child(3):before{display:none}}
-@media(max-width:760px){.ftTor ol{grid-template-columns:minmax(0,1fr);gap:26px}.ftTor li+li:before{left:50%;top:-21px;width:2px;height:13px}.ftTor li+li:after{left:50%;top:-15px;transform:translateX(-3px) rotate(135deg)}.ftDroga{grid-template-columns:minmax(0,1fr);gap:12px}.ftDroga>div:before{display:none}}
+@container tresc (max-width:782px){.ftPojecia{grid-template-columns:minmax(0,1fr)}.ftDroga{grid-template-columns:repeat(2,minmax(0,1fr))}.ftDroga>div:nth-child(3):before{display:none}}
+@media(max-width:760px){.ftTor thead{display:none}.ftTor tr{display:grid;gap:4px;padding:8px 0;border-top:1px solid var(--linia)}.ftTor td{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px;padding:2px 0;border:0}.ftTor td:before{content:attr(data-kol);color:var(--slaby);font-size:12px}.ftDroga{grid-template-columns:minmax(0,1fr);gap:12px}.ftDroga>div:before{display:none}}
+/* ---------- zgoda administratora: przycisk i okno z haslem ---------- */
+.adBlok details{margin-top:12px}.adBlok summary,#adSzcz summary{cursor:pointer;color:var(--slaby)}.adBlok code{overflow-wrap:anywhere;user-select:all}.adBlok details p{margin:8px 0}
+#adOkno{width:min(520px,calc(100vw - 32px))}#adF>*{margin:0 0 12px}#adF label{display:grid;gap:6px}#adHaslo{width:100%}#adBlad:empty{display:none}#adF #adGuziki{justify-content:flex-end;margin:16px 0 0}#adLog{max-height:200px;overflow:auto;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#adStan{display:flex;align-items:center;gap:10px}#adStan[hidden]{display:none}#adStan.trwa:before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--linia);border-top-color:#ec4899;border-radius:50%;animation:adKrec 1s linear infinite}#adStan.ok:before{content:"✓";color:#6ee7b7;font-weight:700}@keyframes adKrec{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#adStan.trwa:before{animation:none}}
 /* ---------- menu: bloki na komputerze, dolny pasek na telefonie ---------- */
 #panel{grid-template-columns:228px minmax(0,1fr)}
 #dolny,.tylkoTel,#mTlo{display:none}
@@ -352,6 +367,15 @@ nav.otwarte{display:block}nav .mGr{display:none;margin:0}nav .mGr.wybrana{displa
 @media(max-width:760px){.glowka h1{font-size:18px;padding-right:10px}#fala{opacity:.3}}.bSrv{margin:0 0 14px;padding:0 0 12px;border-bottom:1px solid var(--linia)}.bSrv .tytul{justify-content:space-between}.bSrv h2{margin:0;font-size:19px;overflow-wrap:anywhere}.bSrv p{margin:2px 0 0;font-size:13px;color:var(--slaby)}#dkGr[hidden],#dkDol[hidden]{display:none!important}#dkLista{margin-top:12px}#dkLista td small{display:block;overflow-wrap:anywhere}#dkLista input{width:18px;height:18px}#dkMenu span{overflow:hidden;text-overflow:ellipsis}
 @media(max-width:760px){#dolny.szesc{grid-template-columns:repeat(6,minmax(0,1fr))}#dolny.szesc a,#dolny.szesc button{font-size:9.5px}
 #dkLista table,#dkLista tbody{display:block;min-width:0}#dkLista tr{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:11px 0;border-bottom:1px solid var(--linia)}#dkLista tr:has(th){display:none}#dkLista td{border:0;padding:0}#dkLista td:nth-child(3){grid-row:1;grid-column:2}#dkLista td:nth-child(4) label:after{content:" W menu"}#dkLista td:nth-child(4) label{display:flex;align-items:center;gap:8px;min-height:40px}#dkLista td:nth-child(5){grid-column:2;grid-row:2/4;align-self:end}}
+/* ---------- panel boczny: stan Raspberry Pi po prawej stronie kazdej zakladki ---------- */
+/* Srodek (#tresc) jest wezszy od okna, wiec strony dopasowuja uklad do niego: @container tresc zamiast @media. */
+#tresc{min-width:0;container:tresc/inline-size}#tresc .glowka{margin-right:0}#tresc #fala{right:0}
+#bok{min-width:0}#bok .tytul .stan{margin-left:auto}#bok .tytul{gap:8px}
+@media(min-width:1151px){#bok{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--ramka) transparent}#bok>section:last-child{margin-bottom:0}}
+@media(min-width:1151px) and (max-width:1550px){.uklad,.zwarty .uklad{grid-template-columns:minmax(0,1fr) 310px;gap:14px}#bok section{padding:12px 14px}#bok .bPier{gap:8px}}
+/* dyski na USB */
+#bok .dysk{grid-template-columns:26px minmax(0,1fr)}#bok .dysk>.i{width:26px;height:26px}.i.usb{color:#fb923c}
+#bok .dysk .gora>:last-child,#bok .dysk .dol>:first-child,#speedStart{white-space:nowrap}#bok .dysk .dol{flex-wrap:wrap;gap:0 10px}.dmWol td:nth-child(2){white-space:nowrap}
 /* ---------- jezyk i widok kompaktowy ---------- */
 #gPas{display:flex;justify-content:flex-end;align-items:center;gap:10px;margin:-6px 0 8px}#gPas~* .glowka{margin-top:0}
 .jez{display:inline-flex;gap:3px;padding:3px;border:1px solid var(--linia);border-radius:9px;background:var(--karta)}.jez button{min-height:26px;padding:1px 11px;border:1px solid transparent;border-radius:6px;background:none;color:var(--slaby);font-size:13px;font-weight:600}
@@ -361,7 +385,7 @@ nav.otwarte{display:block}nav .mGr{display:none;margin:0}nav .mGr.wybrana{displa
 #gZwarty{white-space:nowrap}@media(max-width:760px){#gPas{margin:0 0 8px}.jez button{min-height:36px;padding:1px 15px}#gZwarty{min-height:44px}}
 .zwarty body{font-size:13.5px;line-height:1.35}.zwarty small{font-size:12px}.zwarty p{margin-bottom:6px}
 .zwarty h1{font-size:19px;margin-bottom:8px}.zwarty h2{font-size:14.5px}.zwarty h3{font-size:13.5px;margin-top:8px}.zwarty .glowka{min-height:42px;padding-top:3px;padding-bottom:3px}.zwarty .glowka h1{font-size:18px;margin:0}.zwarty #fala{height:42px}
-.zwarty section{padding:9px 14px 10px;margin-bottom:10px}.zwarty section>h2{margin:0 0 7px!important;padding:0 0 6px}.zwarty h2:has(.i){margin-bottom:5px}.zwarty h2 .i{width:18px;height:18px}.zwarty .uklad{gap:10px}.zwarty .uklad section{margin-bottom:10px}
+.zwarty section{padding:9px 14px 10px;margin-bottom:10px}.zwarty section>h2{margin:0 0 7px!important;padding:0 0 6px}.zwarty h2:has(.i){margin-bottom:5px}.zwarty h2 .i{width:18px;height:18px}.zwarty .uklad{gap:10px}.zwarty #bok section{margin-bottom:10px}
 .zwarty th,.zwarty td{padding-top:4px;padding-bottom:4px}.zwarty #gPas{margin-bottom:4px}
 .zwarty .sw{padding:5px 0}.zwarty .sglowa{margin-bottom:7px;padding-bottom:6px}.zwarty .sstopa{padding-top:8px}.zwarty .poz,.zwarty .wiersz,.zwarty .edyt,.zwarty .hrzad,.zwarty .kiRzad{padding-top:4px;padding-bottom:4px}
 .zwarty .urz{padding-top:4px;padding-bottom:4px}.zwarty .dysk,.zwarty .lacze{padding-top:3px;padding-bottom:3px}.zwarty .bWier{padding:1px 0;font-size:12.5px}.zwarty .bOpis{margin-top:7px;padding-top:6px}.zwarty .bRing{max-width:72px;margin-bottom:3px}.zwarty .bMoc{padding:5px 11px;margin-bottom:6px}.zwarty .bMoc strong{font-size:17px}.zwarty .bSrv{margin-bottom:8px;padding-bottom:7px}.zwarty .bSrv h2{font-size:16px}
@@ -1434,6 +1458,7 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <symbol id="i-klodka" viewBox="0 0 24 24"><rect x="4.500" y="10.500" width="15" height="10" rx="2.500"/><path d="M8 10.500V7.500a4 4 0 0 1 8 0v3"/></symbol>
 <symbol id="i-plik" viewBox="0 0 24 24"><path d="M5 2h9l5 5v15H5zM14 2v5h5"/></symbol>
 <symbol id="i-wyzej" viewBox="0 0 24 24"><path d="M12 20V5M5 12l7-7 7 7"/></symbol>
+<symbol id="i-dysk-usb" viewBox="0 0 24 24"><rect x="3" y="1.500" width="18" height="21" rx="3"/><path d="M12 19V6M10.300 7.700 12 5.500l1.700 2.200M12 16l-3.500-2.500v-2M12 14l3.500-2.500V9.700" stroke-width="1.500"/><circle cx="12" cy="18.800" r="1.200" fill="currentColor" stroke="none"/><circle cx="8.500" cy="11" r="1.200" fill="currentColor" stroke="none"/><path d="M14.400 8h2.200v2.200h-2.200z" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-dysk" viewBox="0 0 24 24"><path d="M2 13 6 6h12l4 7v5H2zM2 13h20M6 15.700h.01M9.500 15.700h.01"/></symbol>
 <symbol id="i-siec" viewBox="0 0 24 24"><circle cx="12" cy="5" r="3"/><circle cx="5" cy="18.500" r="3"/><circle cx="19" cy="18.500" r="3"/><path d="M12 8v4M7 16l5-4 5 4"/></symbol>
 <symbol id="i-lan" viewBox="0 0 24 24"><path d="M2.500 4h19v15H17v1.500H7V19H2.500zM7 4v4M10.300 4v4M13.700 4v4M17 4v4"/></symbol>
@@ -1500,57 +1525,40 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 </div>
 <main>
 <div id="gPas"><div id="igPasek" role="group" aria-label="Integracje"></div><div class="tryb" role="group" aria-label="Tryb ekranu"><button type="button" data-tryb="tv" title="Tryb telewizora" aria-label="Tryb telewizora"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 7h19v13h-19zM8 2.500 12 7l4-4.500"/></svg></button><button type="button" data-tryb="pc" title="Tryb komputera" aria-label="Tryb komputera"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 3.500h19v13h-19zM12 16.500v4M7.500 20.500h9"/></svg></button></div><button type="button" id="gZwarty" aria-pressed="false" title="Mniejsze odstępy i napisy w całym panelu"><svg class="i"><use href="#i-zwarty"/></svg><span>Widok kompaktowy</span></button><div class="jez" role="group" aria-label="Język"><button type="button" data-jez="pl" lang="pl" title="Polski" aria-pressed="false">PL</button><button type="button" data-jez="en" lang="en" title="English" aria-pressed="false">EN</button></div></div>
+<div class="uklad"><div id="tresc">
 <div data-str="pulpit"><div class="glowka"><svg id="fala" viewBox="0 0 900 118" preserveAspectRatio="none" aria-hidden="true"></svg>
-<h1>Pobierz film</h1>
-<button id="odswiezPulpit" class="kwadrat" aria-label="Odśwież" title="Odśwież"><svg class="i"><use href="#i-odswiez"/></svg></button></div>
+<h1>Pobierz film</h1></div>
 <a id="pAlerty" href="#alerty" class="uwaga" role="status" hidden></a>
 
-<div class="uklad"><div style="min-width:0"><section id="tKarta"><h2><svg class="i"><use href="#i-pobierz"/></svg>Torrenty<span id="tSuma"></span></h2>
+<section id="tKarta"><h2><svg class="i"><use href="#i-pobierz"/></svg>Torrenty<span id="tSuma"></span></h2>
 <form id="tForm" class="tdodaj"><button type="button" id="tWybierz" class="neon">Dodaj plik torrent</button><label class="plik"><input type="file" id="tPlik" accept=".torrent" multiple><span id="tNazwa">Wybierz lub upuść plik .torrent</span></label><select id="tTag" aria-label="Tag i folder docelowy" required></select><button class="glowny">Wyślij</button></form>
 <div class="tlista" id="tLista" tabindex="0" role="region" aria-label="Lista torrentów"></div></section><section id="tHist" hidden></section></div>
-<div><section aria-label="Stan serwera"><div class="bSrv"><div class="tytul"><h2 id="tytul">Serwer</h2><span id="online" class="stan" role="status">Online</span></div><p id="model"></p></div><div id="bPier" class="bPier"></div><div id="bOpis" class="bOpis"></div></section><section id="bPrad"><h2><svg class="i"><use href="#i-prad"/></svg>Zasilanie</h2><div id="bPradD"></div></section><section><h2><svg class="i"><use href="#i-glob"/></svg>Internet</h2><div class="net" id="internet"></div>
-<div class="test"><select data-karty id="speedKarta" aria-label="Karta sieciowa do testu"></select><button id="speedStart" class="glowny"><svg class="i"><use href="#i-graj"/></svg>Uruchom test</button></div>
-<p>Cloudflare · ok. 25 s · ponad 1 GB danych</p><progress id="speedPasek" max="1" value="0" aria-label="Postęp speed testu" hidden></progress><div id="speedEtap" role="status"></div><details id="speedHistoria" hidden><summary id="speedOstatni"></summary><div class="tab" id="speedWyniki"></div></details></section>
-<section><h2><svg class="i"><use href="#i-dyski"/></svg>Dyski</h2><div id="dyski"></div></section>
-<section><h2><svg class="i"><use href="#i-siec"/></svg>Sieć lokalna</h2><div id="lacza"></div></section></div></div></div>
-
 <div data-str="tagiStr" hidden><h1>Foldery i tagi</h1>
-<section><h2>Jak film trafia do właściwej osoby</h2>
-<p>O tym, kto zobaczy film, decydujesz już przy pobieraniu: wybierasz tag albo wrzucasz plik .torrent do odpowiedniego hotfolderu. Reszta dzieje się sama.</p>
-<div class="ftSchemat">
-<div class="ftTor ftRodzina"><b class="ftDla">Film dla całej rodziny</b><ol>
-<li><svg class="i"><use href="#i-plik"/></svg><small>Plik</small><b>bajka.torrent</b></li>
-<li><svg class="i"><use href="#i-pobierz"/></svg><small>Hotfolder i tag</small><b>Jellyfin-Filmy</b></li>
-<li><svg class="i"><use href="#i-folder"/></svg><small>Folder na dysku</small><b>Jellyfin/Filmy</b></li>
-<li><svg class="i"><use href="#i-film"/></svg><small>W Jellyfin widzą</small><span class="ftKto"><i class="tak">Rodzic</i><i class="tak">Dziecko</i></span></li></ol></div>
-<div class="ftTor ftDorosli"><b class="ftDla">Film tylko dla dorosłych</b><ol>
-<li><svg class="i"><use href="#i-plik"/></svg><small>Plik</small><b>horror.torrent</b></li>
-<li><svg class="i"><use href="#i-pobierz"/></svg><small>Hotfolder i tag</small><b>Jellyfin-Filmy_Dorosli</b></li>
-<li><svg class="i"><use href="#i-folder"/></svg><small>Folder na dysku</small><b>Jellyfin/Filmy_Dorosli</b></li>
-<li><svg class="i"><use href="#i-klodka"/></svg><small>W Jellyfin widzą</small><span class="ftKto"><i class="tak">Rodzic</i><i class="nie">Dziecko</i></span></li></ol></div></div>
+<section><h2>Przygotuj dysk do pracy z BAKAJ</h2>
+<p>Najpierw sformatuj dysk i podłącz go na stałe w <a href="#dyski">Disk Managerze</a>. Potem kliknij tutaj przycisk przy dysku. Panel sprawdzi, co już na nim jest, i utworzy brakujące foldery, tagi oraz biblioteki w Jellyfin. Pliki, które są na dysku, zostają bez zmian.</p>
+<p class="uwaga" id="ftBlad" hidden></p>
+<div id="ftPolecenie" hidden><h3>Pokaż Jellyfinowi nowy dysk</h3><p>Robi się to tylko raz, kolejne dyski Jellyfin zobaczy sam. Kliknij przycisk i wpisz hasło do Raspberry Pi. Jellyfin uruchomi się ponownie, więc nie rób tego w trakcie filmu.</p><div id="ftPolTekst"></div></div>
+<div id="ftDyski"><p>Szukam dysków…</p></div></section>
+
+<section><h2>Gdzie trafiają filmy</h2><p>Tag wybierasz przy dodawaniu torrenta. Mówi on, na który dysk trafi film i kto go zobaczy. Numer w nazwie to numer dysku.</p>
+<div id="ftDrogi"></div>
 <div class="ftPojecia">
 <div><h3><svg class="i"><use href="#i-pobierz"/></svg>Hotfolder: skrzynka na pliki .torrent</h3><p>Folder, którego pilnuje qBittorrent. Wrzucasz do niego plik .torrent, a pobieranie rusza samo. Każdy hotfolder ma swój tag.</p></div>
 <div><h3><svg class="i"><use href="#i-bilet"/></svg>Tag: naklejka z adresem</h3><p>Mówi, dokąd skopiować gotowy film. Dostaje go każdy torrent z hotfolderu. Możesz go też wybrać na stronie „Pobierz film”, gdy dodajesz torrent.</p></div>
-<div><h3><svg class="i"><use href="#i-folder"/></svg>Folder na filmy: półka na dysku</h3><p>Tu leżą gotowe filmy. Jellyfin pokazuje ten folder jako bibliotekę, a na każdym koncie zaznaczasz, które biblioteki ono widzi.</p></div></div></section>
+<div><h3><svg class="i"><use href="#i-folder"/></svg>Folder na filmy: półka na dysku</h3><p>Tu leżą gotowe filmy. Jellyfin pokazuje je w bibliotekach, a każde konto widzi tylko swoje.</p></div></div></section>
 
-<section><h2>Twoje drogi filmów</h2><p>Każda karta to jedna droga: od hotfolderu, przez folder na dysku, do osób, które zobaczą film.</p><p id="info"></p>
-<p class="uwaga" id="ftBlad" hidden></p><div id="tagi"></div><datalist id="foldery"></datalist><div id="fWolne"></div>
+<section id="ftWlasne"><h2>Wcześniejsze i własne tagi</h2><p>Te tagi mają inny układ folderów niż standardowy. Działają dalej i możesz je zmieniać albo usunąć.</p><p id="info"></p>
+<div id="tagi"></div><datalist id="foldery"></datalist><div id="fWolne"></div>
 <div class="rzad"><button id="zapisz" class="glowny" disabled>Zapisz zmiany</button><button id="cofnij" disabled>Cofnij zmiany</button></div>
-<p style="margin-top:12px"><small>Zmiana hotfolderów uruchamia qBittorrent ponownie (do minuty). Pobieranie wznowi się samo.</small></p></section>
-
-<section><h2>Dodaj nową drogę</h2><p>Odpowiedz na trzy pytania. Folder na filmy, hotfolder i tag powstaną za jednym razem.</p>
-<form id="ftNowa" autocomplete="off"><fieldset><legend>1. Co będziesz pobierać?</legend><label><input type="radio" name="co" value="film" checked><span>Filmy</span></label><label><input type="radio" name="co" value="serial"><span>Seriale</span></label></fieldset>
-<fieldset><legend>2. Kto ma to oglądać?</legend><label><input type="radio" name="kto" value="rodzina" checked><span>Cała rodzina</span></label><label><input type="radio" name="kto" value="dorosli"><span>Tylko dorośli</span></label></fieldset>
-<label class="ftNazwa"><span>3. Jak to nazwać?</span><input type="text" name="nazwa" maxlength="24" placeholder="np. Bajki" required></label>
-<div class="ftPlan" id="ftPlan"></div><p class="uwaga" id="ftUwaga" role="alert"></p><div class="rzad"><button class="glowny" id="ftUtworz">Utwórz wszystko</button></div></form>
-<div id="ftWynik" role="status" hidden></div>
+<p style="margin-top:12px"><small>Zmiana hotfolderów uruchamia qBittorrent ponownie (do minuty). Pobieranie wznowi się samo.</small></p>
 <details id="ftWiecej"><summary>Dla zaawansowanych: sam tag, sam folder albo sam hotfolder</summary>
 <div class="rzad"><button id="dodaj" type="button">Dodaj tag ręcznie</button></div><div class="dwa">
-<form id="fFilm"><h3>Folder na filmy lub seriale</h3><p>Powstanie na dysku z filmami. Możesz go potem wybrać jako folder tagu i dodać jako bibliotekę w Jellyfin.</p>
+<form id="fFilm"><h3>Folder na filmy lub seriale</h3><p>Powstanie na głównym dysku z filmami. Możesz go potem wybrać jako folder tagu i dodać jako bibliotekę w Jellyfin.</p>
 <div class="rzad dol"><label><small>Utwórz w</small><select name="gdzie"></select></label><label><small>Nazwa folderu</small><input type="text" name="nazwa" maxlength="100" placeholder="np. Bajki" autocomplete="off" required></label><button>Utwórz folder</button></div></form>
 <form id="fHot"><h3>Hotfolder na pliki .torrent</h3><p>Powstanie w folderze „torrenty”. Zacznie działać, gdy dodasz dla niego tag o tej samej nazwie.</p>
 <div class="rzad dol"><label><small>Nazwa hotfolderu</small><input type="text" name="nazwa" maxlength="40" placeholder="np. Jellyfin-Bajki" autocomplete="off" required></label><button>Utwórz hotfolder</button></div></form></div>
-<div id="fWynik" role="status" hidden></div></details></section></div>
+<div id="fWynik" role="status" hidden></div></details></section>
+<dialog id="ftOkno" aria-labelledby="ftOkTytul"><form id="ftOkF"><h2 id="ftOkTytul"></h2><div id="ftOkTresc"></div><p id="ftOkBlad" class="uwaga" role="alert"></p><div class="rzad" id="ftOkGuziki"></div></form></dialog></div>
 <div data-str="kino" hidden><h1>Szukaj Filmów</h1>
 <div class="rzad" id="kiWidoki" role="group" aria-label="Widok kina"><button data-w="miesiace">Kino</button><button data-w="vod">Platformy streamingowe</button><button data-w="zrodla">Platformy i źródła</button></div>
 <section id="szukajka" style="margin-bottom:14px">
@@ -1616,7 +1624,7 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <section><h2>Historia skanów</h2><div id="nHistoria" tabindex="0" role="region" aria-label="Historia skanów"></div><div class="rzad"><button id="nDziennik">Pokaż w dzienniku</button></div></section></div></div></div>
 
 <div data-str="smb" hidden><div class="smGora"><div><h1>SMB Manager</h1><p id="smStan"></p></div><div class="rzad"><button type="button" id="smRestart">Restart Samba</button><button type="button" id="smKonf">Podgląd smb.conf</button><button type="button" id="smNowy" class="glowny">Nowy udział SMB</button></div></div>
-<section id="smInst" hidden><h2 id="smInstT">Włącz SMB Managera</h2><p>Zmiana udziałów i kont wymaga jednorazowej zgody administratora. Uruchom na serwerze to polecenie i odśwież stronę:</p><pre id="smPolecenie"></pre></section>
+<section id="smInst" hidden><h2 id="smInstT">Włącz SMB Managera</h2><p>Zmiana udziałów i kont wymaga jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="smPolecenie"></div></section>
 <div id="smUklad"><section id="smLewa"><div class="smNaw" role="group" aria-label="SMB Manager"><button type="button" data-sm="udzialy"><svg class="i"><use href="#i-folder"/></svg><span>Udostępnione foldery</span><b id="smIleU"></b></button><button type="button" data-sm="konta"><svg class="i"><use href="#i-klodka"/></svg><span>Użytkownicy SMB</span><b id="smIleK"></b></button><button type="button" data-sm="polaczenia"><svg class="i"><use href="#i-siec"/></svg><span>Połączenia i info</span></button></div>
 <h2>Podłączone dyski</h2><div id="smDyski"></div></section>
 <div id="smPrawa">
@@ -1638,8 +1646,8 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <div id="karty"></div></section></div>
 
 <div data-str="dyski" hidden><h1>Disk Manager</h1>
-<section id="dmInst" hidden><h2 id="dmInstT">Włącz Disk Managera</h2><p>Zmiany na dyskach, odczyt S.M.A.R.T. i testy wymagają jednorazowej zgody administratora. Uruchom na serwerze to polecenie i odśwież listę dysków:</p><pre id="dmPolecenie"></pre></section>
-<section id="dmSzInst" hidden><h2>Włącz obsługę zaszyfrowanych dysków</h2><p>Rozpoznawanie szyfrowania i odblokowanie BitLockera wymagają jednorazowej zgody administratora. Uruchom na serwerze to polecenie i odśwież listę dysków:</p><pre id="dmSzPolecenie"></pre></section>
+<section id="dmInst" hidden><h2 id="dmInstT">Włącz Disk Managera</h2><p>Zmiany na dyskach, odczyt S.M.A.R.T. i testy wymagają jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="dmPolecenie"></div></section>
+<section id="dmSzInst" hidden><h2>Włącz obsługę zaszyfrowanych dysków</h2><p>Rozpoznawanie szyfrowania i odblokowanie BitLockera wymagają jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="dmSzPolecenie"></div></section>
 <div id="dmUkladDyskow"><div id="dmPraca" role="status" hidden></div>
 <section><div class="dmGlowa"><h2>Woluminy</h2><button type="button" id="dmOdswiez">Skanuj ponownie dyski</button></div><div class="tab" id="dmTab"></div></section>
 <section><div class="dmGlowa"><h2>Układ dysków <span id="dmIle"></span></h2><small>Prawy przycisk myszy otwiera menu dysku lub partycji.</small></div><div id="dmLista"></div><div class="dmLegenda" id="dmLegenda"></div></section></div>
@@ -1754,7 +1762,7 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <section><div class="sglowa"><h2>Automatyczny restart</h2><button type="button" id="rgDodaj">Dodaj regułę</button></div><p>Gdy monitorowane urządzenie przestaje odpowiadać, wtyczka na chwilę odcina mu prąd. Panel wstrzymuje się, gdy nie działa internet albo nie odpowiada większość sieci, bo wtedy restart nic nie da.</p><div class="tab" id="rgLista"></div></section>
 <section><div class="sglowa"><h2>Historia</h2></div><div id="wtLog"></div></section></div>
 
-<div data-ust="aktywnosc"><section id="akInst" hidden><div class="sglowa"><h2>Włącz zapis poleceń</h2></div><p>Próby połączeń i polecenia sudo widać już teraz. Zapis wszystkich poleceń z terminala wymaga jednorazowej zgody administratora. Uruchom na serwerze to polecenie i odśwież stronę:</p><pre id="akPolecenie"></pre></section>
+<div data-ust="aktywnosc"><section id="akInst" hidden><div class="sglowa"><h2>Włącz zapis poleceń</h2></div><p>Próby połączeń i polecenia sudo widać już teraz. Zapis wszystkich poleceń z terminala wymaga jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="akPolecenie"></div></section>
 <section><div class="sglowa"><h2>Activity Log</h2><small id="akIle"></small></div><p>Aktywność z całego Raspberry Pi: logowania SSH i do panelu, nieudane próby, polecenia, zmiany kont i uruchomienia systemu.</p>
 <div class="rzad" style="margin-top:0" id="akFiltr" role="group" aria-label="Rodzaj wpisów"></div><div class="rzad" id="akZakres"></div>
 <div class="rzad"><input type="search" id="akSzukaj" placeholder="Szukaj: adres IP, użytkownik, polecenie…" aria-label="Szukaj w logu" style="flex:1 1 240px;width:auto"><label class="pole"><input type="checkbox" id="akZle">Tylko nieudane</label><button type="button" id="akOdswiez">Odśwież</button></div>
@@ -1769,18 +1777,24 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <label class="pole"><input type="checkbox" id="dkWl"><span>Pokaż kategorię Docker w menu</span></label>
 <p id="dkBlad" class="uwaga" role="alert" hidden></p><div class="tab" id="dkLista"></div>
 <p>Przyciski w menu otwierają stronę programu w nowej karcie. Lista pochodzi z pliku compose.yaml, więc nowy program pojawi się tu po dodaniu go do tego pliku. Wersje i aktualizacje są w zakładce <a href="#ustawienia/system">Aktualizacja systemu</a>.</p><p id="dkInne" hidden></p></section>
-<div data-ust="system"><section><div class="sglowa"><h2>Składniki</h2><button type="button" id="skSprawdz" class="glowny">Sprawdź aktualizacje</button></div>
+<div data-ust="system">
+<section id="paKarta"><div class="sglowa"><div class="paTytul"><h2>Aktualizacja BAKAJ</h2><span id="paZnak" class="odz" role="status"></span></div><small id="paKiedy"></small></div>
+<p id="paWynik" role="status" hidden></p>
+<div class="paMetody"><div class="paMetoda"><h3><svg class="paIk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 9.5c0 4-6 3-11 6.5"/></svg>Aktualizacja przez GitHub</h3>
+<p>Panel sam pobiera najnowsze wydanie z repozytorium.</p>
+<label for="paRepo"><small>Repozytorium GitHub</small></label><input type="text" id="paRepo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160">
+<p id="paGitStan"></p><button type="button" class="glowny" id="paGitSprawdz">Sprawdź aktualizacje</button><a id="paGitStrona" target="_blank" rel="noopener noreferrer">Wszystkie wydania na GitHubie ↗</a></div>
+<div class="paMetoda"><h3><svg class="paIk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.6 4.2 4.2 0 0 1 17.5 18M12 20v-8m-3 3 3-3 3 3"/></svg>Wgraj plik aktualizacji</h3>
+<div id="paStrefa"><p>Przeciągnij plik tutaj albo wybierz go z komputera</p><button type="button" id="paWybierz">Wybierz plik (.zip, .tar.gz)</button><p id="paPlikNazwa" role="status" hidden></p><input type="file" id="paPlik" accept=".zip,.gz,.tgz" hidden aria-label="Paczka z panelem"></div>
+<button type="button" class="glowny" id="paZPliku" disabled>Zainstaluj z pliku</button><button type="button" id="paPobierz">Pobierz obecną wersję</button></div></div>
+<div class="paMetoda" id="paCofanie"><h3><svg class="paIk paOstr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></svg>Przywróć poprzednią wersję</h3>
+<p>Cofnij wersję tylko wtedy, gdy nowa sprawia kłopoty. Ustawienia zostaną bez zmian, ale znikną nowsze funkcje.</p>
+<div class="rzad"><select id="paStare" aria-label="Poprzednie wersje"></select><button type="button" id="paCofnij">Przywróć wybraną wersję</button></div></div></section>
+<section><div class="sglowa"><h2>Składniki</h2><button type="button" id="skSprawdz" class="glowny">Sprawdź aktualizacje</button></div>
 <p id="skStan" role="status"></p><p id="inStan" role="status" hidden></p><div class="tab" id="skLista"></div><details id="skPakiety" hidden><summary></summary><div class="tab"></div></details>
-<div id="inWlacz" hidden><h3 id="inTytul">Włącz instalowanie</h3><p id="inOpis"></p><div class="rzad"><code id="inPolecenie" style="overflow-wrap:anywhere;flex:1 1 260px"></code><button type="button" id="inKopiuj">Kopiuj</button></div></div>
+<div id="inWlacz" hidden><h3 id="inTytul">Włącz instalowanie</h3><p id="inOpis"></p><div id="inPolecenie"></div></div>
 <div id="inCofnij" class="rzad"></div>
 <p>Python, SQLite i pozostałe programy systemowe aktualizują się razem z Debianem 13, w wersjach dobranych do siebie. Przed aktualizacją Jellyfina i qBittorrenta panel zapisuje ich dane i sam wraca do poprzedniej wersji, jeśli nowa nie zadziała. Pakietów Debiana nie da się tak cofnąć.</p></section>
-<section><div class="sglowa"><h2>BAKAJ</h2><small id="paWersja"></small></div><p id="paWynik" role="status" hidden></p>
-<p>Nowe wersje pochodzą z wydań w repozytorium GitHub. Przed instalacją panel sprawdza kod oraz zapisuje obecną wersję i ustawienia. Jeśli nowa wersja nie zadziała, sam wróci do obecnej.</p>
-<label for="paRepo"><small>Repozytorium GitHub</small></label><div class="rzad"><input type="text" id="paRepo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160" style="flex:0 1 320px"><button type="button" class="glowny" id="paGitSprawdz">Sprawdź aktualizację</button><button type="button" id="paGitWgraj">Wgraj aktualizację</button></div>
-<p id="paGitStan" role="status"></p><details id="paGitOpis" hidden><summary>Co nowego</summary><div></div><p><a id="paGitStrona" target="_blank" rel="noopener noreferrer">Wszystkie wydania na GitHubie ↗</a></p></details>
-<details><summary>Wgraj z pliku albo pobierz obecną wersję</summary><p>Paczka .zip lub .tar.gz z nową wersją. Wgrywaj tylko paczki, którym ufasz, bo to program z dostępem do Twoich danych.</p>
-<div class="rzad"><button type="button" id="paWgraj">Wgraj nową wersję</button><button type="button" id="paPobierz">Pobierz obecną wersję</button><input type="file" id="paPlik" accept=".zip,.gz,.tgz" hidden aria-label="Paczka z panelem"></div><p><small>Pobrana paczka zawiera sam kod, bez haseł i ustawień. Od niej warto zaczynać każdą dalszą zmianę panelu.</small></p></details>
-<details id="paStare" hidden><summary>Poprzednie wersje</summary><div class="tab" id="paLista"></div></details></section>
 <section><div class="sglowa"><h2>Kopia ustawień</h2><small id="kuRozmiar"></small></div><p id="kuWynik" role="status" hidden></p>
 <p>Jeden plik z ustawieniami panelu, bazami i logami. Nie ma w nim filmów, zapamiętanych logowań ani ustawień Jellyfina i qBittorrenta.</p>
 <form id="kuForm" autocomplete="off"><label class="pole"><input type="checkbox" id="kuTajne"><span>Dołącz zapisane hasła i klucze API (plik będzie zaszyfrowany)</span></label>
@@ -1789,8 +1803,21 @@ let bylo=false;try{bylo=sessionStorage.getItem('intro');sessionStorage.setItem('
 <div class="rzad" style="margin-top:12px"><button class="glowny" id="kuPobierz">Pobierz na komputer</button><button type="button" id="kuWgraj">Wgraj kopię z komputera</button><input type="file" id="kuPlik" accept=".tar.gz,.gz,.panel" hidden aria-label="Plik kopii"></div></form>
 <div class="sglowa" style="margin-top:22px"><h2>Kopie na Raspberry Pi</h2><button type="button" id="kuZapisz">Zapisz kopię teraz</button></div><p>Zawierają też hasła i nie opuszczają Raspberry Pi. Panel sam robi taką kopię przed każdym przywracaniem i aktualizacją panelu, trzyma 10 ostatnich.</p><div class="tab" id="kuLista"></div></section></div>
 <section data-ust="logi"><div class="sglowa"><h2>Logi</h2><small id="lRazem"></small></div><p>Bazy danych i pamięć podręczną czyścisz osobno. Rozmiar historii Ex-Torrenty obejmuje całą bazę, również ustawienia i stan pobrań. Po czyszczeniu część miejsca pozostanie zajęta.</p><div class="tab" id="lTabela"></div>
-<div id="lInst" hidden style="margin-top:12px"><p>Czyszczenie logowań SMB wymaga jednorazowej zgody administratora. Uruchom na serwerze to polecenie i odśwież stronę:</p><pre id="lPolecenie"></pre></div>
+<div id="lInst" hidden style="margin-top:12px"><p>Czyszczenie logowań SMB wymaga jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="lPolecenie"></div></div>
 <div class="sstopa"><small>Wyczyszczonych logów nie da się przywrócić.</small><button type="button" id="lWszystkie" class="usun">Wyczyść podstawowe logi</button></div></section></div>
+</div>
+<aside id="bok" aria-label="Stan Raspberry Pi"><section aria-label="Stan serwera"><div class="bSrv"><div class="tytul"><h2 id="tytul">Serwer</h2><span id="online" class="stan" role="status">Online</span><button id="odswiezPulpit" class="kwadrat maly" aria-label="Odśwież" title="Odśwież"><svg class="i"><use href="#i-odswiez"/></svg></button></div><p id="model"></p></div><div id="bPier" class="bPier"></div><div id="bOpis" class="bOpis"></div></section><section id="bPrad"><h2><svg class="i"><use href="#i-prad"/></svg>Zasilanie</h2><div id="bPradD"></div></section><section><h2><svg class="i"><use href="#i-glob"/></svg>Internet</h2><div class="net" id="internet"></div>
+<div class="test"><select data-karty id="speedKarta" aria-label="Karta sieciowa do testu"></select><button id="speedStart" class="glowny"><svg class="i"><use href="#i-graj"/></svg>Uruchom test</button></div>
+<p>Cloudflare · ok. 25 s · ponad 1 GB danych</p><progress id="speedPasek" max="1" value="0" aria-label="Postęp speed testu" hidden></progress><div id="speedEtap" role="status"></div><details id="speedHistoria" hidden><summary id="speedOstatni"></summary><div class="tab" id="speedWyniki"></div></details></section>
+<section><h2><svg class="i"><use href="#i-dyski"/></svg>Dyski</h2><div id="dyski"></div></section>
+<section><h2><svg class="i"><use href="#i-siec"/></svg>Sieć lokalna</h2><div id="lacza"></div></section></aside>
+</div>
+<dialog id="adOkno" aria-labelledby="adTytul"><form id="adF" autocomplete="off"><h2 id="adTytul"></h2><p id="adOpis"></p>
+<label id="adPole"><small id="adEtykieta"></small><input type="password" id="adHaslo" autocomplete="off" maxlength="512"></label><p id="adRada"><small>To hasło, którego używasz w Terminalu na Raspberry Pi. Panel użyje go tylko raz i nigdzie go nie zapisze.</small></p>
+<p id="adStan" role="status" hidden></p><details id="adSzcz" hidden><summary>Szczegóły</summary><pre id="adLog"></pre></details><p id="adBlad" class="uwaga" role="alert"></p>
+<div class="rzad" id="adGuziki"><button type="button" id="adNie">Anuluj</button><button class="glowny" id="adTak"></button></div></form></dialog>
+<dialog id="paOkno" aria-labelledby="paOkTytul"><form id="paOkF" autocomplete="off"><div class="sglowa"><h2 id="paOkTytul"></h2><strong id="paProcent" hidden></strong></div><div id="paOkTresc"></div>
+<label id="paOkH" hidden><small>Hasło do panelu</small><input type="password" id="paHaslo" autocomplete="current-password"></label><p id="paOkBlad" class="uwaga" role="alert"></p><div class="rzad" id="paOkGuziki"></div></form></dialog>
 </main></div><div id="komunikat" role="status" hidden></div><div id="dymek" role="tooltip" popover="manual"></div>
 <dialog id="tUsun" aria-labelledby="tUsunTytul"><h2 id="tUsunTytul">Usunąć torrent?</h2><p class="nazwa" id="tUsunNazwa"></p>
 <label class="pole"><input type="checkbox" id="tPliki"><span>Usuń też pobrane pliki z dysku</span></label><p id="tUsunOpis" style="margin-top:10px"></p>
@@ -1838,6 +1865,8 @@ function miara(p){const i=el('i',{});i.style.width=Math.min(100,Math.max(0,p))+'
 const NS='http://www.w3.org/2000/svg';
 function svg(n,w,...d){const e=document.createElementNS(NS,n);for(const k in w)e.setAttribute(k,w[k]);e.append(...d);return e}
 function ikona(n,kolor){const s=svg('svg',{class:'i','aria-hidden':'true'},svg('use',{href:'#i-'+n}));if(kolor)s.style.color='var(--'+kolor+')';return s}
+// Dysk podlaczony przez USB ma wlasna ikone, z opisem dla czytnikow ekranu.
+function ikonaDysku(usb){const s=ikona(usb?'dysk-usb':'dysk');if(usb){s.classList.add('usb');s.removeAttribute('aria-hidden');s.setAttribute('role','img');s.setAttribute('aria-label','Dysk USB');s.append(svg('title',{},'Dysk USB'))}return s}
 async function akcja(b,f){const t=b.textContent,z=[...document.querySelectorAll('button')].filter(x=>!x.disabled);z.forEach(x=>x.disabled=true);b.textContent='Chwileczkę…';
 try{await f()}catch(e){powiedz(e.message,true)}finally{b.textContent=t;z.forEach(x=>{if(x.id!='zapisz'&&x.id!='cofnij')x.disabled=false});if(b.id=='zapisz'||z.some(x=>x.id=='zapisz'))brudne(!b.zapisane);b.zapisane=false}}
 addEventListener('bakaj-wylogowano',()=>{$('panel').hidden=true;$('logowanie').hidden=false});
@@ -2019,7 +2048,7 @@ u.onclick=()=>{w.remove();brudne(true);if(!nowy)powiedz('Tag „'+t.tag+'” zni
 w.oninput=()=>{brudne(true);ftOpisz(w)};w.czytaj=()=>({tag:nowy?n.value:t.tag,cel:c.value,nazwy:p.checked,hotfolder:h.checked});
 const st=(t,...x)=>el('div',{},el('small',{textContent:t}),...x),pusto=()=>el('span',{});w.append(el('div',{className:'ftGora'},dym(n,'tag'),dym(el('label',{className:'pole'},p,el('span',{textContent:'Polskie nazwy'})),'nazwy'),dym(el('label',{className:'pole'},h,el('span',{textContent:'Hotfolder'})),'hotfolder'),dym(u,'usunTag')),
 el('div',{className:'ftDroga'},st('Tu wrzucasz plik .torrent',pusto()),st('Tu trafia gotowy film',c),st('Biblioteka w Jellyfin',pusto()),st('Kto to widzi',pusto())),el('p',{className:'uwaga ftOstrz',hidden:true}));ftOpisz(w);return w}
-function rysujTagi(){$('tagi').replaceChildren(...dane.tagi.map(t=>wiersz(t)));brudne(false);
+function rysujTagi(){$('tagi').replaceChildren(...dane.tagi.filter(t=>!ftStandard(t)).map(t=>wiersz(t)));brudne(false);
 torrentTagi($('tTag'));if($('telTag'))torrentTagi($('telTag'))}
 // ---------- reczna zmiana nazw ----------
 let nWybrany=null,nNr=0;
@@ -2086,7 +2115,7 @@ document.querySelectorAll('.bSkan').forEach(b=>b.onclick=()=>akcja(b,async()=>{c
 $('bZamknij').onclick=()=>$('bOkno').close();$('bPorownaj').onclick=()=>{$('bOkno').close();widokBiblioteki('duplikaty');scrollTo(0,0)};$('nPorownaj').onclick=()=>{$('nOkno').close();widokBiblioteki('duplikaty');scrollTo(0,0)};widokBiblioteki('filmy');
 function rysujReszte(){rysujNazwy();rysujFoldery();$('info').textContent=dane.dysk?'Wolne na dysku z filmami: '+dane.wolne+' GB'+(dane.kolejka?' · Czeka na skopiowanie: '+dane.kolejka:''):'Dysk z filmami nie jest podłączony!'}
 async function wczytaj(tylko){dane=await api('stan');await profilWczytaj();$('logowanie').hidden=true;$('panel').hidden=false;rysujReszte();if(!tylko){rysujTagi();$('wlaczony').checked=dane.harmonogram.wlaczony;$('godzina').value=dane.harmonogram.godzina;if(!profilDziecko())siec().catch(e=>powiedz(e.message,true));strona();if(!profilDziecko())dkLaduj().catch(()=>{})}}
-function nowyTag(tag,cel){const w=wiersz({cel,nazwy:false,hotfolder:true},true),p=w.querySelectorAll('input[type=text]');p[0].value=tag;ftOpisz(w);$('tagi').append(w);(tag?p[1]:p[0]).focus();w.scrollIntoView({block:'center'});brudne(true)}
+function nowyTag(tag,cel){const w=wiersz({cel,nazwy:false,hotfolder:true},true),p=w.querySelectorAll('input[type=text]');p[0].value=tag;ftOpisz(w);$('tagi').hidden=false;$('tagi').append(w);(tag?p[1]:p[0]).focus();w.scrollIntoView({block:'center'});brudne(true)}
 $('dodaj').onclick=()=>nowyTag('','');
 // ---------- nowe foldery ----------
 function rysujFoldery(){$('foldery').replaceChildren(...dane.foldery.map(f=>el('option',{value:f})));const s=$('fFilm').elements.gdzie,v=s.options.length?s.value:'Jellyfin';
@@ -2096,6 +2125,34 @@ function tagHotfolderu(n){const w=[...$('tagi').children].find(w=>w.czytaj().tag
 async function nowyFolder(d){const r=(await api('folder',d)).ok;await wczytaj(true);await Promise.all(K.map(k=>k.d&&k.d.sciezka==r.sciezka.replace(/\/[^/]*$/,'')?kWczytaj(k,k.d.sciezka,k.n==kA?r.sciezka.split('/').pop():null):0));return r}
 $('fFilm').onsubmit=e=>{e.preventDefault();const f=e.target.elements,gdzie=f.gdzie.value,nazwa=f.nazwa.value.trim();akcja(e.target.querySelector('button'),async()=>{const r=await nowyFolder({rodzaj:'film',gdzie,nazwa});f.nazwa.value='';const b=el('button',{type:'button',textContent:'Dodaj tag dla tego folderu'});b.onclick=()=>nowyTag('',(gdzie?gdzie+'/':'')+nazwa);$('fWynik').replaceChildren(el('p',{textContent:r.tekst}),b);$('fWynik').hidden=false})};
 $('fHot').onsubmit=e=>{e.preventDefault();const f=e.target.elements;akcja(e.target.querySelector('button'),async()=>{const r=await nowyFolder({rodzaj:'hotfolder',nazwa:f.nazwa.value});f.nazwa.value='';$('fWynik').replaceChildren(el('p',{textContent:r.tekst+' Dodaj teraz dla niego tag.'}));$('fWynik').hidden=false})};
+// ---------- zgoda administratora: jedno klikniecie i haslo zamiast polecenia w Terminalu ----------
+// Serwer (uprawnienia.py) zna tylko te nazwy zmian i sam wybiera skrypt.
+const ADZMIANY={jellyfin:['Pokaż Jellyfinowi nowy dysk','Jellyfin uruchomi się ponownie, więc oglądany w nim film się zatrzyma.','Jellyfin widzi już nowe dyski.'],
+aktualizacje:['Włącz instalowanie aktualizacji','Panel dostanie zgodę na instalowanie aktualizacji systemu, Jellyfina i qBittorrenta.','Instalowanie aktualizacji jest włączone.'],
+dyski:['Włącz Disk Managera','Panel dostanie zgodę na zmiany na dyskach i doinstaluje brakujące programy. Żaden dysk się teraz nie zmieni.','Disk Manager jest włączony.'],
+szyfr:['Włącz obsługę zaszyfrowanych dysków','Panel dostanie zgodę na odczyt zaszyfrowanych dysków i doinstaluje brakujące programy. Żaden dysk się teraz nie zmieni.','Obsługa zaszyfrowanych dysków jest włączona.'],
+smb:['Włącz SMB Managera','Panel dostanie zgodę na zmianę udziałów i kont. Obecne udziały będą działać dalej.','SMB Manager jest włączony.'],
+siec:['Włącz zapis poleceń','Polecenia z terminali otwartych od teraz będą widoczne w panelu.','Zapis poleceń jest włączony.']};
+let adPraca=null;
+// Wstawia przycisk, a polecenie do Terminala chowa pod nim. po() odswieza strone po udanej zmianie i moze zwrocic nastepny przycisk.
+function adBlok(id,co,polecenie,po){const w=$(id),b=el('button',{type:'button',className:'glowny',textContent:'Zrób to teraz'});if(w.dataset.polecenie==polecenie)return;w.dataset.polecenie=polecenie;w.className='adBlok';b.onclick=()=>adPytaj(co,po);if(!polecenie)return w.replaceChildren();
+const k=el('button',{type:'button',textContent:'Kopiuj'});k.onclick=()=>kopiuj(polecenie);w.replaceChildren(b,el('details',{},el('summary',{textContent:'Wolę zrobić to w Terminalu'}),el('p',{},el('code',{textContent:polecenie}),' ',k)))}
+function adWidok(praca){for(const i of ['adPole','adRada','adTak'])$(i).hidden=praca;$('adStan').hidden=!praca;if(!praca)$('adSzcz').hidden=true;$('adHaslo').value='';$('adBlad').textContent=''}
+async function adPytaj(co,po){const o=$('adOkno');if(adPraca){if(!o.open)o.showModal();return}
+adWidok(false);$('adTytul').textContent=ADZMIANY[co][0];$('adOpis').hidden=false;$('adOpis').textContent=ADZMIANY[co][1];$('adEtykieta').textContent='Hasło do Raspberry Pi';$('adTak').textContent='Uruchom';$('adNie').textContent='Anuluj';adGuzikDalej(null);o.showModal();$('adHaslo').focus();
+$('adF').onsubmit=e=>{e.preventDefault();if($('adTak').hidden||$('adTak').disabled)return;adStart(co,po)};
+try{const p=await api('admin-postep');if(p.konto&&!adPraca)$('adEtykieta').textContent='Hasło do Raspberry Pi, konto '+p.konto;if(p.trwa&&!adPraca)adSledz(p.co,p,p.co==co?po:null)}catch(e){}}
+async function adStart(co,po){const haslo=$('adHaslo').value;$('adHaslo').value='';$('adBlad').textContent='';if(!haslo){$('adBlad').textContent='Wpisz hasło do Raspberry Pi.';return $('adHaslo').focus()}
+$('adTak').disabled=true;$('adTak').textContent='Sprawdzam hasło…';let p;try{p=(await api('admin-uruchom',{co,haslo})).ok}catch(e){$('adBlad').textContent=e.message;return $('adHaslo').focus()}finally{$('adTak').disabled=false;$('adTak').textContent='Uruchom'}await adSledz(co,p,po)}
+function adGuzikDalej(d){$('adDalej')&&$('adDalej').remove();if(!d)return;const b=el('button',{type:'button',id:'adDalej',className:'glowny',textContent:d.tekst});b.onclick=()=>{$('adOkno').close();d.zrob()};$('adGuziki').append(b)}
+function adPokaz(tekst,klasa){$('adStan').className=klasa;$('adStan').textContent=tekst}
+async function adSledz(co,p,po){if(adPraca)return;adPraca=co;adWidok(true);$('adOpis').hidden=true;$('adTytul').textContent=ADZMIANY[co][0];$('adNie').textContent='Ukryj okno';adPokaz('Pracuję. To może potrwać kilka minut.','trwa');let zle=0;const nr=p.nr;
+try{for(;;){$('adLog').textContent=p.linie.join('\n');$('adSzcz').hidden=!p.linie.length;if(!p.trwa||p.nr!=nr)break;await new Promise(r=>setTimeout(r,1000));try{p=await api('admin-postep');zle=0}catch(e){if(++zle>10)throw e}}
+if(p.nr!=nr)throw Error('Panel uruchomił się ponownie. Odśwież stronę i sprawdź, czy zmiana się udała.');
+if(!p.ok)throw Error('Nie udało się dokończyć. '+(p.linie.at(-1)||''));let d=null;if(po){adPokaz('Sprawdzam wynik…','trwa');d=await po()}
+adPokaz(ADZMIANY[co][2],'ok');adGuzikDalej(d);if(!$('adOkno').open)powiedz(ADZMIANY[co][2])}
+catch(e){$('adStan').hidden=true;$('adBlad').textContent=e.message;if(!$('adOkno').open)powiedz(e.message,true)}finally{adPraca=null;$('adNie').textContent='Zamknij'}}
+$('adNie').onclick=()=>$('adOkno').close();$('adOkno').onclose=()=>{$('adHaslo').value=''};
 // ---------- drogi filmow: kto zobaczy film z danego folderu ----------
 let ftDostep=null;const ftDorosly=f=>/dorosl|dorośl|adult|18\+/i.test(f);
 const ftBiblioteka=cel=>{const c=cel.trim().replace(/^\/+|\/+$/g,'');return ftDostep&&c?ftDostep.biblioteki.find(b=>c==b.folder||c.startsWith(b.folder+'/')):null};
@@ -2107,18 +2164,53 @@ bib.lastChild.replaceWith(!ftDostep?nic('Sprawdzam…'):ftDostep.blad?nic('—')
 kto.lastChild.replaceWith(!ftDostep?nic('Sprawdzam…'):ftDostep.blad?nic('—'):b?b.konta.length?ftKto(b.konta):nic('nikt'):nic('nikt'));
 const obce=b?b.konta.filter(k=>!k.pelny).map(k=>k.login):[],o=!ftDostep||ftDostep.blad||!t.cel.trim()?'':!b?'Tego folderu nie ma w żadnej bibliotece Jellyfina, więc filmów z niego nikt tam nie zobaczy.':ftDorosly(t.cel)&&obce.length?'Uwaga: to folder dla dorosłych, a widzi go konto: '+obce.join(', ')+'. Zmień to w Jellyfin: Kokpit → Użytkownicy → konto → Dostęp.':!b.konta.length?'Żadne konto nie widzi tej biblioteki. Zmień to w Jellyfin: Kokpit → Użytkownicy → konto → Dostęp.':'';
 u.textContent=o;u.hidden=!o;w.classList.toggle('zle',!!o)}
-function ftOdswiez(){[...$('tagi').children].forEach(ftOpisz);$('ftBlad').hidden=!(ftDostep&&ftDostep.blad);$('ftBlad').textContent=ftDostep&&ftDostep.blad?'Nie udało się sprawdzić, kto widzi filmy. '+ftDostep.blad:''}
-async function drogi(){ftPlan();ftDostep=await api('dostep');ftOdswiez()}
-// ---------- kreator: folder, hotfolder i tag za jednym razem ----------
-function ftDane(){const f=$('ftNowa').elements,n=f.nazwa.value.trim().replace(/\s+/g,'_'),d=f.kto.value=='dorosli',c=n&&d&&!ftDorosly(n)?n+'_Dorosli':n;return{nazwa:c,dorosli:d,tag:'Jellyfin-'+c,cel:'Jellyfin/'+c,film:f.co.value=='film'}}
-function ftPlan(){const d=ftDane(),n=d.nazwa;$('ftPlan').replaceChildren(el('strong',{textContent:'Powstanie:'}),...[['Folder na filmy: ',n?d.cel:'…'],['Hotfolder na pliki .torrent: ',n?'torrenty/'+d.tag:'…'],['Tag: ',n?d.tag:'…']].map(([a,b])=>el('span',{},a,el('b',{textContent:b}))))}
-$('ftNowa').oninput=()=>{$('ftUwaga').textContent='';ftPlan()};
-$('ftNowa').onsubmit=e=>{e.preventDefault();const d=ftDane(),blad=t=>{$('ftUwaga').textContent=t};if(!/^[\p{L}\p{N}_][\p{L}\p{N}_-]*$/u.test(d.nazwa))return blad('Nazwa może mieć litery, cyfry, spacje, - i _.');
-if(!$('zapisz').disabled)return blad('Masz niezapisane zmiany w kartach powyżej. Najpierw je zapisz albo cofnij.');
-if(dane.tagi.some(t=>t.tag.toLowerCase()==d.tag.toLowerCase()||t.cel.toLowerCase()==d.cel.toLowerCase()))return blad('Taka droga już jest. Wybierz inną nazwę.');
-akcja($('ftUtworz'),async()=>{try{await api('tagi',{tagi:[...dane.tagi,{tag:d.tag,cel:d.cel,nazwy:d.film,hotfolder:true}]})}catch(x){return blad(x.message)}
-dane=await api('stan');rysujReszte();rysujTagi();$('ftNowa').reset();ftPlan();const k=ftDostep?ftDostep.konta.filter(x=>x.pelny||!d.dorosli).map(x=>x.login).join(', '):'',ma=ftBiblioteka(d.cel),j=el('a',{href:'http://'+location.hostname+':8096/web/#/dashboard/libraries',target:'_blank',rel:'noopener',textContent:'Otwórz biblioteki w Jellyfin'});
-$('ftWynik').replaceChildren(el('strong',{textContent:'Gotowe. Folder, hotfolder i tag już działają.'}),...(ma?[]:[el('p',{textContent:'Zostało pokazać folder w Jellyfin. Robi się to raz:'}),el('ol',{},el('li',{},'Dodaj bibliotekę typu ',el('b',{textContent:d.film?'Filmy':'Seriale'}),' z folderem ',el('b',{textContent:'/media/'+d.cel}),'.'),el('li',{},'W Kokpit → Użytkownicy → konto → Dostęp zaznacz ją tylko dla: ',el('b',{textContent:k||'—'}),'.')),j]));$('ftWynik').hidden=false;await drogi()})};
+function ftOdswiez(){[...$('tagi').children].forEach(ftOpisz)}
+// ---------- dyski ze standardowymi folderami ----------
+// Serwer (przygotowanie.py) mowi, co jest na kazdym dysku. Standardowe tagi sa w tabelach ponizej, a karty pokazuja tylko pozostale.
+let ftStan=null,ftSledzi=false;const ftStandard=t=>/^dysk[1-9]\d?_(rodzic|dziecko|wspolne)\//.test(t.cel),ftNumer=t=>+t.cel.match(/^dysk(\d+)/)[1];
+const FTSTANY={gotowy:['Gotowy do pracy','ok'],braki:['Do dokończenia','ostrz'],nowy:['Nieprzygotowany',''],niepodlaczony:['Niepodłączony',''],odczyt:['Tylko do odczytu','zle'],konflikt:['Numer zajęty przez inny dysk','zle']};
+const FTGRUPY=[['wspolne','Filmy dla całej rodziny','ftRodzina'],['dziecko','Filmy dla dzieci','ftDzieci'],['rodzic','Filmy tylko dla dorosłych','ftDorosli']];
+const ftGB=b=>dmGB(b),ftP=t=>el('p',{textContent:t}),ftNazwaDysku=d=>'Dysk '+d.numer+(d.nazwa?': '+d.nazwa:'');
+async function drogi(){const[a,b]=await Promise.all([api('przygotowanie'),api('dostep')]);ftStan=a;ftDostep=b;ftRysuj();ftOdswiez();if(a.praca.trwa)ftSledz(false)}
+function ftRysuj(){const s=ftStan;$('ftBlad').hidden=!s.jellyfin;$('ftBlad').textContent=s.jellyfin?'Nie da się teraz ustawić Jellyfina. '+s.jellyfin:'';$('ftPolecenie').hidden=!s.polecenie;adBlok('ftPolTekst','jellyfin',s.polecenie,ftPoZgodzie);
+$('ftDyski').replaceChildren(...(s.dyski.length?s.dyski.map(ftDysk):[ftP('Nie widzę żadnego dysku z danymi. Podłącz dysk i przygotuj go w Disk Managerze.')]));ftTabele();$('ftWlasne').hidden=false;$('tagi').hidden=!$('tagi').children.length}
+function ftBraki(d){const f=d.foldery,l=[],n=k=>f.filter(x=>!x[k]).length;if(n('jest'))l.push('foldery: '+n('jest'));if(n('tag_jest'))l.push('tagi: '+n('tag_jest'));if(!ftStan.jellyfin){if(d.jellyfin===false)l.push('Jellyfin nie widzi tego dysku');else if(n('dostep'))l.push('biblioteki i dostęp w Jellyfin: '+n('dostep'))}return l.join(', ')}
+function ftDysk(d){const[nazwa,klasa]=FTSTANY[d.stan],opis=[],trwa=ftStan.praca.trwa,g=el('button',{type:'button',className:d.stan=='nowy'&&d.numer!=1||d.stan=='braki'?'glowny':'',textContent:d.stan=='gotowy'?'Sprawdź jeszcze raz':d.stan=='braki'?'Dokończ':'Przygotuj ten dysk'});let guzik=['nowy','braki','gotowy'].includes(d.stan);
+if(d.stan=='niepodlaczony')opis.push(d.fs?'Podłącz go na stałe w Disk Managerze.':'Sformatuj go i podłącz na stałe w Disk Managerze.');else if(d.stan=='konflikt')opis.push('Na tym dysku są foldery z numerem, którego używa już inny dysk. Zmień ich nazwy na komputerze.');else if(d.stan=='odczyt')opis.push('Panel nie może na nim zapisywać.');
+else if(!d.staly){opis.push('Podłącz go na stałe w Disk Managerze, inaczej zniknie po ponownym uruchomieniu Raspberry Pi.');guzik=false}else if(d.stan=='braki')opis.push('Brakuje: '+ftBraki(d)+'.');else if(d.stan=='gotowy')opis.push('Foldery, tagi i Jellyfin są ustawione.');
+else if(d.numer==1&&dane.tagi.some(t=>!ftStandard(t)))opis.push('Na tym dysku działa wcześniejszy układ folderów. Nie musisz nic robić.');else opis.push('Nie ma jeszcze standardowych folderów.');
+g.onclick=()=>ftPytaj(d);g.disabled=trwa;const link=el('a',{href:'#dyski',textContent:'Otwórz Disk Managera'});return el('div',{className:'ftDysk'},el('span',{className:'ftIkona'},ikonaDysku(d.usb),d.usb?el('small',{textContent:'USB'}):''),el('div',{className:'ftDyskOpis'},el('div',{className:'ftDyskNazwa'},el('b',{textContent:d.numer?ftNazwaDysku(d):d.nazwa}),el('span',{className:'ftStan '+klasa,textContent:nazwa})),el('small',{textContent:[d.model,ftGB(d.rozmiar),d.wolne==null?'':'wolne '+ftGB(d.wolne),d.punkt].filter(Boolean).join(' · ')}),...opis.map(ftP)),guzik?g:link)}
+// ---------- tabele: kto zobaczy film z danego tagu ----------
+function ftTabele(){const gotowe=ftStan.dyski.filter(d=>d.foldery.some(f=>f.tag_jest)),nr=gotowe.map(d=>d.numer),brak=[...new Set(dane.tagi.filter(ftStandard).map(ftNumer))].filter(n=>!nr.includes(n));
+const kto=f=>ftStan.jellyfin||!ftStan.konta.length?el('span',{textContent:'—'}):el('span',{className:'ftKto'},...ftStan.konta.map(k=>{const t=f.widza.includes(k.login),i=el('i',{className:t?'tak':'nie',textContent:k.login});i.title=t?'Widzi te filmy':'Nie widzi tych filmów';return i}));
+const kom=(t,...x)=>{const c=el('td',{},...x);c.dataset.kol=t;return c};
+const doroslych=ftStan.jellyfin?[]:ftStan.konta.filter(k=>!k.admin&&gotowe.some(d=>d.foldery.some(f=>f.grupa=='rodzic'&&f.widza.includes(k.login)))).map(k=>k.login);
+$('ftDrogi').replaceChildren(...(gotowe.length?FTGRUPY.map(([g,tytul,klasa])=>el('div',{className:'ftTor '+klasa},el('b',{className:'ftDla',textContent:tytul}),g=='rodzic'&&doroslych.length?el('p',{className:'uwaga'},'Te filmy widzi też konto: ',el('b',{textContent:doroslych.join(', ')}),'. Jeśli to konto dziecka, kliknij przy dysku „Sprawdź jeszcze raz” i odznacz to konto.'):'',el('table',{},el('thead',{},el('tr',{},...['Dysk','Rodzaj','Tag i hotfolder','Folder na dysku','W Jellyfin widzą'].map(t=>el('th',{textContent:t})))),el('tbody',{},...gotowe.flatMap(d=>d.foldery.filter(f=>f.grupa==g&&f.tag_jest).map(f=>el('tr',{},kom('Dysk',el('b',{textContent:'Dysk '+d.numer}),el('small',{textContent:'wolne '+ftGB(d.wolne)})),kom('Rodzaj',el('span',{textContent:f.rodzaj=='filmy'?'Filmy':'Seriale'})),kom('Tag i hotfolder',el('code',{textContent:f.tag})),kom('Folder na dysku',el('code',{textContent:f.cel})),kom('W Jellyfin widzą',kto(f))))))))):[ftP('Tabele pojawią się tu same, gdy przygotujesz pierwszy dysk.')]),
+...brak.map(n=>{const b=el('button',{type:'button',textContent:'Usuń tagi tego dysku'});b.onclick=()=>ftUsunTagi(n);return el('div',{className:'rzad'},el('span',{},el('strong',{textContent:'Dysk '+n}),' nie jest podłączony. Pobrane na niego filmy czekają na skopiowanie.'),b)}))}
+// ---------- okno: plan, konta i postep ----------
+const ftGuzik=(t,f,k)=>{const b=el('button',{type:'button',className:k||'',textContent:t});if(f)b.onclick=f;return b};
+function ftOkno(tytul,tresc,guziki){$('ftOkTytul').textContent=tytul;$('ftOkTresc').replaceChildren(...tresc);$('ftOkBlad').textContent='';$('ftOkGuziki').replaceChildren(...guziki);if(!$('ftOkno').open)$('ftOkno').showModal()}
+$('ftOkF').onsubmit=e=>e.preventDefault();const ftZamknij=()=>$('ftOkno').close();
+function ftPytaj(d){if(!$('zapisz').disabled)return powiedz('Masz niezapisane zmiany w tagach. Najpierw je zapisz albo cofnij.',true);
+// Kazde konto jest domyslnie kontem dziecka. Dostep do filmow dla doroslych wymaga zaznaczenia i osobnego potwierdzenia, a serwer sprawdza oba.
+const zaznaczone=new Map(),opisD='Dziecko: widzi „dziecko” i „wspolne”',konta=ftStan.konta.map(k=>{const o=t=>el('div',{className:'ftKonto'},el('b',{textContent:k.login}),el('span',{textContent:t}));if(k.admin)return o('Rodzic: administrator, widzi wszystko');if(k.stale)return o(opisD);
+const c=el('input',{type:'checkbox',checked:k.rola=='rodzic'});zaznaczone.set(k,c);return el('div',{className:'ftKonto'},el('b',{textContent:k.login}),el('label',{className:'pole'},c,'Konto dorosłego: widzi też filmy tylko dla dorosłych'))});
+const nowe=d.foldery.filter(f=>!f.jest),tagi=d.foldery.filter(f=>!f.tag_jest),lista=el('ul',{className:'ftDrzewo'},...['rodzic','dziecko','wspolne'].map(g=>el('li',{},el('code',{textContent:'dysk'+d.numer+'_'+g}),el('small',{textContent:'filmy, seriale'}))));
+const wyslij=async zgoda=>{$('ftOkBlad').textContent='';try{ftStan.praca=(await api('przygotuj-dysk',{dysk:d.punkt,role:Object.fromEntries([...zaznaczone].map(([k,c])=>[k.id,c.checked?'rodzic':'dziecko'])),zgoda})).ok}catch(x){$('ftOkBlad').textContent=x.message;return}ftSledz(true)};
+const start=ftGuzik(nowe.length||tagi.length?'Stwórz foldery i tagi':'Sprawdź i ustaw',()=>{const dorosli=[...zaznaczone].filter(([k,c])=>c.checked&&k.rola!='rodzic').map(([k])=>k);if(!dorosli.length)return akcja(start,()=>wyslij([]));
+const tak=ftGuzik('Tak, daj dostęp',()=>akcja(tak,()=>wyslij(dorosli.map(k=>k.id))),'usun'),nie=ftGuzik('Nie, wróć',()=>ftPytaj(d),'glowny');ftOkno('Dać dostęp do filmów dla dorosłych?',[el('p',{},'Te konta zobaczą w Jellyfinie wszystkie filmy, także tylko dla dorosłych: ',el('b',{textContent:dorosli.map(k=>k.login).join(', ')}))],[tak,nie]);nie.focus()},'glowny');
+ftOkno('Przygotuj dysk '+d.numer,[ftP((d.nazwa?d.nazwa+', ':'')+d.model+' ('+ftGB(d.rozmiar)+')'),ftP(nowe.length?'Na dysku powstaną foldery:':'Foldery na dysku już są:'),lista,...(konta.length&&d.jellyfin?[el('h3',{textContent:'Kto jest kim w Jellyfin?'}),...konta]:[ftP(ftStan.jellyfin||'Jellyfin nie widzi jeszcze tego dysku. Foldery i tagi powstaną teraz, a Jellyfina ustawisz potem przyciskiem „Dokończ”.')]),...(tagi.length?[ftP('qBittorrent uruchomi się ponownie (do minuty). Pobieranie wznowi się samo.')]:[])],[ftGuzik('Anuluj',ftZamknij),start])}
+function ftKroki(p){const Z={czeka:['·','Czeka'],trwa:['…','Trwa'],ok:['✓','Gotowe'],pominiety:['–','Pominięte'],blad:['✕','Błąd']},K={ok:'gotowe',trwa:'trwa',blad:'blad'};
+return el('ul',{className:'paKroki'},...p.kroki.map(k=>el('li',{className:K[k.stan]||''},el('b',{textContent:Z[k.stan][0]}),el('span',{textContent:k.nazwa}),el('small',{textContent:k.opis||Z[k.stan][1]}))))}
+async function ftSledz(okno){if(ftSledzi)return;ftSledzi=true;let zle=0;try{for(;;){const p=ftStan.praca;if(okno&&($('ftOkno').open||!p.trwa))ftOkno(p.trwa?'Przygotowuję dysk':p.blad?'Nie udało się dokończyć':p.gotowe?'Dysk jest gotowy':'Zostało ustawić Jellyfina',[ftKroki(p),...(p.trwa?[]:[ftP(p.blad||(p.gotowe?'Przy dodawaniu torrenta wybierz teraz tag tego dysku.':'Foldery i tagi już działają. Teraz kliknij „Zrób to teraz” na górze strony, żeby Jellyfin zobaczył ten dysk.'))])],[ftGuzik(p.trwa?'Ukryj okno':'Zamknij',ftZamknij,p.trwa?'':'glowny')]);
+if(!p.trwa)break;await new Promise(r=>setTimeout(r,1000));try{ftStan.praca=await api('przygotowanie-postep');zle=0}catch(e){if(++zle>5)throw e}}}catch(e){ftZamknij();powiedz(e.message,true)}finally{ftSledzi=false}
+dane=await api('stan');rysujReszte();rysujTagi();await drogi()}
+function ftUsunTagi(n){const b=ftGuzik('Usuń tagi',()=>akcja(b,async()=>{try{const r=await api('tagi',{tagi:dane.tagi.filter(t=>!ftStandard(t)||ftNumer(t)!=n)});ftZamknij();dane=await api('stan');rysujReszte();rysujTagi();await drogi();powiedz(r.ok)}catch(x){$('ftOkBlad').textContent=x.message}}),'usun');
+ftOkno('Usunąć tagi dysku '+n+'?',[ftP('Znikną tylko tagi i hotfoldery. Filmy na odłączonym dysku zostają. Gdy podłączysz go znowu, przygotujesz go jednym kliknięciem.')],[ftGuzik('Anuluj',ftZamknij),b])}
+// Jellyfin wlasnie uruchomil sie ponownie, wiec odpowiada dopiero po chwili. Potem od razu proponuje dokonczenie dysku.
+async function ftPoZgodzie(){for(let i=0;i<45;i++){await drogi();if(!ftStan.jellyfin&&!ftStan.polecenie)break;await new Promise(r=>setTimeout(r,2000))}
+if(ftStan.jellyfin)throw Error('Jellyfin jeszcze się uruchamia. Odśwież stronę za minutę.');if(ftStan.polecenie)throw Error('Jellyfin nadal nie widzi nowego dysku. Uruchom ponownie Raspberry Pi i sprawdź jeszcze raz.');
+const d=ftStan.dyski.find(d=>d.stan=='braki'&&d.staly);return d?{tekst:'Dokończ dysk '+d.numer,zrob:()=>ftPytaj(d)}:null}
 // ---------- menedzer plikow ----------
 let kA=0;const kRozmiar=b=>b>=1e9?ROZM(b):rozmiarPl(b),kNazwa=p=>p.split('/').pop(),kPod=(p,n)=>(p=='/'?'':p)+'/'+n;
 const K=[0,1].map(n=>{const k={n,nr:0,i:0,d:null,w:[],dyski:el('div',{className:'kdyski'}),tyt:el('div',{className:'ktyt'}),lista:el('div',{className:'klista',tabIndex:0}),stan:el('div',{className:'kstan'})};
@@ -2133,7 +2225,7 @@ function kMenuZ(k){k.menu.hidden=true;k.wyb.setAttribute('aria-expanded',false);
 async function kMenuCzytaj(k){let l;try{l=await api('pliki-dyski')}catch(e){if(!k.menu.hidden){k.mStan='';k.menu.replaceChildren(el('p',{textContent:e.message}))}return}
 const j=JSON.stringify([l,k.d&&k.d.sciezka]);if(k.menu.hidden||j==k.mStan)return;k.mStan=j;const a=k.menu.contains(document.activeElement)&&document.activeElement.dataset.m,tu=k.d?k.d.sciezka:'',naj=l.flatMap(d=>d.czesci).filter(c=>c.sciezka&&(tu==c.sciezka||tu.startsWith(c.sciezka=='/'?'/':c.sciezka+'/'))).sort((a,b)=>b.sciezka.length-a.sciezka.length)[0];
 k.menu.replaceChildren(...(l.length?l.map(d=>{const dm=c=>{kMenuZ(k);dmWybrany=dmKlucz(d.dysk);dmCzesc=c&&c.start!=null?c.start:-1;dmZakladka='partycje';location.hash='dyski'},p=(m,t,o,f,akt)=>{const b=el('button',{type:'button',onclick:f},el('b',{textContent:t}),el('small',{textContent:o}));b.dataset.m=m;if(akt)b.setAttribute('aria-current',true);return b};
-return el('div',{},el('div',{className:'kmDysk'},el('span',{textContent:d.model}),el('small',{textContent:d.rodzaj+' · '+dmGB(d.rozmiar)})),...(d.czesci.length?d.czesci.map(c=>c.sciezka?p(c.sciezka,c.opis||(c.sciezka=='/mnt/media'?'Filmy':c.nazwa),c.sciezka+(c.uzyte==null?'':' · wolne '+dmGB(c.rozmiar-c.uzyte)),()=>{kMenuZ(k);kWczytaj(k,c.sciezka).then(()=>k.lista.focus())},c==naj):p(d.dysk.sciezka+c.nazwa,c.nazwa,c.szyfr?'Zaszyfrowany: '+DMSZ[c.szyfr.rodzaj][0]+(c.szyfr.rodzaj=='bitlocker'?'. Kliknij, żeby odblokować.':'. Kliknij, żeby zobaczyć szczegóły.'):'Niepodłączony. Kliknij, żeby podłączyć w Disk Managerze.',()=>dm(c))):[p(d.dysk.sciezka,'Dysk bez partycji','Kliknij, żeby otworzyć go w Disk Managerze.',()=>dm())]))}):[el('p',{textContent:'Nie znaleziono żadnego dysku.'})]));
+return el('div',{},el('div',{className:'kmDysk'},el('span',{},ikonaDysku(d.rodzaj=='USB'),d.model),el('small',{textContent:d.rodzaj+' · '+dmGB(d.rozmiar)})),...(d.czesci.length?d.czesci.map(c=>c.sciezka?p(c.sciezka,c.opis||(c.sciezka=='/mnt/media'?'Filmy':c.nazwa),c.sciezka+(c.uzyte==null?'':' · wolne '+dmGB(c.rozmiar-c.uzyte)),()=>{kMenuZ(k);kWczytaj(k,c.sciezka).then(()=>k.lista.focus())},c==naj):p(d.dysk.sciezka+c.nazwa,c.nazwa,c.szyfr?'Zaszyfrowany: '+DMSZ[c.szyfr.rodzaj][0]+(c.szyfr.rodzaj=='bitlocker'?'. Kliknij, żeby odblokować.':'. Kliknij, żeby zobaczyć szczegóły.'):'Niepodłączony. Kliknij, żeby podłączyć w Disk Managerze.',()=>dm(c))):[p(d.dysk.sciezka,'Dysk bez partycji','Kliknij, żeby otworzyć go w Disk Managerze.',()=>dm())]))}):[el('p',{textContent:'Nie znaleziono żadnego dysku.'})]));
 if(a){const b=[...k.menu.querySelectorAll('button')].find(b=>b.dataset.m==a);(b||k.wyb).focus()}}
 function kMenu(k){K.forEach(kMenuZ);k.mStan='';k.menu.hidden=false;k.wyb.setAttribute('aria-expanded',true);k.menu.replaceChildren(el('p',{textContent:'Szukam dysków…'}));kMenuCzytaj(k);k.zegar=setInterval(()=>{if(ktora()!='pliki')kMenuZ(k);else if(!document.hidden)kMenuCzytaj(k)},3000)}
 document.addEventListener('pointerdown',e=>K.forEach(k=>{if(!k.menu.hidden&&!k.menu.contains(e.target)&&!k.wyb.contains(e.target))kMenuZ(k)}));
@@ -2162,7 +2254,7 @@ else if(e.key.length==1&&e.key!=' '){const l=e.key.toLowerCase(),n=k.w.length;fo
 $('fNie').onclick=()=>$('fOkno').close();$('fForm').onsubmit=e=>{e.preventDefault();$('fBlad').textContent='';akcja(e.target.querySelector('.glowny'),async()=>{let r;try{r=await nowyFolder({sciezka:K[kA].d.sciezka,nazwa:$('fNazwa').value})}catch(x){$('fBlad').textContent=x.message;return}$('fOkno').close();powiedz(r.tekst)}).then(()=>{kFunkcje();if(!$('fOkno').open)K[kA].lista.focus()})};
 async function menedzer(){kAktywny(kA);const s=K[0].start;K[0].start='';await kWczytaj(K[0],s||K[0].d&&K[0].d.sciezka);if(!K[0].d)return;const t=K[0].d.miejsca.find(x=>x.nazwa=='torrenty');await kWczytaj(K[1],K[1].d?K[1].d.sciezka:t?t.sciezka:'/')}
 $('cofnij').onclick=()=>{rysujTagi();$('komunikat').hidden=true};
-$('zapisz').onclick=e=>akcja(e.target,async()=>{const r=await api('tagi',{tagi:[...$('tagi').children].map(w=>w.czytaj())});$('zapisz').zapisane=true;dane=await api('stan');rysujReszte();rysujTagi();powiedz(r.ok)});
+$('zapisz').onclick=e=>akcja(e.target,async()=>{const r=await api('tagi',{tagi:[...dane.tagi.filter(ftStandard),...[...$('tagi').children].map(w=>w.czytaj())]});$('zapisz').zapisane=true;dane=await api('stan');rysujReszte();rysujTagi();powiedz(r.ok)});
 $('zapiszH').onclick=e=>{if($('godzina').reportValidity())akcja(e.target,async()=>{const r=await api('harmonogram',{wlaczony:$('wlaczony').checked,godzina:$('godzina').value});await wczytaj(true);powiedz(r.ok)})};
 let sledzi=false;
 async function sledz(){if(sledzi||profilDziecko())return;sledzi=true;try{for(;;){const s=await api('postep');if(!s.nr)break;const t=$('term'),dol=t.scrollHeight-t.scrollTop-t.clientHeight<40;
@@ -2212,7 +2304,7 @@ let dmStan=null,dmWybrany='',dmCzesc=-1,dmZakladka='partycje',dmKol=[],dmZdrowie
 const dmBiezacy=()=>dmStan&&(dmStan.dyski.find(d=>dmKlucz(d)==dmWybrany)||dmStan.dyski[0]),dmNazwaCz=c=>c.wolne?'Wolne miejsce':c.etykieta||c.urzadzenie;
 function dmZnak(z){const s=z&&z.stan;return el('span',{className:'dmZdr'+(s?' st-'+s:'')},el('i',{}),s=='dobry'?'Dobry':s=='uwaga'?'Uwaga':s=='zly'?'Dysk się psuje':z?'Brak danych':'Sprawdzam…')}
 async function dyskManager(){dmStan=await api('dyski');const s=dmStan;if(!s.dyski.some(d=>dmKlucz(d)==dmWybrany))dmWybrany=s.dyski.length?dmKlucz(s.dyski[0]):'';
-$('dmInst').hidden=s.gotowe&&!s.stary;$('dmInstT').textContent=s.gotowe?'Zaktualizuj Disk Managera':'Włącz Disk Managera';$('dmPolecenie').textContent=s.polecenie;$('dmSzInst').hidden=s.szyfry.gotowe&&!s.szyfry.stary||!s.dyski.some(d=>dmSzyfry(d).length||d.czesci.some(c=>!c.wolne&&!c.punkt&&(!c.fs||c.fs=='apfs'))||!d.czesci.length&&!d.fs);$('dmSzPolecenie').textContent=s.szyfry.polecenie;
+$('dmInst').hidden=s.gotowe&&!s.stary;$('dmInstT').textContent=s.gotowe?'Zaktualizuj Disk Managera':'Włącz Disk Managera';adBlok('dmPolecenie','dyski',s.polecenie,async()=>{await dyskManager()});$('dmSzInst').hidden=s.szyfry.gotowe&&!s.szyfry.stary||!s.dyski.some(d=>dmSzyfry(d).length||d.czesci.some(c=>!c.wolne&&!c.punkt&&(!c.fs||c.fs=='apfs'))||!d.czesci.length&&!d.fs);adBlok('dmSzPolecenie','szyfr',s.szyfry.polecenie,async()=>{await dyskManager()});
 dmRysuj();dmPraca();if(s.praca.trwa)dmSledz();if(s.gotowe)dmCzytajZdrowie()}
 async function dmCzytajZdrowie(swieze){for(const d of dmStan.dyski){const k=dmKlucz(d);if(d.rodzaj=='SD')dmZdrowie[k]={stan:'',parametry:[],karta:true};else if(!dmZdrowie[k]||swieze)try{dmZdrowie[k]=await api('dyski-smart',{dysk:dmTen(d),swieze:!!swieze})}catch(e){dmZdrowie[k]={stan:'',parametry:[],blad:e.message}}}
 dmRysuj();clearTimeout(dmZegar);const d=dmBiezacy(),z=d&&dmZdrowie[dmKlucz(d)];if(z&&z.test&&z.test.trwa)dmZegar=setTimeout(()=>{if(ktora()=='dyski'&&!document.hidden)dmCzytajZdrowie(true)},10000)}
@@ -2220,7 +2312,7 @@ const dmUsun=(d,c)=>dmDodaj(d,c,{typ:'usun',zgoda:true},'Usuń partycję „'+dm
 // ---------- zaszyfrowane dyski ----------
 function dmSzOpis(x){const s=x.szyfr;return[dmKlodka(x),el('small',{textContent:s.otwarty?'Pliki są w folderze '+x.punkt+', tylko do odczytu. Po restarcie Raspberry Pi dysk znowu będzie zablokowany.':DMSZ[s.rodzaj][1]}),...(s.pewne?[]:[el('small',{textContent:s.rodzaj=='veracrypt'?'To przypuszczenie: VeraCrypt nie zostawia żadnego znaku, a dane wyglądają na zaszyfrowane. Tak samo wygląda dysk wymazany losowymi danymi.':'To przypuszczenie na podstawie rodzaju partycji.'})])]}
 function dmSzAkcje(d,x){const s=x.szyfr,adres={dysk:dmTen(d),start:x.start||0,rozmiar:x.rozmiar};if(s.rodzaj!='bitlocker')return[{t:'Odblokuj',czemu:DMSZ[s.rodzaj][1]}];if(d.ochrona=='system')return[];
-if(!s.otwarty)return[{t:'Odblokuj BitLocker',k:'glowny',f:()=>dmOdblokuj(d,x,adres),czemu:dmStan.szyfry.gotowe&&!dmStan.szyfry.stary?'':'Najpierw uruchom w Terminalu na Raspberry Pi polecenie z ramki na górze strony.'}];
+if(!s.otwarty)return[{t:'Odblokuj BitLocker',k:'glowny',f:()=>dmOdblokuj(d,x,adres),czemu:dmStan.szyfry.gotowe&&!dmStan.szyfry.stary?'':'Najpierw kliknij „Zrób to teraz” w ramce na górze strony.'}];
 return[{t:'Pokaż pliki',k:'glowny',f:()=>dmPliki(x.punkt)},{t:'Zablokuj',f:b=>akcja(b,async()=>{const r=await api('szyfr-zablokuj',adres);await dyskManager();powiedz(r.ok)})}]}
 function dmPliki(p){K[0].start=p;location.hash='pliki'}
 function dmOdblokuj(d,x,adres){const n=el('input',{type:'text',autocomplete:'off',autocapitalize:'none',spellcheck:false,required:true,maxLength:256});
@@ -2268,7 +2360,7 @@ if(!trwa){dmZdrowie={};if(ktora()=='dyski')await dyskManager();break}if(ktora()!
 const DMROLE={efi:'EFI (rozruch)',msr:'Zastrzeżona Windows (MSR)',naprawa:'Odzyskiwanie systemu',oem:'Partycja producenta (OEM)',rozruch:'Rozruch (BIOS)',dynamiczny:'Dysk dynamiczny Windows'},DMCHRON=['efi','msr','naprawa','oem','rozruch'];
 const dmZgody=new Set(),dmZgodaK=(d,c)=>dmKlucz(d)+'|'+c.start;
 let dmSort=['dysk',1],dmMenuSkad=null;
-const dmDyskN=d=>'Dysk '+d.numer,dmBlok=()=>!dmStan.gotowe?'Najpierw włącz Disk Managera poleceniem z góry strony.':dmStan.stary?'Najpierw zaktualizuj Disk Managera poleceniem z góry strony.':dmStan.praca.trwa?'Trwa inna operacja na dyskach.':'';
+const dmDyskN=d=>'Dysk '+d.numer,dmBlok=()=>!dmStan.gotowe?'Najpierw włącz Disk Managera przyciskiem na górze strony.':dmStan.stary?'Najpierw zaktualizuj Disk Managera przyciskiem na górze strony.':dmStan.praca.trwa?'Trwa inna operacja na dyskach.':'';
 const dmBlokZmian=d=>dmBlok()||(d.ochrona=='system'?'Z tego dysku działa Raspberry Pi.':d.ochrona=='biblioteka'?'Na tym dysku jest biblioteka filmów.':d.ochrona=='stale'?'Najpierw odłącz partycje tego dysku podłączone na stałe.':d.odczyt?'Dysk jest tylko do odczytu.':'');
 const dmBlokRoli=(d,c)=>DMCHRON.includes(c.rola)&&!dmZgody.has(dmZgodaK(d,c))?'Partycja jest chroniona. Najpierw kliknij „Zdejmij ochronę”.':'';
 const dmZa=(d,c)=>{const n=d.czesci.find(x=>x.start>=c.start+c.rozmiar);return n&&n.wolne?n.rozmiar:0};
@@ -2310,7 +2402,7 @@ el('tbody',{},...w.map(([d,c])=>{const p=c.uzyte==null?null:100*(c.rozmiar-c.uzy
 n.dataset.dm='t|'+dmKlucz(d)+'|'+c.start;r.setAttribute('aria-selected',d==wyb&&c.start==dmCzesc);r.onclick=()=>dmZaznacz(d,c);r.oncontextmenu=e=>dmMenu(e,d,c);return r})))}
 function dmZaznacz(d,c){dmWybrany=dmKlucz(d);dmCzesc=c?c.start:-1;dmRysuj()}
 // ---------- dolny uklad ----------
-function dmRzadDysku(d,wyb){const s=dmSzyfry(d),z=d.rodzaj=='SD'||!dmStan.gotowe?null:dmZdrowie[dmKlucz(d)],b=el('button',{type:'button',className:'dmDysk'},el('span',{},el('b',{textContent:dmDyskN(d)}),el('span',{className:'dmTyp '+d.rodzaj,textContent:d.rodzaj})),el('span',{className:'dmMod',textContent:d.model}),el('span',{},el('span',{textContent:(d.tabela||'Bez tabeli partycji')+' · '+dmGB(d.rozmiar)}),dmZnacznik(dmStanDysku(d))),...(s.length?[el('span',{},dmKlodka(s.find(y=>!y.szyfr.otwarty)||s[0]),el('span',{textContent:dmFsCz(s[0])}))]:[]),...(z&&z.stan?[el('span',{},el('span',{textContent:'S.M.A.R.T.'+(z.temperatura?' · '+z.temperatura+'°C':'')}),dmZnak(z))]:[]));
+function dmRzadDysku(d,wyb){const s=dmSzyfry(d),z=d.rodzaj=='SD'||!dmStan.gotowe?null:dmZdrowie[dmKlucz(d)],b=el('button',{type:'button',className:'dmDysk'},el('span',{},el('b',{className:'dmIk'},ikonaDysku(d.rodzaj=='USB'),dmDyskN(d)),el('span',{className:'dmTyp '+d.rodzaj,textContent:d.rodzaj})),el('span',{className:'dmMod',textContent:d.model}),el('span',{},el('span',{textContent:(d.tabela||'Bez tabeli partycji')+' · '+dmGB(d.rozmiar)}),dmZnacznik(dmStanDysku(d))),...(s.length?[el('span',{},dmKlodka(s.find(y=>!y.szyfr.otwarty)||s[0]),el('span',{textContent:dmFsCz(s[0])}))]:[]),...(z&&z.stan?[el('span',{},el('span',{textContent:'S.M.A.R.T.'+(z.temperatura?' · '+z.temperatura+'°C':'')}),dmZnak(z))]:[]));
 b.dataset.dm=dmKlucz(d)+'|';b.setAttribute('aria-pressed',d==wyb&&dmCzesc==-1);b.onclick=()=>dmZaznacz(d);b.oncontextmenu=e=>dmMenu(e,d);
 const l=d.czesci,m=el('div',{className:'dmMapa'},...(l.length?l.map(x=>{const st=dmStanCz(x),rola=dmOpisRoli(x),n=el('button',{type:'button',className:'dmCz '+(x.wolne?'dmF-wolne':dmKlasa(x.szyfr?'szyfr':x.fs))},el('b',{textContent:dmNazwaCz(x)}),el('small',{textContent:dmGB(x.rozmiar)+(x.wolne?'':' · '+dmFsCz(x))}),el('small',{textContent:rola||st[0]}));n.style.flex=Math.max(9,100*x.rozmiar/d.rozmiar)+' 1 0';n.title=[dmNazwaCz(x),dmGB(x.rozmiar),x.wolne?'':dmFsCz(x),rola,st[0],x.punkt].filter(Boolean).join('\n');n.dataset.dm=dmKlucz(d)+'|'+x.start;n.setAttribute('aria-pressed',d==wyb&&x.start==dmCzesc);n.onclick=()=>dmZaznacz(d,x);n.oncontextmenu=e=>dmMenu(e,d,x);return n}):[el('div',{className:'dmPusty'},el('span',{textContent:d.szyfr?'Cały dysk jest zaszyfrowany, bez partycji.':d.fs?'Cały dysk jest jedną przestrzenią bez partycji ('+dmNazwaFs(d.fs)+').':d.tabela?'Na dysku nie ma partycji.':'Dysk nie jest zainicjowany.'}))]));
 m.onkeydown=e=>{const g=[...m.querySelectorAll('.dmCz')],i=g.indexOf(document.activeElement),k={ArrowRight:i+1,ArrowLeft:i-1}[e.key];if(i>=0&&g[k]){e.preventDefault();g[k].focus()}};return el('div',{className:'dmRzad'},b,m)}
@@ -2373,7 +2465,7 @@ $('bOpis').replaceChildren(bWiersz('Obciążenie',s.obciazenie.toLocaleString('p
 const pr=s.prad,pw=[];if(pr){pw.push(el('div',{className:'bMoc'+(pr.ok?'':' nie')},ikona('prad'),el('strong',{textContent:pr.ok==null?'Łączę się z wtyczką…':!pr.ok?'Wtyczka nie odpowiada':liczbaPl(pr.moc)+' W'}),pr.ok?el('span',{textContent:liczbaPl(pr.napiecie)+' V'}):''));if(pr.wh!=null)pw.push(bWiersz('Od '+(pr.od_startu?'uruchomienia':kiedy(pr.od,true)),energia(pr.wh)));if(pr.razem){pw.push(bWiersz('Razem od '+dzienPl(pr.razem.od),energia(pr.razem.wh)+' · '+zlote(pr.razem.zl)));if(pr.razem.miesiac!=null)pw.push(bWiersz('Miesięcznie','ok. '+zlote(pr.razem.miesiac),'zl'))}}
 $('bPradD').replaceChildren(...pw,bWiersz('Działa od',czasPracy(s.dziala)),bWiersz('Start',od.toLocaleString('pl',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})));$('dyski').replaceChildren(...s.dyski.map((d,i)=>{const n=(d.gdzie=='/'?'System':d.gdzie||'Niezamontowany')+' ('+d.nazwa+')',g=el('div',{className:'gora'},el('span',{textContent:n})),w=el('div',{},g);
 if(d.wolne==null)w.append(el('small',{textContent:GB(d.razem)+' · '+d.system}));else{const p=100*(1-d.wolne/d.razem),m=miara(p);m.firstChild.style.background='var(--'+(p>90?'zle':'bk')+')';g.append(el('span',{textContent:Math.round(p)+'%'}));
-w.append(m,el('div',{className:'dol'},el('span',{textContent:'Wolne '+GB(d.wolne)+' z '+GB(d.razem)}),el('small',{textContent:(d.model?d.model+' · ':'')+d.system})));if(p>90)w.append(el('div',{className:'uwaga',textContent:'⚠ Kończy się miejsce'}))}return el('div',{className:'dysk'},ikona('dysk'),w)}))}
+w.append(m,el('div',{className:'dol'},el('span',{textContent:'Wolne '+GB(d.wolne)+' z '+GB(d.razem)}),el('small',{textContent:(d.model?d.model+' · ':'')+d.system})));if(p>90)w.append(el('div',{className:'uwaga',textContent:'⚠ Kończy się miejsce'}))}return el('div',{className:'dysk'},ikonaDysku(d.usb),w)}))}
 // ---------- torrenty ----------
 function statusT(t){const o=torrentOpis(t),g=o.gotowy,s=o.stan||(t.stan.startsWith('checking')?['Sprawdza','s','Sprawdza pobrane pliki.']:g?['Gotowy','z','Pobrany w całości, udostępnia innym.']:[t.stan,'s','']);
 if(t.kopiowanie)return dym(el('div',{},odz('Kopiuje','p'),el('small',{textContent:'do biblioteki'})),'Film jest kopiowany do folderu tagu.');if(g)return el('div',{},dym(odz(s[0],s[1]),s[2]),t.bezpieczny?el('small',{className:'mozna'},'✓ Skopiowany',el('br',{}),'można usunąć'):'');
@@ -2405,7 +2497,6 @@ async function lacza(){$('lacza').replaceChildren(...wszystkieKarty.map(k=>{cons
 if(ip){const b=el('button',{type:'button',className:'kwadrat maly',title:'Kopiuj adres'},ikona('kopiuj'));b.setAttribute('aria-label','Kopiuj adres '+ip);b.onclick=()=>kopiuj(ip);w.append(b)}return w}));
 rysujInternet();ispDane=(await api('isp')).lacza;rysujInternet()}
 $('speedKarta').onchange=rysujInternet;
-$('odswiezPulpit').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await STRONY.pulpit()}catch(x){powiedz(x.message,true)}finally{b.disabled=false}};
 {const f=$('fala');f.append(svg('defs',{},svg('linearGradient',{id:'falaK',gradientUnits:'userSpaceOnUse',x1:0,y1:0,x2:900,y2:0},...[[0,'#2f81f7',0],[.2,'#2f81f7',.7],[.55,'#2f81f7',.9],[.8,'#22b8e6',.9],[1,'#22b8e6',0]].map(([o,c,a])=>svg('stop',{offset:o,'stop-color':c,'stop-opacity':a})))));
 for(let n=0;n<20;n++){const t=n/19;let d='';for(let x=0;x<=900;x+=15){const a=x/900,s=Math.max(0,Math.sin(a*Math.PI))**.6;d+=(x?'L':'M')+x+' '+(60+s*(43*Math.sin(a*8.2-2.4+t*.9)*(1-1.35*t)+14*Math.sin(a*4+t*2.2))).toFixed(1)}f.append(svg('path',{d,fill:'none',stroke:'url(#falaK)','stroke-width':.8,'vector-effect':'non-scaling-stroke'}))}}
 // ---------- zadania: speed test, skaner ----------
@@ -2428,7 +2519,7 @@ const SMROLE={uzytkownik:'Użytkownik',admin:'Administrator',rodzina:'Rodzina / 
 const smBez=u=>u.ukryty&&u.nazwa.endsWith('$')?u.nazwa.slice(0,-1):u.nazwa,smDysk=u=>smbStan.dyski.find(d=>d.cel==u.cel),smPrzycisk=(t,f,k,i)=>{const b=el('button',{type:'button',className:k||''},...(i?[ikona(i)]:[]),t);b.onclick=()=>f(b);return b};
 const smIle=(o,p)=>Object.values(o).filter(x=>x==p).length,smDostep=u=>u.tylko_odczyt?Object.fromEntries(Object.entries(u.dostep).map(([k,v])=>[k,v&&'odczyt'])):u.dostep;
 const smCzysta=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/ł/g,'l').replace(/Ł/g,'L').replace(/\s+/g,'_').replace(/[^\w-]/g,'').slice(0,40);
-async function smb(){const s=smbStan=await api('smb');$('smInst').hidden=s.gotowe&&!s.stary;$('smInstT').textContent=s.gotowe?'Zaktualizuj SMB Managera':'Włącz SMB Managera';$('smPolecenie').textContent=s.instalator;if(s.blad)powiedz(s.blad,true);
+async function smb(){const s=smbStan=await api('smb');$('smInst').hidden=s.gotowe&&!s.stary;$('smInstT').textContent=s.gotowe?'Zaktualizuj SMB Managera':'Włącz SMB Managera';adBlok('smPolecenie','smb',s.instalator,async()=>{await smb()});if(s.blad)powiedz(s.blad,true);
 $('smStan').replaceChildren(el('i',{className:s.dziala?'dziala':''}),el('b',{textContent:s.dziala?'Działa':'Zatrzymana'}),el('span',{textContent:'Samba '+s.wersja}));
 const w=smWolno();for(const i of['smRestart','smNowy','smKonto'])$(i).disabled=!w;
 const f=$('smFiltr').value,a=$('smAdres').value;$('smFiltr').replaceChildren(el('option',{value:'',textContent:'Wszystkie dyski'}),...s.dyski.map(d=>el('option',{value:d.cel,textContent:d.model})));$('smFiltr').value=s.dyski.some(d=>d.cel==f)?f:'';
@@ -2592,7 +2683,7 @@ wydania:['Ex-Torrenty · historia skanów','Baza SQLite','Usuniesz zapamiętane 
 const rozmiarPl=b=>b>=1e6?(b/1e6).toLocaleString('pl',{maximumFractionDigits:1})+' MB':b>=1e3?Math.round(b/1e3)+' kB':b+' B';
 let lCo='';
 function pytajLogi(co){lCo=co;$('lTytul').textContent=co=='wszystkie'?'Wyczyścić podstawowe logi?':'Wyczyścić log „'+LOGI[co][0]+'”?';$('lOpis').textContent=(co=='wszystkie'?'Znikną wykresy, zakończone alerty, dzienniki kopiowania i biblioteki, pomiary sieci, skany sieci i dostępne logi SMB. Historia Ex-Torrenty i lista ostatnio pobranych filmów zostaną.':LOGI[co][2])+' Tego nie da się cofnąć.';$('lOkno').showModal()}
-async function logi(){const s=await api('logi');$('lTabela').replaceChildren(tabela(['Log','Co zawiera','Od kiedy','Rozmiar',''],[...s.logi.map(l=>{const b=el('button',{type:'button',textContent:'Wyczyść',disabled:!l.mozna});b.setAttribute('aria-label','Wyczyść log '+LOGI[l.id][0]);b.onclick=()=>pytajLogi(l.id);return[el('span',{className:'nazwa',textContent:LOGI[l.id][0]}),l.id==='wydania'?'Tytuły: '+l.tytuly+' · wydania: '+l.wydania:LOGI[l.id][1],l.od||'',rozmiarPl(l.rozmiar),b]})]));$('lRazem').textContent='Razem '+rozmiarPl(s.logi.reduce((a,l)=>a+l.rozmiar,0));$('lInst').hidden=!s.instalator;$('lPolecenie').textContent=s.instalator}
+async function logi(){const s=await api('logi');$('lTabela').replaceChildren(tabela(['Log','Co zawiera','Od kiedy','Rozmiar',''],[...s.logi.map(l=>{const b=el('button',{type:'button',textContent:'Wyczyść',disabled:!l.mozna});b.setAttribute('aria-label','Wyczyść log '+LOGI[l.id][0]);b.onclick=()=>pytajLogi(l.id);return[el('span',{className:'nazwa',textContent:LOGI[l.id][0]}),l.id==='wydania'?'Tytuły: '+l.tytuly+' · wydania: '+l.wydania:LOGI[l.id][1],l.od||'',rozmiarPl(l.rozmiar),b]})]));$('lRazem').textContent='Razem '+rozmiarPl(s.logi.reduce((a,l)=>a+l.rozmiar,0));$('lInst').hidden=!s.instalator;adBlok('lPolecenie','smb',s.instalator,async()=>{await logi()})}
 $('lWszystkie').onclick=()=>pytajLogi('wszystkie');$('lNie').onclick=()=>$('lOkno').close();
 $('lTak').onclick=e=>akcja(e.target,async()=>{try{powiedz((await api('logi',{co:lCo})).ok)}finally{$('lOkno').close();await logi();wczytaj(true)}});
 
@@ -2725,9 +2816,9 @@ $('rgForm').onsubmit=e=>{e.preventDefault();const f=e.target.elements,d={id:rgId
 // ---------- ustawienia: activity log ----------
 const AK={'':'Wszystko',ssh:'SSH',panel:'Panel',polecenia:'Polecenia',sudo:'Sudo',konta:'Konta',system:'System'};let akDane=null,akRodzaj='',akGodz=24;
 $('akFiltr').append(...Object.entries(AK).map(([k,n])=>{const b=guzik(n,()=>{akRodzaj=k;akRysuj()});b.dataset.r=k;return b}));zakresy('akZakres',24,g=>{akGodz=g;aktywnosc().catch(zle)});
-async function aktywnosc(){$('akIle').textContent='Czytam dziennik…';const g=akGodz,d=(await api('aktywnosc',{godziny:g})).ok;if(g!=akGodz)return;akDane=d;$('akInst').hidden=d.polecenia;$('akPolecenie').textContent=d.instalator;akRysuj()}
+async function aktywnosc(){$('akIle').textContent='Czytam dziennik…';const g=akGodz,d=(await api('aktywnosc',{godziny:g})).ok;if(g!=akGodz)return;akDane=d;$('akInst').hidden=d.polecenia;adBlok('akPolecenie','siec',d.instalator,async()=>{await aktywnosc()});akRysuj()}
 function akRysuj(){if(!akDane)return;document.querySelectorAll('#akFiltr button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.r==akRodzaj));const q=$('akSzukaj').value,l=akDane.wpisy.filter(w=>(!akRodzaj||w.rodzaj==akRodzaj)&&(!$('akZle').checked||w.zle)&&pasuje(q,w.kto,w.skad,w.tekst));$('akIle').textContent='Wpisy: '+l.length+' · nieudane logowania: '+akDane.zle;
-$('akLista').replaceChildren(tabela(['Kiedy','Rodzaj','Kto','Skąd','Co'],l.slice(0,500).map(w=>[tekstDaty(w.t*1000),AK[w.rodzaj],w.kto,w.skad,el('span',{},w.zle?el('span',{className:'uwaga',textContent:(w.rodzaj=='polecenia'?'Błąd: ':'⚠ ')}):'',w.rodzaj=='polecenia'?el('code',{textContent:w.tekst}):w.tekst,w.ile>1?odz('×'+w.ile,'s'):'')]),akRodzaj=='polecenia'&&!akDane.polecenia?'Zapis poleceń nie jest jeszcze włączony. Polecenie do uruchomienia jest wyżej.':'W tym okresie nie ma takich wpisów.'),l.length>500?el('p',{textContent:'Pokazano 500 najnowszych. Zawęź wyszukiwanie, żeby zobaczyć starsze.'}):'')}
+$('akLista').replaceChildren(tabela(['Kiedy','Rodzaj','Kto','Skąd','Co'],l.slice(0,500).map(w=>[tekstDaty(w.t*1000),AK[w.rodzaj],w.kto,w.skad,el('span',{},w.zle?el('span',{className:'uwaga',textContent:(w.rodzaj=='polecenia'?'Błąd: ':'⚠ ')}):'',w.rodzaj=='polecenia'?el('code',{textContent:w.tekst}):w.tekst,w.ile>1?odz('×'+w.ile,'s'):'')]),akRodzaj=='polecenia'&&!akDane.polecenia?'Zapis poleceń nie jest jeszcze włączony. Włączysz go przyciskiem wyżej.':'W tym okresie nie ma takich wpisów.'),l.length>500?el('p',{textContent:'Pokazano 500 najnowszych. Zawęź wyszukiwanie, żeby zobaczyć starsze.'}):'')}
 $('akSzukaj').oninput=$('akZle').onchange=akRysuj;$('akOdswiez').onclick=e=>akcja(e.target,aktywnosc);
 function exParseCurl(raw){
  const s=raw.replace(/(?:\\|\^|\x60)\r?\n/g,' ').replace(/\^"/g,'"').trim();
@@ -2925,43 +3016,25 @@ $('kuLista').replaceChildren(tabela(['Kiedy','Rozmiar',''],d.kopie.map(k=>{const
 a.onclick=()=>kuPrzywroc({kopia:k.id},'Kopia z '+kiedy+'.');b.onclick=()=>kuPytaj({tytul:'Usunąć kopię?',opis:'Kopia z '+kiedy+' zniknie z Raspberry Pi. Tego nie da się cofnąć.',tak:'Usuń'},async()=>{powiedz((await api('kopia-usun',{id:k.id})).ok);await systemUst()});return[kiedy,kuBajty(k.rozmiar),el('div',{className:'rzad'},a,b)]}),'Nie ma jeszcze żadnej kopii.'))}
 async function kuZapiszPlik(sciezka,dane,nazwa,blad){let r;try{r=await fetch('/api/'+sciezka,{method:'POST',headers:{'X-Panel':'1','Content-Type':'application/json'},body:JSON.stringify(dane)})}catch(x){throw Error('Panel nie odpowiada. Sprawdź, czy Raspberry Pi działa.')}
 if(!r.ok)throw Error((await r.json().catch(()=>({}))).blad||blad);const u=URL.createObjectURL(await r.blob()),a=el('a',{href:u,download:nazwa});document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000)}
-let paW='',paNowsza=false;function paRysuj(d){paW=d.wersja;paNowsza=d.github.nowsza;$('paWersja').textContent=d.wersja?'Wersja '+d.wersja:'';const w=d.wynik||{},p=$('paWynik');p.hidden=!w.stan;p.className=w.stan=='blad'||w.stan=='cofnieto'?'uwaga':'';p.textContent=w.stan?w.tekst+' ('+kuData(w.kiedy)+')':'';$('paStare').hidden=!d.kopie.length;paGit(d.github);
-$('paLista').replaceChildren(tabela(['Zapisana','Wersja',''],d.kopie.map(k=>{const m=k.id.match(/(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/),kiedy=m[3]+'.'+m[2]+'.'+m[1]+', '+m[4]+':'+m[5],b=el('button',{type:'button',textContent:'Przywróć'});b.setAttribute('aria-label','Przywróć wersję '+k.wersja+' z '+kiedy);b.onclick=()=>paInstaluj({kopia:k.id},'Przywrócić wersję '+(k.wersja||'z '+kiedy)+'?','Obecna wersja '+d.wersja+' zostanie zapisana na liście. Ustawienia się nie zmienią.','Przywróć');return[kiedy,k.wersja||'nieznana',b]}),''))}
 // Alert z powodem, zanim panel zapyta o haslo. Skan albo test dysku mozna z niego przerwac, inne prace trzeba przeczekac.
 async function paWolne(dalej){const z=await api('zajety');if(!z.powod)return dalej();const skan=z.przerwij=='skan';
 kuPytaj({tytul:'Nie możesz teraz zainstalować aktualizacji',opis:z.powod+' '+(z.przerwij?'Poczekaj, aż się skończy, albo przerwij go. Przerwany zacznie się następnym razem od początku.':'Poczekaj, aż się skończy.'),tak:!z.przerwij?'Sprawdź ponownie':skan?'Przerwij skan':'Przerwij test'},async()=>{
 if(z.przerwij){await api('dyski-stop',{});for(let i=0;i<20&&(await api('zajety')).przerwij;i++)await new Promise(r=>setTimeout(r,1000))}setTimeout(()=>paWolne(dalej).catch(e=>powiedz(e.message,true)))})}
-const paInstaluj=(...a)=>paWolne(()=>paHaslo(...a)).catch(e=>powiedz(e.message,true));
-function paHaslo(d,tytul,opis,tak){kuPytaj({tytul,opis,tak,panel:true},async(_,haslo)=>{powiedz((await api('aktualizacja-wgraj',{...d,haslo})).ok);paCzekaj()})}
-async function paCzekaj(){const start=Date.now(),w=$('paWynik');w.hidden=false;w.className='';w.textContent='Aktualizacja trwa. Nie wyłączaj Raspberry Pi.';while(Date.now()-start<240000){await new Promise(r=>setTimeout(r,2500));let r;try{r=await fetch('/api/aktualizacja',{cache:'no-store'})}catch(e){continue}
-if(r.status==401&&Date.now()-start>25000){location.reload();return}if(!r.ok)continue;const d=await r.json().catch(()=>null);if(!d||!d.wynik)continue;if(d.wynik.stan!='trwa'){location.reload();return}w.textContent=d.wynik.tekst}powiedz('Aktualizacja trwa dłużej niż zwykle. Odśwież stronę za chwilę.',true)}
-$('paPobierz').onclick=()=>akcja($('paPobierz'),async()=>{await kuZapiszPlik('panel-paczka',{},'bakaj-'+(paW||'kod')+'.tar.gz','Nie udało się przygotować paczki.');powiedz('Pobrano obecną wersję panelu.')});
-$('paWgraj').onclick=()=>$('paPlik').click();
-$('paPlik').onchange=()=>{const f=$('paPlik').files[0];$('paPlik').value='';if(!f)return;if(f.size>1e7)return powiedz('Paczka ma ponad 10 MB, więc to nie jest sam kod panelu.',true);akcja($('paWgraj'),async()=>paGotowa((await api('aktualizacja-sprawdz',{tresc:await kuB64(f)})).ok))};
-// Paczka sprawdzona przez serwer, z pliku albo z GitHuba: pokazuje, co sie zmieni, i pyta o haslo.
-function paGotowa(r){const ile=r.zmienione.length+r.dodane.length;
-const admin=r.admin.length?' Pliki wymagające administratora zostaną pominięte: '+r.admin.join(', ')+'.':'';if(!ile)return powiedz('Ta paczka niczym się nie różni od obecnego panelu.'+admin,!!admin);
-paInstaluj({id:r.id},r.starsza?'Wgrać starszą wersję?':'Zaktualizować panel?',(r.obecna||'Obecna wersja')+' → '+(r.wersja||'nieznana wersja')+(r.wersja==r.obecna?' (ten sam numer)':'')+'. Zmienione pliki: '+r.zmienione.length+', nowe: '+r.dodane.length+(r.usuniete.length?', usunięte: '+r.usuniete.length:'')+' ('+[...r.zmienione,...r.dodane].slice(0,8).join(', ')+(ile>8?' i inne':'')+').'+admin+(r.starsza?' Uwaga: ta paczka jest starsza od obecnego panelu.':''),r.starsza?'Wgraj starszą':'Zaktualizuj')}
-// Opis wydania: czesc po "## English" jest dla angielskiego panelu.
-function paGit(g){const w=g.wydanie,pole=$('paRepo'),s=$('paGitStan');if(document.activeElement!=pole)pole.value=g.repo;$('paGitWgraj').disabled=!g.nowsza;$('paGitStrona').href='https://github.com/'+g.repo+'/releases';
-s.className='';s.textContent=!w?'Jeszcze nie sprawdzano aktualizacji.':(g.nowsza?'Dostępna wersja '+w.wersja+' z '+w.data+'.':'Masz najnowszą wersję.')+' Ostatnio sprawdzono: '+kuData(g.kiedy)+'.';
-const o=$('paGitOpis'),cz=w?w.opis.split(/^## English\s*$/m):[],t=(document.documentElement.lang=='en'&&cz[1]||cz[0]||'').split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('#'));o.hidden=!t.length;o.open=!!g.nowsza;o.children[1].replaceChildren(el('ul',{},...t.map(x=>el('li',{textContent:x.replace(/^[-*] /,'')}))))}
-$('paGitSprawdz').onclick=e=>akcja(e.currentTarget,async()=>{const d=(await api('aktualizacja-github',{repo:$('paRepo').value})).ok;paRysuj(d);powiedz(d.github.nowsza?'Jest nowa wersja: '+d.github.wydanie.wersja+'.':'Masz najnowszą wersję.')}).then(()=>{$('paGitWgraj').disabled=!paNowsza});
-$('paGitWgraj').onclick=e=>akcja(e.currentTarget,async()=>paGotowa((await api('aktualizacja-pobierz',{})).ok));let inD={},inPetla=false;const inNazwy={system:'system',jellyfin:'Jellyfin',qbittorrent:'qBittorrent'};
+let inD={},inPetla=false;const inNazwy={system:'system',jellyfin:'Jellyfin',qbittorrent:'qBittorrent'};
 function inPrzycisk(x,d){if(!inNazwy[x.id]||!x.ile||!inD.gotowe||inD.powod)return'';const b=el('button',{type:'button',textContent:'Aktualizuj',disabled:(inD.wynik||{}).stan=='trwa'});b.setAttribute('aria-label','Aktualizuj '+inNazwy[x.id]);
 const opis=x.id=='system'?'Panel zainstaluje '+x.ile+' '+(x.ile==1?'pakiet':x.ile%10>1&&x.ile%10<5&&(x.ile%100<10||x.ile%100>20)?'pakiety':'pakietów')+' Debiana. Jellyfin, qBittorrent, sieć i udziały SMB mogą na chwilę przerwać pracę. Tej aktualizacji nie da się cofnąć z panelu.':x.nazwa+': '+x.wersja+' → '+x.nowa+' lub nowsza. '+(x.id=='jellyfin'?'Oglądanie zostanie przerwane.':'Pobieranie zostanie wstrzymane na kilka minut.')+' Panel najpierw zapisze dane i sam wróci do obecnej wersji, jeśli nowa nie zadziała.'+(x.duza?' Uwaga: to duża zmiana, wtyczki mogą wymagać nowych wersji.':'');
 b.onclick=()=>inPytaj(x.id,x.id=='system'?'Zaktualizować system?':'Zaktualizować '+x.nazwa+'?',opis+' Nie wyłączaj w tym czasie Raspberry Pi.','Aktualizuj');return b}
 const inPytaj=(...a)=>paWolne(()=>inHaslo(...a)).catch(e=>powiedz(e.message,true));
 function inHaslo(co,tytul,opis,tak){kuPytaj({tytul,opis,tak,panel:true},async(_,haslo)=>{powiedz((await api('instalacja',{co,haslo})).ok);inCzekaj()})}
 function inRysuj(d){inD=d;const w=d.wynik||{},p=$('inStan');p.hidden=!w.stan;p.className=['blad','cofnieto','przerwane'].includes(w.stan)?'uwaga':'';p.textContent=w.stan?w.tekst+(w.stan=='trwa'?'':' ('+kuData(w.kiedy)+')'):'';
-$('inWlacz').hidden=d.gotowe&&!d.powod;$('inTytul').textContent=d.gotowe?'Potwierdź instalowanie jeszcze raz':'Włącz instalowanie';$('inOpis').textContent=(d.powod=='compose'?'Plik compose.yaml z ustawieniami kontenerów się zmienił. Jeśli to Twoja zmiana, zatwierdź ją':d.powod?'Pomocnik z prawami administratora różni się od wersji w panelu. Zaktualizuj go':'Panel nie ma praw administratora. Żeby mógł instalować aktualizacje, uruchom raz')+' w terminalu Raspberry Pi:';$('inPolecenie').textContent=d.polecenie;
+$('inWlacz').hidden=d.gotowe&&!d.powod;$('inTytul').textContent=d.gotowe?'Potwierdź instalowanie jeszcze raz':'Włącz instalowanie';$('inOpis').textContent=(d.powod=='compose'?'Plik compose.yaml z ustawieniami kontenerów się zmienił. Jeśli to Twoja zmiana, zatwierdź ją.':d.powod?'Pomocnik z prawami administratora różni się od wersji w panelu. Zaktualizuj go.':'Panel nie ma praw administratora. Żeby mógł instalować aktualizacje, kliknij przycisk i wpisz hasło do Raspberry Pi.');adBlok('inPolecenie','aktualizacje',d.polecenie,systemUst);
 const l=Object.entries(d.cofnij||{}).map(([u,o])=>{const b=el('button',{type:'button',textContent:'Cofnij '+inNazwy[u]+(o.wersja?' do '+o.wersja:''),disabled:w.stan=='trwa'});b.onclick=()=>inPytaj('cofnij-'+u,'Cofnąć '+inNazwy[u]+(o.wersja?' do '+o.wersja:'')+'?','Wrócą też dane z '+kuData(o.kiedy)+'. '+(u=='jellyfin'?'Późniejsza historia oglądania i zmiany w bibliotece znikną z Jellyfina. Filmy zostaną.':'Torrenty dodane później znikną z listy. Pobrane pliki zostaną na dysku.'),'Cofnij');return b});
 if(w.stan=='przerwane'){const b=el('button',{type:'button',className:'glowny',textContent:'Dokończ przerwaną'});b.onclick=()=>inPytaj('dokoncz','Dokończyć przerwaną aktualizację?','Panel uporządkuje pakiety albo wróci do poprzedniej wersji programu.','Dokończ');l.unshift(b)}
 $('inCofnij').replaceChildren(...l);if(w.stan=='trwa')inCzekaj()}
 async function inCzekaj(){if(inPetla)return;inPetla=true;try{for(;;){await new Promise(r=>setTimeout(r,3000));let r;try{r=await fetch('/api/instalacja',{cache:'no-store'})}catch(e){$('inStan').hidden=false;$('inStan').textContent='Czekam na odpowiedź Raspberry Pi…';continue}if(r.status==401){location.reload();return}if(!r.ok)continue;const d=await r.json().catch(()=>null);if(!d)continue;
 if((d.wynik||{}).stan=='trwa'){$('inStan').hidden=false;$('inStan').className='';$('inStan').textContent=d.wynik.tekst;continue}
 if((d.wynik||{}).stan)powiedz(d.wynik.tekst,d.wynik.stan!='ok');try{await api('skladniki-sprawdz',{})}catch(e){}break}}finally{inPetla=false}await systemUst()}
-$('inKopiuj').onclick=async()=>{const t=$('inPolecenie');try{await navigator.clipboard.writeText(t.textContent);powiedz('Skopiowano polecenie.')}catch(e){const z=getSelection(),r=document.createRange();r.selectNodeContents(t);z.removeAllRanges();z.addRange(r);powiedz('Zaznaczono polecenie. Skopiuj je ręcznie.')}};async function systemUst(){const[a,b,c,i]=await Promise.all([api('skladniki'),api('kopie'),api('aktualizacja'),api('instalacja')]);inRysuj(i);skladRysuj(a);kuRysuj(b);paRysuj(c)}
+async function systemUst(){const[a,b,c,i]=await Promise.all([api('skladniki'),api('kopie'),api('aktualizacja'),api('instalacja')]);inRysuj(i);skladRysuj(a);kuRysuj(b);paRysuj(c)}
 function kuPytaj(o,f){$('kuTytul').textContent=o.tytul;$('kuOpis').textContent=o.opis;$('kuTak').textContent=o.tak;$('kuBlad').textContent='';$('kuH1').hidden=!o.plik;$('kuH2').hidden=!o.panel;$('kuOkPlik').value=$('kuOkPanel').value='';
 $('kuOkF').onsubmit=e=>{e.preventDefault();akcja($('kuTak'),async()=>{$('kuBlad').textContent='';try{const h=[$('kuOkPlik').value,$('kuOkPanel').value];await f(...h);$('kuOkno').close()}catch(x){$('kuBlad').textContent=x.message}})};if(!$('kuOkno').open)$('kuOkno').showModal()}
 $('kuNie').onclick=()=>$('kuOkno').close();$('kuOkno').onclose=()=>{$('kuOkPlik').value=$('kuOkPanel').value=''};
@@ -2976,6 +3049,103 @@ if(!r.ok)throw Error((await r.json().catch(()=>({}))).blad||'Nie udało się zro
 $('kuWgraj').onclick=()=>$('kuPlik').click();
 $('kuPlik').onchange=()=>{const f=$('kuPlik').files[0];$('kuPlik').value='';if(!f)return;if(f.size>4e7)return powiedz('Plik ma ponad 40 MB, więc to nie jest kopia z panelu.',true);akcja($('kuWgraj'),async()=>{const tresc=await kuB64(f),pokaz=r=>kuPrzywroc({id:r.id},'Kopia z '+kuData(r.kiedy)+(r.panel?', panel '+r.panel:'')+', plików: '+r.plikow+(r.tajne?', razem z hasłami.':', bez haseł. Obecne hasła i klucze zostaną.')),r=await api('kopia-sprawdz',{tresc});
 if(!r.ok.zaszyfrowana)return pokaz(r.ok);kuPytaj({tytul:'Zaszyfrowana kopia',opis:'Wpisz hasło podane przy pobieraniu tego pliku.',tak:'Otwórz',plik:true},async haslo_pliku=>{const w=await api('kopia-sprawdz',{tresc,haslo_pliku});setTimeout(()=>pokaz(w.ok),60)})})};// ---------- Docker ----------
+// ---------- aktualizacja BAKAJ: karta w Ustawieniach i okna krok po kroku ----------
+// Postep, kroki i log pochodza z serwera (/api/aktualizacja, opis w docs/AKTUALIZACJA-API.md). Okno niczego nie zgaduje.
+// Stany okna i dozwolone przejscia. Pusty stan to zamkniete okno.
+const PA_PRZEJSCIA={'':['sprawdza','plik','cofanie','postep','nowa','blad'],sprawdza:['','aktualna','nowa','blad','sprawdza'],aktualna:[''],nowa:['','postep'],plik:['','postep'],cofanie:['','postep'],postep:['','sukces','blad','postep'],sukces:[''],blad:['','sprawdza','plik','cofanie','nowa']};
+const PA_KROKI={pobieranie:['Pobieranie',40],rozpakowanie:['Rozpakowywanie',5],weryfikacja:['Weryfikacja i próbne uruchomienie',15],kopia:['Kopia zapasowa',5],wgrywanie:['Wgrywanie plików',15],restart:['Ponowne uruchomienie panelu',20]};
+const PA_ZRODLA={github:Object.keys(PA_KROKI),plik:Object.keys(PA_KROKI).slice(1),kopia:Object.keys(PA_KROKI).slice(2)};
+let paStan='',paBlokada=false,paWyjscie=null,paD=null,paPlik=null,paPonow=null,paLinie=[],paPetla='';
+const paCzekaj=ms=>new Promise(r=>setTimeout(r,ms)),paP=(t,k)=>el('p',{textContent:t,className:k||''}),paB=(t,f,k)=>{const b=el('button',{type:'button',textContent:t,className:k||''});b.onclick=f;return b};
+const paData=k=>{const m=k.match(/(\d{4})(\d\d)(\d\d)-(\d\d)(\d\d)/);return m[3]+'.'+m[2]+'.'+m[1]+', '+m[4]+':'+m[5]};
+// Opis wydania: czesc po "## English" jest dla angielskiego panelu.
+const paZmiany=w=>{const cz=w.opis.split(/^## English\s*$/m);return(document.documentElement.lang=='en'&&cz[1]||cz[0]).split('\n').map(x=>x.trim()).filter(x=>x&&!x.startsWith('#')).map(x=>x.replace(/^[-*] /,''))};
+
+function paRysuj(d){paD=d;const g=d.github,w=g.wydanie,r=d.wynik||{},z=$('paZnak'),zle=g.blad;
+z.className='odz '+(zle?'c':g.nowsza?'p':w?'z':'s');z.textContent='Wersja '+(d.wersja||'?')+(zle?' · Błąd sprawdzania':g.nowsza?' · Dostępna '+w.wersja:w?' · Aktualna':'');
+$('paKiedy').textContent=g.kiedy?'Ostatnie sprawdzenie: '+kuData(g.kiedy):'Jeszcze nie sprawdzano aktualizacji.';
+$('paGitStan').className=zle?'uwaga':'';$('paGitStan').textContent=zle?zle.tekst:w?'Ostatnie wydanie: '+w.wersja+' · '+w.data:'';if(document.activeElement!=$('paRepo'))$('paRepo').value=g.repo;$('paGitStrona').href='https://github.com/'+g.repo+'/releases';
+const p=$('paWynik');p.hidden=!r.stan||r.stan=='trwa';p.className=r.stan=='ok'?'':'uwaga';p.textContent=r.stan?r.tekst+' ('+kuData(r.kiedy)+')':'';
+const s=$('paStare'),byl=s.value;s.replaceChildren(...d.kopie.map(k=>el('option',{value:k.id,textContent:(k.wersja||'nieznana wersja')+' · zapisana '+paData(k.id)})));if(!d.kopie.length)s.append(el('option',{value:'',textContent:'Nie ma jeszcze żadnej poprzedniej wersji'}));else if(d.kopie.some(k=>k.id==byl))s.value=byl;s.disabled=$('paCofnij').disabled=!d.kopie.length;
+if(r.stan=='trwa'&&r.nr&&!paStan)paPostep(r.nr)}
+async function paOdswiez(){paRysuj(await api('aktualizacja'))}
+
+// Jedyne miejsce, ktore zmienia stan okna. o: tytul, tresc, guziki, haslo (pokaz pole), wyslij (Enter), wyjscie (Esc i tlo), blokada.
+function paUstaw(stan,o={}){if(!PA_PRZEJSCIA[paStan].includes(stan))throw Error('Niedozwolone przejście okna: '+paStan+' > '+stan);
+paStan=stan;const okno=$('paOkno');$('paHaslo').value='';$('paOkBlad').textContent='';if(!stan){paBlokada=false;okno.close();return}
+paBlokada=!!o.blokada;paWyjscie=o.wyjscie||(()=>paUstaw(''));$('paOkTytul').textContent=o.tytul;$('paProcent').hidden=true;$('paOkTresc').replaceChildren(...o.tresc);$('paOkH').hidden=!o.haslo;$('paHaslo').required=!!o.haslo;$('paOkGuziki').replaceChildren(...(o.guziki||[]));$('paOkF').onsubmit=e=>{e.preventDefault();if(o.wyslij)o.wyslij()};
+if(!okno.open)okno.showModal();const cel=o.haslo?$('paHaslo'):$('paOkGuziki').lastElementChild;if(cel)cel.focus()}
+$('paOkno').addEventListener('cancel',e=>{e.preventDefault();if(!paBlokada)paWyjscie()});
+$('paOkno').addEventListener('close',()=>{if(!paStan||$('paOkno').open)return;if(paBlokada)$('paOkno').showModal();else paWyjscie()}); // drugi Esc zamyka okno w Chrome mimo cancel
+$('paOkno').addEventListener('mousedown',e=>{if(e.target==$('paOkno')&&!paBlokada){const r=$('paOkno').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)paWyjscie()}});
+
+function paPasek(klasa){const i=el('i'),p=el('div',{className:'paPasek '+klasa},i);p.setAttribute('role','progressbar');p.setAttribute('aria-label','Postęp aktualizacji');p.setAttribute('aria-valuemin',0);p.setAttribute('aria-valuemax',100);return p}
+function paKrok(li,stan){const znak={czeka:['☐','Czeka'],trwa:['▶','W toku'],gotowe:['✓','Gotowe'],blad:['✕','Błąd']}[stan];if(li.className==stan)return;li.className=stan;li.firstChild.textContent=znak[0];li.lastChild.textContent=znak[1]}
+const paKroki=l=>el('ul',{className:'paKroki'},...l.map(t=>{const b=el('b');b.setAttribute('aria-hidden','true');const li=el('li',{},b,el('span',{textContent:t}),el('small'));paKrok(li,'czeka');return li}));
+const paWersje=(a,b)=>el('p',{className:'paWersje'},el('span',{textContent:a||'?'}),'→',el('span',{textContent:b||'?'}));
+const paTekstLogu=()=>paLinie.map(x=>new Date(x.t*1000).toLocaleTimeString('pl')+'  '+x.tekst).join('\n');
+const paSzczegoly=()=>el('details',{},el('summary',{textContent:'Szczegóły i log'}),el('pre',{id:'paLog',tabIndex:0,textContent:paTekstLogu()}));
+
+// 1. Sprawdzanie GitHuba. Anuluj przerywa czekanie; samo sprawdzanie niczego nie zmienia.
+async function paSprawdz(){const kroki=paKroki(['Łączenie z GitHubem','Pobieranie informacji o wydaniu','Sprawdzanie wersji']),stop=new AbortController(),repo=$('paRepo').value;paPonow=paSprawdz;paLinie=[{t:Date.now()/1000,tekst:'Sprawdzam repozytorium '+repo}];
+const koniec=()=>{stop.abort();paUstaw('')};paUstaw('sprawdza',{tytul:'Sprawdzanie aktualizacji',tresc:[paPasek('szuka'),kroki],guziki:[paB('Anuluj',koniec)],wyjscie:koniec});
+const etap=n=>[...kroki.children].forEach((li,i)=>paKrok(li,i<n?'gotowe':i==n?'trwa':'czeka'));etap(0);let trwa=true;
+(async()=>{while(trwa){await paCzekaj(300);const d=trwa&&await fetch('/api/aktualizacja',{cache:'no-store'}).then(r=>r.json()).catch(()=>null);if(trwa&&d&&d.github)etap(Math.max(0,['laczenie','pobieranie','wersja'].indexOf(d.github.etap)))}})();
+try{const d=(await api('aktualizacja-github',{repo},stop.signal)).ok;trwa=false;if(stop.signal.aborted)return;paRysuj(d);d.github.nowsza?paNowa():paUstaw('aktualna',{tytul:'Masz najnowszą wersję',tresc:[paP('Zainstalowana wersja: '+d.wersja),paP('Ostatnie wydanie na GitHubie: '+d.github.wydanie.wersja+' · '+d.github.wydanie.data)],guziki:[paB('Zamknij',()=>paUstaw(''),'glowny')]})}
+catch(e){trwa=false;if(stop.signal.aborted)return;paOdswiez().catch(()=>{});paBlad(e.message)}}
+
+// 2. Jest nowa wersja.
+function paNowa(){const w=paD.github.wydanie;paPonow=paSprawdz;paUstaw('nowa',{tytul:'Dostępna nowa wersja '+w.wersja,tresc:[paWersje(paD.wersja,w.wersja),paP('Rozmiar: '+kuBajty(w.rozmiar)+' · Wydana: '+w.data),el('h3',{textContent:'Co nowego'}),el('ul',{className:'paOpis'},...paZmiany(w).map(x=>el('li',{textContent:x})))],haslo:true,...paStart('Zainstaluj teraz','Później','aktualizacja-start',{wersja:w.wersja},paNowa)})}
+
+// 3. Plik z komputera: serwer sprawdza paczke, a dopiero potem mozna ja zainstalowac.
+function paWybrany(f){if(!f)return;const zle=!/\.(zip|tar\.gz|tgz)$/i.test(f.name)?'Wybierz plik .zip albo .tar.gz.':f.size>1e7?'Paczka ma ponad 10 MB, więc to nie jest sam kod panelu.':'',p=$('paPlikNazwa');paPlik=zle?null:f;p.hidden=false;p.className=zle?'uwaga':'';p.textContent=zle||f.name+' · '+kuBajty(f.size);$('paZPliku').disabled=!!zle}
+async function paZPliku(){const f=paPlik;paPonow=()=>{paUstaw('');akcja($('paZPliku'),paZPliku)};paLinie=[{t:Date.now()/1000,tekst:'Sprawdzam plik '+f.name}];let r;try{r=(await api('aktualizacja-sprawdz',{tresc:await kuB64(f)})).ok}catch(e){return paBlad(e.message)}paPodglad(f,r)}
+function paPodglad(f,r){const ile=r.zmienione.length+r.dodane.length,t=[paP(f.name+' · '+kuBajty(f.size),'nazwa'),paWersje(r.obecna,r.wersja)];
+if(!ile)return paUstaw('plik',{tytul:'Nie ma czego instalować',tresc:[...t,paP('Ta paczka niczym się nie różni od obecnego panelu.')],guziki:[paB('Zamknij',()=>paUstaw(''),'glowny')]});
+t.push(paP('✓ Plik jest poprawną paczką BAKAJ.'),paP('Zmienione pliki: '+r.zmienione.length+' · Nowe: '+r.dodane.length+' · Usunięte: '+r.usuniete.length),el('details',{},el('summary',{textContent:'Lista plików'}),el('p',{className:'paOpis',textContent:[...r.zmienione,...r.dodane].join(', ')})));
+if(r.starsza)t.push(paP('Uwaga: ta paczka jest starsza od obecnego panelu.','uwaga'));if(r.admin.length)t.push(paAdmin(r.admin));t.push(paP('Instaluj tylko paczki, którym ufasz, bo to program z dostępem do Twoich danych.'));
+paUstaw('plik',{tytul:r.starsza?'Zainstalować starszą wersję?':'Zaktualizować z pliku?',tresc:t,haslo:true,...paStart('Aktualizuj','Anuluj','aktualizacja-wgraj',{id:r.id},()=>paPodglad(f,r))})}
+const paAdmin=l=>paP('Część z prawami administratora też się zmieniła: '+l.join(', ')+'. Panel pokaże polecenie do Terminala na stronie, której to dotyczy.');
+
+// 6. Powrot do poprzedniej wersji.
+function paCofnij(){const k=paD.kopie.find(x=>x.id==$('paStare').value);if(!k)return;paPonow=()=>{paUstaw('');paCofnij()};paUstaw('cofanie',{tytul:'Przywrócić poprzednią wersję?',tresc:[paWersje(paD.wersja,k.wersja),paP('Zapisana '+paData(k.id)),paP('⚠ Znikną funkcje dodane po tej wersji. Ustawienia zostaną, a obecna wersja zapisze się na liście, więc możesz do niej wrócić.','uwaga')],haslo:true,...paStart('Przywróć','Anuluj','aktualizacja-wgraj',{kopia:k.id},paCofnij)})}
+
+// Przyciski okna z haslem. Gdy panel jest zajety, najpierw pokazuje powod (paWolne w ustawienia-system-i-kopia.js), a potem wraca do tego okna.
+function paStart(tak,nie,adres,dane,wroc){const g=el('button',{type:'submit',className:'glowny',textContent:tak}),n=paB(nie,()=>paUstaw(''));
+return{guziki:[n,g],wyslij:async()=>{const haslo=$('paHaslo').value;$('paOkBlad').textContent='';g.disabled=n.disabled=paBlokada=true;
+try{if((await api('zajety')).powod){paUstaw('');return await paWolne(wroc)}const r=(await api(adres,{...dane,haslo})).ok;paPostep(r.nr)}catch(e){if(paStan)$('paOkBlad').textContent=e.message;else powiedz(e.message,true);$('paHaslo').value='';$('paHaslo').focus()}finally{g.disabled=n.disabled=false;if(paStan!='postep')paBlokada=false}}}}
+
+// 4. Postep. nr odroznia te aktualizacje od wyniku poprzedniej.
+async function paPostep(nr){if(paPetla==nr)return;paPetla=nr;const pasek=paPasek('trwa'),opis=paP(''),bajty=paP(''),szcz=paSzczegoly(),stop=paB('Anuluj',async()=>{stop.disabled=true;try{powiedz((await api('aktualizacja-anuluj',{})).ok);anul=true}catch(e){$('paOkBlad').textContent=e.message}});let anul=false,ost=null,kroki=null,lista=[],max=0,tempo=null;opis.setAttribute('role','status');stop.hidden=true;
+paUstaw('postep',{tytul:'Aktualizacja w toku',tresc:[pasek,opis,bajty,paP('Nie wyłączaj Raspberry Pi. Panel na chwilę przestanie odpowiadać.'),szcz],guziki:[stop],blokada:true});paLinie=[];
+const pokaz=w=>{if(!kroki){lista=PA_ZRODLA[w.zrodlo]||PA_ZRODLA.kopia;kroki=paKroki(lista.map(k=>PA_KROKI[k][0]));bajty.after(kroki);$('paOkTytul').textContent=(w.zrodlo=='kopia'?'Przywracanie wersji ':'Aktualizacja do wersji ')+w.na}
+const n=Math.max(0,lista.indexOf(w.krok)),suma=lista.reduce((a,k)=>a+PA_KROKI[k][1],0),ok=w.stan=='ok',p=ok?100:Math.floor(100*(lista.slice(0,n).reduce((a,k)=>a+PA_KROKI[k][1],0)+PA_KROKI[lista[n]][1]*(w.ulamek||0))/suma);max=Math.max(max,p);
+[...kroki.children].forEach((li,i)=>paKrok(li,ok||i<n?'gotowe':i>n?'czeka':w.stan=='trwa'?'trwa':'blad'));pasek.firstChild.style.width=max+'%';pasek.setAttribute('aria-valuenow',max);$('paProcent').hidden=false;$('paProcent').textContent=max+'%';
+if(opis.textContent!=w.tekst)opis.textContent=w.tekst;stop.hidden=!w.anuluj;const pob=w.krok=='pobieranie'&&w.razem,teraz=Date.now();if(pob){if(!tempo)tempo=[teraz,w.pobrano];const s=(teraz-tempo[0])/1000;bajty.textContent=kuBajty(w.pobrano)+' / '+kuBajty(w.razem)+(s>.5?' · '+predkosc((w.pobrano-tempo[1])/s):'')}bajty.hidden=!pob;
+paLinie=w.log||[];const l=szcz.lastChild,naDole=l.scrollHeight-l.scrollTop-l.clientHeight<30;l.textContent=paTekstLogu();if(naDole)l.scrollTop=l.scrollHeight};
+const od=Date.now();let widziane=Date.now(),brak=0;
+try{for(;;){let r=null,d=null;try{r=await fetch('/api/aktualizacja',{cache:'no-store'});if(r.ok)d=await r.json()}catch(e){}
+if(r&&r.status==401&&Date.now()-od>25000)return location.reload(); // nowa wersja prosi o ponowne logowanie; wynik czeka na stronie
+if(d&&d.wynik){const w=d.wynik;widziane=Date.now();if(w.nr!=nr){if(anul){paUstaw('');return}if(++brak>4)return paBlad('Panel nie zna wyniku tej aktualizacji. Odśwież stronę i sprawdź numer wersji.')}
+else{brak=0;ost=w;pokaz(w);if(w.stan=='ok')return paSukces(w);if(w.stan!='trwa')return paBlad(w.tekst)}}
+else if(ost&&['wgrywanie','restart'].includes(ost.krok)&&Date.now()-widziane<240000)pokaz({...ost,krok:'restart',ulamek:null,tekst:'Panel uruchamia się ponownie…'});
+else if(Date.now()-widziane>240000)return paBlad('Panel nie odpowiada od 4 minut. Sprawdź, czy Raspberry Pi działa, i odśwież stronę.');
+await paCzekaj(600)}}finally{paPetla=''}}
+
+// 5. Koniec: sukces albo blad.
+function paSukces(w){const dalej=()=>location.reload(),t=[paWersje(w.z,w.na),paP(w.tekst)];if((w.admin||[]).length)t.push(paAdmin(w.admin));t.push(paSzczegoly());paUstaw('sukces',{tytul:w.zrodlo=='kopia'?'Przywrócono wersję '+w.na:'Zaktualizowano do wersji '+w.na,tresc:t,guziki:[paB('Odśwież stronę',dalej,'glowny')],wyjscie:dalej})}
+function paBlad(tekst){if(!paLinie.some(x=>x.tekst==tekst))paLinie=[...paLinie,{t:Date.now()/1000,tekst}];
+const kopiuj=paB('Kopiuj log',async()=>{const t='BAKAJ '+(paD?paD.wersja:'')+'\n'+paTekstLogu();try{await navigator.clipboard.writeText(t);kopiuj.textContent='Skopiowano'}catch(e){const z=getSelection(),r=document.createRange(),l=$('paLog');l.parentNode.open=true;r.selectNodeContents(l);z.removeAllRanges();z.addRange(r);$('paOkBlad').textContent='Zaznaczono log. Skopiuj go skrótem Ctrl+C.'}});
+const l=[kopiuj];if(paPonow)l.push(paB('Spróbuj ponownie',()=>paPonow()));l.push(paB('Zamknij',()=>{paUstaw('');paOdswiez().catch(()=>{})},'glowny'));
+paUstaw('blad',{tytul:'Nie udało się',tresc:[paP(tekst,'uwaga'),paSzczegoly()],guziki:l})}
+
+$('paGitSprawdz').onclick=paSprawdz;$('paCofnij').onclick=paCofnij;$('paWybierz').onclick=()=>$('paPlik').click();$('paZPliku').onclick=e=>akcja(e.currentTarget,paZPliku);
+$('paRepo').onkeydown=e=>{if(e.key=='Enter')paSprawdz()};
+$('paPlik').onchange=()=>{const f=$('paPlik').files[0];$('paPlik').value='';paWybrany(f)};
+for(const n of['dragenter','dragover'])$('paStrefa').addEventListener(n,e=>{e.preventDefault();$('paStrefa').classList.add('nad')});
+$('paStrefa').addEventListener('dragleave',e=>{if(!$('paStrefa').contains(e.relatedTarget))$('paStrefa').classList.remove('nad')});
+$('paStrefa').addEventListener('drop',e=>{e.preventDefault();$('paStrefa').classList.remove('nad');paWybrany(e.dataTransfer.files[0])});
+$('paPobierz').onclick=e=>akcja(e.currentTarget,async()=>{await kuZapiszPlik('panel-paczka',{},'bakaj-'+(paD&&paD.wersja||'kod')+'.tar.gz','Nie udało się przygotować paczki.');powiedz('Pobrano obecną wersję panelu.')});
 let dkD=null;const dkIkony={jellyfin:'i-graj',qbittorrent:'i-pobierz'};
 function dkLink(x,tekst){const a=el('a',{href:(x.adres.https?'https://':'http://')+location.hostname+':'+x.adres.port+'/',target:'_blank',rel:'noopener noreferrer',title:x.nazwa+', otwiera się w nowej karcie'});a.append(...tekst);return a}
 function dkIkona(n){const s=document.createElementNS('http://www.w3.org/2000/svg','svg'),u=document.createElementNS('http://www.w3.org/2000/svg','use');s.setAttribute('class','i');u.setAttribute('href','#'+n);s.append(u);return s}
@@ -4141,18 +4311,29 @@ if(k.startsWith('Arrow')){if(e.target.matches('input:not([type=checkbox]),textar
 if(k=='Enter'){if(e.repeat)return e.preventDefault();if(e.target.matches('input[type=checkbox]')){e.preventDefault();e.target.click()}return}
 if(!wst&&k!='Escape')return;e.preventDefault();if(o)return o.requestClose();if($('panel').hidden)return;if(document.activeElement.closest('#tvMenu')){$('tvMenu').firstElementChild.focus();tvIdz('pulpit')}else if(tvStr=='kino'&&tvKw&&!document.activeElement.closest('#tvTryb'))tvKwWroc();else{$('tvTresc').scrollTop=0;tvMenuB().focus()}},true);
 tryb(TV,true);
+// ---------- panel boczny: stan Raspberry Pi na kazdej zakladce komputera ----------
+// Pomiary odswieza router.js co 5 sekund. Karty sieciowe, adres publiczny i speed test wystarcza raz na 5 minut.
+let bokKiedy=0;
+async function bokWczytaj(od_nowa){if(profilDziecko())return;await pulpit();if(!od_nowa&&Date.now()-bokKiedy<300000)return;bokKiedy=Date.now();
+// Na stronie kart sieciowych nie wolno rysowac ich drugi raz, bo zniknelyby wpisywane ustawienia.
+try{if(ktora()!='siec'||!wszystkieKarty.length)await siec();await lacza();await zadania()}catch(e){bokKiedy=0;throw e}}
+$('odswiezPulpit').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{await bokWczytaj(true)}catch(x){powiedz(x.message,true)}finally{b.disabled=false}};
 // ---------- menu ----------
-const STRONY={pulpit:async()=>{torrenty();await pulpit();await siec();await lacza();await zadania()},tagiStr:drogi,pliki:menedzer,biblioteka:biblioteka,kino:kino,wish:zyczenia,smb:async()=>{await smb();await zadania()},siec:siec,dyski:dyskManager,monitoring:monitoring,monitor:monitor,wykresy:()=>wUstaw(.5),alerty:()=>alerty(false),ustawienia:()=>Promise.all([alerty(),logi(),urzadzenia(),LADUJ[uZakl]&&LADUJ[uZakl]()]),dziennik:async()=>{if(!smbStan)await smb().catch(()=>{});await dziennik()}};
+const STRONY={pulpit:async()=>{torrenty()},tagiStr:drogi,pliki:menedzer,biblioteka:biblioteka,kino:kino,wish:zyczenia,smb:async()=>{await smb();await zadania()},siec:siec,dyski:dyskManager,monitoring:monitoring,monitor:monitor,wykresy:()=>wUstaw(.5),alerty:()=>alerty(false),ustawienia:()=>Promise.all([alerty(),logi(),urzadzenia(),LADUJ[uZakl]&&LADUJ[uZakl]()]),dziennik:async()=>{if(!smbStan)await smb().catch(()=>{});await dziennik()}};
 function ktora(){if(profilDziecko())return'biblioteka';let h=location.hash.slice(1).split('/')[0];if(h=='skaner')h='monitoring';if(h=='seriale')h='wish';if(h=='setup')return TV&&!TEL?'setup':'pulpit';return h in STRONY?h:'pulpit'}
 function strona(){if($('panel').hidden)return;if(TV)return tvStrona();const s=ktora();igStan().catch(()=>{});document.querySelectorAll('[data-str]').forEach(d=>d.hidden=d.dataset.str!=s);document.querySelectorAll('nav a').forEach(a=>a.hash=='#'+s?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));mStan(s);scrollTo(0,0);{const z=location.hash.split('/')[1];if(s=='ustawienia'&&/^[a-z]+$/.test(z||''))zakladka(z)}
-if(STRONY[s])STRONY[s]().catch(e=>powiedz(e.message,true))}
+$('bok').hidden=profilDziecko();if(STRONY[s])STRONY[s]().catch(e=>powiedz(e.message,true));bokWczytaj().catch(()=>{})}
 addEventListener('hashchange',()=>{$('komunikat').hidden=true;strona()});
-setInterval(()=>{if(!$('panel').hidden&&!document.hidden&&ktora()=='pulpit'&&ekran()!='telefon')pulpit().catch(()=>{})},5000);
+setInterval(()=>{if(!$('panel').hidden&&!document.hidden&&(TV?ktora()=='pulpit'&&!TEL:!profilDziecko()))pulpit().catch(()=>{})},5000);
 odpytuj(2500,()=>ktora()=='pulpit',torrenty);
 setInterval(()=>{if(!$('panel').hidden&&!document.hidden&&ktora()=='monitor')monitor().catch(()=>{})},5000);
 setInterval(()=>{if($('panel').hidden||document.hidden)return;const s=ktora();if(s=='wykresy'&&wKursor==null)wykresy().catch(()=>{});else if(s=='alerty')alerty(false).catch(()=>{});},60000);
 // Nowe wydania dodawaj na początku listy. Pierwszy wpis określa wersję panelu.
 const panelReleases=[
+ ['1.82.0','29.12.2026',['Panel ze stanem Raspberry Pi (procesor, pamięć, temperatura, zasilanie, internet, dyski i sieć) jest teraz po prawej stronie każdej zakładki, a nie tylko w „Pobierz film”.','Menu zostaje po lewej, a wybrana zakładka otwiera się pośrodku. Przy przewijaniu długich stron panel ze stanem pozostaje widoczny.','Dyski podłączone przez USB mają własną ikonę: w panelu ze stanem, w Disk Managerze i w File Explorerze, a w „Foldery i tagi” dużą.','Foldery i tagi: konto dziecka nie może już dostać dostępu do filmów tylko dla dorosłych, nawet przez pomyłkę. Dla innych kont trzeba to osobno potwierdzić, a panel ostrzega, kto takie filmy widzi.']],
+ ['1.81.0','29.12.2026',['Koniec z wpisywaniem poleceń w Terminalu. Gdy zmiana wymaga zgody administratora, klikasz „Zrób to teraz” i podajesz hasło do Raspberry Pi. Panel sam wykona resztę i pokaże wynik.','Przycisk działa przy podłączaniu nowych dysków do Jellyfina oraz przy włączaniu Disk Managera, SMB Managera, zaszyfrowanych dysków, aktualizacji i zapisu poleceń.','Hasło jest używane tylko raz i nigdzie nie jest zapisywane. Po pięciu złych próbach trzeba odczekać 10 minut.','Foldery i tagi: gdy Jellyfin zobaczy nowy dysk, okno od razu proponuje dokończenie jego przygotowania.']],
+ ['1.80.0','29.12.2026',['Foldery i tagi: „Przygotuj dysk do pracy z BAKAJ”. Wybierasz dysk, a panel sam tworzy foldery, tagi z hotfolderami i biblioteki w Jellyfin oraz ustawia, które konto co widzi.','Każdy dysk ma ten sam układ: „rodzic”, „dziecko” i „wspolne”, a w nich „filmy” i „seriale”. Numer dysku jest w nazwie folderu i tagu, więc przy dodawaniu torrenta widać, dokąd trafi film.','Panel obsługuje kilka dysków z filmami naraz: bibliotekę, duplikaty, polskie nazwy i historię. Gdy dysk jest odłączony, kopiowanie czeka na jego powrót.','Przed kopiowaniem panel sprawdza, czy na dysku jest dość miejsca. Dotychczasowe tagi i foldery działają bez zmian.']],
+ ['1.79.0','29.12.2026',['Nowy ekran aktualizacji BAKAJ: obok siebie aktualizacja przez GitHub i z pliku (można go przeciągnąć), a niżej lista poprzednich wersji. Nic nie jest schowane w rozwijanych menu.','Okna krok po kroku: sprawdzanie, opis nowej wersji, pasek z procentami i listą kroków, a na końcu podsumowanie. Pobieranie można anulować, a log skopiować.']],
  ['1.78.1','29.12.2026',['Naprawione „Podłącz na stałe” w Disk Managerze: dyski znowu dają się podłączyć do folderu. Panel źle odczytywał wynik kontroli ustawień podłączania.']],
  ['1.78.0','29.12.2026',['Disk Manager wygląda i działa jak Zarządzanie dyskami w Windows: na górze tabela woluminów z sortowaniem, niżej układ wszystkich dysków z legendą, a pod prawym przyciskiem myszy menu z czynnościami.','Nowe czynności: zmniejszanie i rozszerzanie partycji ext4 i NTFS, inicjowanie dysku i zamiana GPT z MBR, zmiana folderu, jednostka alokacji, pełne formatowanie i bezpieczne wyłączanie dysku przed odpięciem.','„Sprawdź system plików” szuka błędów bez zapisywania, a naprawa jest osobno i wymaga hasła.','Partycje EFI, odzyskiwania i producenta są chronione. Przed skasowaniem danych trzeba wpisać numer dysku, a każdą operację zapisuje dziennik.','Niedostępna czynność zawsze podaje powód, np. „Zaraz za tą partycją nie ma wolnego miejsca”.','Aktualizacje z GitHuba: w Ustawieniach, w zakładce „Aktualizacja systemu”, jest repozytorium i przyciski „Sprawdź aktualizację” i „Wgraj aktualizację”. Przed instalacją widać listę zmian.']],
  ['1.77.1','29.12.2026',['Disk Manager: „Odblokuj BitLocker” mówi, co zrobić, gdy obsługa zaszyfrowanych dysków nie jest jeszcze włączona.','Disk Manager: usuwanie i formatowanie partycji działa na każdym dysku, także zaszyfrowanym bez klucza i odblokowanym. Wyjątkiem są karta z systemem i dysk z filmami.','Nowy przycisk „Usuń wszystkie partycje” czyści cały dysk. Potem w wolnym miejscu tworzysz jedną albo kilka partycji.']],

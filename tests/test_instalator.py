@@ -11,7 +11,8 @@ import aktualizuj, dysk, instaluj, okna, uslugi
 from okna import Blad, Koniec
 with mock.patch('threading.Thread.start'):
     from bakaj.integrations import jellyfin as jf
-    from bakaj.services import tagi
+    import codziennie
+    from bakaj.services import przygotowanie, tagi
 
 dysk.wczytaj(os.path.join(KORZEN, 'panel'))
 MB, GB = 1 << 20, 10 ** 9
@@ -128,16 +129,15 @@ class Dyski(Cicho):
 
 class Foldery(Cicho):
     def test_plan_przechodzi_kontrole_panelu(self):
-        with mock.patch.object(tagi, 'DYSK', os.path.realpath(self.kat.name)):
-            for l, cele in ((uslugi.plan(False), ['Filmy', 'Seriale']),
-                            (uslugi.plan(True), ['Dorosli/Filmy', 'Dorosli/Seriale', 'Dzieci/Filmy', 'Dzieci/Seriale'])):
-                w = tagi.sprawdz([{'tag': x['tag'], 'cel': x['cel'], 'nazwy': True, 'hotfolder': True} for x in l])
-                self.assertEqual([w[x['tag']]['cel'] for x in l], cele)
-        self.assertEqual([x['dziecko'] for x in uslugi.plan(True)], [False, False, True, True])
+        l = uslugi.plan()
+        with mock.patch.object(codziennie, 'DYSK', os.path.realpath(self.kat.name)):
+            w = tagi.sprawdz([{'tag': x['tag'], 'cel': x['cel'], 'nazwy': True, 'hotfolder': True} for x in l])
+        self.assertEqual([w[x['tag']]['cel'] for x in l], [x['cel'] for x in l])
+        self.assertEqual([x['dziecko'] for x in l], [False, False, True, True, True, True])
 
-    def test_nazwy_grup(self):
-        for t, w in (('Dorośli', 'Dorosli'), (' Łukasz ', 'Lukasz'), ('a/b', None), ('..', None), ('', None), ('pobrane', None), ('a,b', None), ('x' * 21, None)):
-            self.assertEqual(uslugi.nazwa_grupy(t), w, t)
+    def test_ten_sam_plan_co_w_panelu(self):
+        self.assertEqual([(x['tag'], x['cel'], x['rodzaj'], x['tytul']) for x in uslugi.plan(2)],
+                         [(x['tag'], x['cel'], x['typ'], przygotowanie.NAZWY[x['grupa'], x['rodzaj']]) for x in przygotowanie.plan(2)])
 
     def test_haslo_tymczasowe(self):
         self.assertEqual(uslugi.tymczasowe('x\nA temporary password is provided for this session: AbC\n...\nA temporary password is provided for this session: dEf9\n'), 'dEf9')
@@ -258,16 +258,16 @@ class Jellyfin(Cicho):
             t.addCleanup(p.stop)
 
     def ustaw(self, haslo='haslo-rodzica'):
-        uslugi.jellyfin(os.path.join(KORZEN, 'panel'), 'Rodzic', haslo, uslugi.plan(True), '')
+        uslugi.jellyfin(os.path.join(KORZEN, 'panel'), 'Rodzic', haslo, uslugi.plan(), '')
 
     def test_od_zera_i_drugi_raz(self):
         self.ustaw()
         dziecko = self.s['konta']['Dziecko']['Policy']
-        self.assertEqual((dziecko['EnableAllFolders'], dziecko['IsAdministrator'], dziecko['EnabledFolders']), (False, False, ['bib2', 'bib3']))
-        self.assertEqual([b['Locations'][0] for b in self.s['bib']], ['/media/Dorosli/Filmy', '/media/Dorosli/Seriale', '/media/Dzieci/Filmy', '/media/Dzieci/Seriale'])
+        self.assertEqual((dziecko['EnableAllFolders'], dziecko['IsAdministrator'], dziecko['EnabledFolders']), (False, False, ['bib2', 'bib3', 'bib4', 'bib5']))
+        self.assertEqual([b['Locations'][0] for b in self.s['bib']], ['/media/' + x['cel'] for x in uslugi.plan()])
         self.assertEqual((jf.zapisane()['token'], jf.zapisane()['uzytkownik'], self.s['zle']), ('tok', 'id-Rodzic', []))
         self.ustaw()
-        self.assertEqual((len(self.s['bib']), sorted(self.s['konta'])), (4, ['Dziecko', 'Rodzic']))
+        self.assertEqual((len(self.s['bib']), sorted(self.s['konta'])), (6, ['Dziecko', 'Rodzic']))
 
     def test_przerwane_przed_ograniczeniem_konta(self):
         self.ustaw()

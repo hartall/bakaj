@@ -30,7 +30,7 @@ def stan():
 
 def root(d):
     if not os.path.exists(POMOCNIK):
-        raise Blad('Najpierw włącz obsługę zaszyfrowanych dysków poleceniem pokazanym w Disk Managerze.')
+        raise Blad('Najpierw włącz obsługę zaszyfrowanych dysków przyciskiem w Disk Managerze.')
     try:
         r = subprocess.run(['sudo', '-n', POMOCNIK], input=json.dumps(d) + '\n', capture_output=True, text=True, encoding='utf-8', timeout=300)
         w = json.loads(r.stdout)

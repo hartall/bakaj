@@ -14,5 +14,5 @@
 .smUpr{border:1px solid var(--linia);border-radius:10px;background:var(--pole)}.smUpr>div{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px}.smUpr>div+div{border-top:1px solid var(--linia)}.smUpr b,.smUpr span>small{display:block}.smUpr small{color:var(--slaby)}
 .smPraw{display:flex;flex-wrap:wrap;gap:6px}.smPraw button{height:auto;padding:6px 11px;font-size:12.5px}.smPraw .p-brak[aria-pressed=true]{color:#fca5a5;border-color:#ef4444;background:#ef444433}.smPraw .p-odczyt[aria-pressed=true]{color:#fcd34d;border-color:#f59e0b;background:#f59e0b33}.smPraw .p-zapis[aria-pressed=true]{color:#6ee7b7;border-color:#10b981;background:#10b98133}
 #smPola details{padding:10px 12px;border:1px solid var(--linia);border-radius:10px}#smPola summary{cursor:pointer}.smPtak{display:flex;align-items:flex-start;gap:10px;margin:12px 0}
-@media(max-width:1050px){#smUklad{grid-template-columns:minmax(0,1fr)}}
+@container tresc (max-width:782px){#smUklad{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.smDwie{grid-template-columns:minmax(0,1fr)}.smPasek input[type=search]{width:100%}}

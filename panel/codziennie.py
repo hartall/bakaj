@@ -14,6 +14,8 @@ from bakaj.storage.jsony import wczytaj, zapisz  # stare nazwy, uzywa ich kino_e
 TU = os.path.dirname(os.path.abspath(__file__))
 STAN = os.path.join(TU, 'codziennie.json')
 LOG = os.path.join(TU, 'codziennie.log')
+MNT = '/mnt'
+STANDARD = re.compile(r'dysk([1-9]\d?)_(rodzic|dziecko|wspolne)(?=[/\\]|$)')
 RECZNE = 'reczne'  # nazwe wybral uzytkownik, skan jej nie rusza
 DOBRA = re.compile(r'.+ \((19|20)\d\d\)')  # nazwa "Tytul (rok)"
 SPOKOJ = 3600  # sekundy bez zmian, zeby nie ruszac kopiowania w toku
@@ -34,6 +36,67 @@ def blokada(czekaj=True):
 
 def dysk_jest():
     return os.path.ismount(DYSK)
+
+
+# ---------- kilka dyskow ----------
+# Foldery kazdego dysku maja jego numer w nazwie (dysk2_dziecko/filmy), wiec sama sciezka wzgledna wystarcza, zeby znalezc dysk.
+# Dziala to takze po podlaczeniu dysku pod inna nazwa. Foldery bez numeru leza na glownym dysku (DYSK).
+def numer(rel):
+    """Numer dysku ze standardowego folderu, np. 2 dla dysk2_dziecko/filmy. Inny folder: None."""
+    m = STANDARD.match(rel)
+    return int(m[1]) if m else None
+
+
+def korzenie():
+    """Podlaczone dyski z filmami: glowny i kazdy podlaczony bezposrednio w /mnt."""
+    try:
+        inne = sorted(e.path for e in os.scandir(MNT) if e.path != DYSK and e.is_dir(follow_symlinks=False) and os.path.ismount(e.path))
+    except OSError:
+        inne = []
+    return [DYSK] + inne
+
+
+def korzen(rel):
+    """Dysk, na ktorym lezy folder. Gdy dysku nie ma: sciezka, ktorej nie da sie utworzyc, zeby nic nie trafilo na inny dysk."""
+    n = numer(rel)
+    if n is None:
+        return DYSK
+    for k in korzenie():
+        if os.path.isdir(os.path.join(k, re.split(r'[/\\]', rel)[0])):
+            return k
+    return DYSK if n == 1 else os.path.join(MNT, '.brak', 'dysk%d' % n)
+
+
+def pelna(rel):
+    return os.path.normpath(os.path.join(korzen(rel), rel))
+
+
+def podlaczony(rel):
+    return os.path.isdir(korzen(rel))
+
+
+def wzgledna(p):
+    for k in korzenie()[1:]:
+        if p.startswith(k + os.sep) and numer(os.path.relpath(p, k)):
+            return os.path.relpath(p, k)
+    return os.path.relpath(p, DYSK)
+
+
+def nr(p, st=None):
+    """Numer i-wezla jako tekst. Na kolejnych dyskach z numerem dysku, bo dwa dyski moga miec te same numery."""
+    i, n = str((st or os.lstat(p)).st_ino), numer(wzgledna(p))
+    return i if n in (None, 1) else '%s-d%d' % (i, n)
+
+
+def z_jellyfina(p):
+    """Sciezka z Jellyfina na sciezke na dysku: /media to glowny dysk, /dyski to caly folder /mnt."""
+    return MNT + p[len('/dyski'):] if p.startswith('/dyski/') else DYSK + p[len('/media'):]
+
+
+def do_jellyfina(p):
+    if p == DYSK or p.startswith(DYSK.rstrip('/' + os.sep) + os.sep):
+        return '/media' + p[len(DYSK):].replace(os.sep, '/')
+    return '/dyski' + p[len(MNT):].replace(os.sep, '/')
 
 
 def foldery():
@@ -79,10 +142,10 @@ def kilka_filmow(p):
 
 def zapamietaj(stan, f):
     """Obecna zawartosc folderu f uznaje za gotowa."""
-    d, ile = os.path.join(DYSK, f), 0
+    d, ile = pelna(f), 0
     for _, p in pozycje(d):
         ile += 1
-        stan.setdefault(str(os.lstat(p).st_ino), 'gotowe')
+        stan.setdefault(nr(p), 'gotowe')
     log('WŁĄCZONO polskie nazwy w %s. Pozycje, które już tam były, skan pomija: %d' % (f, ile))
     stan['_foldery'] = sorted(set(stan.get('_foldery', [])) | {f})
 
@@ -108,7 +171,13 @@ def przebieg(pisz=lambda tekst, i=0, n=0: None, spokoj=None, rodzaj='codzienny')
         nowy, zmienione, swieze, przerwa, nowe = {'_foldery': []}, [], 0, None, []
         wszystkie = bledy = 0
         for f in foldery():
-            d = os.path.join(DYSK, f)
+            if not podlaczony(f):  # zapamietane nazwy z tego dysku zostaja do jego powrotu
+                nowy.update({k: v for k, v in stan.items() if k != '_foldery' and k.endswith('-d%s' % numer(f))})
+                nowy['_foldery'] += [f] if f in stan.get('_foldery', []) else []
+                log('POMINIETO %s: dysk nie jest podlaczony' % f)
+                pisz('%s: dysk nie jest podłączony, pomijam' % f)
+                continue
+            d = pelna(f)
             if not os.path.isdir(d):
                 log('BLAD: brak folderu ' + d)
                 pisz('%s: brak folderu, pomijam' % f)
@@ -120,7 +189,7 @@ def przebieg(pisz=lambda tekst, i=0, n=0: None, spokoj=None, rodzaj='codzienny')
             for n, p in pozycje(d):
                 ile += 1
                 wszystkie += 1
-                k = str(os.lstat(p).st_ino)
+                k = nr(p)
                 wpis = stan.get(k)
                 if wpis:
                     nowy[k] = wpis
@@ -147,7 +216,7 @@ def przebieg(pisz=lambda tekst, i=0, n=0: None, spokoj=None, rodzaj='codzienny')
                 else:
                     pisz('%s/%s: nazwa już poprawna' % (f, n), i, len(nowe))
                 nowy.pop(k, None)
-                nowy[str(os.lstat(p).st_ino)] = 'gotowe'
+                nowy[nr(p)] = 'gotowe'
             except nazwij.Niepewne as e:
                 if str(e).startswith(PRZERWA):
                     log('PRZERWANO, sprobuje nastepnym razem: %s' % e)

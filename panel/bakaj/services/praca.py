@@ -2,7 +2,6 @@
 import os, sys, threading
 import codziennie
 from bakaj.core.bledy import Blad
-from bakaj.core.sciezki import DYSK
 from bakaj.core.wideo import FILM
 from bakaj.services.tagi import tagi
 
@@ -43,7 +42,7 @@ def bez_filmow(pisz):
         return False, 'Dysk nie jest podłączony.'
     lista, puste, bledy = [], [], 0
     for f in sorted({t['cel'] for t in tagi().values()}):
-        d = os.path.join(DYSK, f)
+        d = codziennie.pelna(f)
         if not os.path.isdir(d):
             pisz('%s: brak folderu, pomijam' % f)
             continue

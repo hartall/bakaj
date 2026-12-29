@@ -115,6 +115,68 @@ class Paczka(unittest.TestCase):
             run.assert_not_called()
 
 
+class ZGithuba(unittest.TestCase):
+    """Pobieranie z udawanego GitHuba: kroki, log, anulowanie i to, ze bez hasla nic nie rusza."""
+    def setUp(self):
+        t = tempfile.mkdtemp(dir=DANE)
+        nowa = {**{n: aktualizuj.czytaj(aktualizuj.gdzie(PANEL, n)) for n in aktualizuj.wszystkie(PANEL)}, 'nowy.py': b'x = 1\n'}
+        self.numer, self.paczka = aktualizacja.wersja(PANEL), tar(nowa)
+        self.wydanie = {'wersja': self.numer, 'rozmiar': len(self.paczka)}
+        self.kroki, self.stoj, self.run = [], None, mock.Mock(return_value=types.SimpleNamespace(returncode=0, stderr=''))
+        def pobierz(postep):
+            postep(0, len(self.paczka))
+            self.kroki.append(aktualizacja.wynik())
+            if self.stoj:
+                self.stoj()
+            postep(len(self.paczka), len(self.paczka))
+            return self.numer, self.paczka
+        watek = lambda target, args, daemon: types.SimpleNamespace(start=lambda: target(*args))
+        for m in (mock.patch.multiple(aktualizacja, KATALOG=t, NOWE=os.path.join(t, 'nowe'), KOPIE=os.path.join(t, 'kopie'), WYNIK=os.path.join(t, 'wynik.json')),
+                  mock.patch.object(aktualizacja.wydania, 'stan', lambda: {'repo': 'a/b', 'wydanie': self.wydanie}), mock.patch.object(aktualizacja.wydania, 'pobierz', pobierz),
+                  mock.patch.object(aktualizacja.telewizor, 'stan', return_value={'gra': False}), mock.patch.object(aktualizacja.subprocess, 'run', self.run),
+                  mock.patch.object(aktualizacja, 'threading', types.SimpleNamespace(Thread=watek))):
+            m.start()
+            self.addCleanup(m.stop)
+
+    def start(self, haslo=lambda: None, **d):
+        return aktualizacja.z_githuba({'wersja': self.numer, **d}, haslo, lambda: '', lambda: 'kopia-ustawien')
+
+    def test_pobranie_i_przekazanie(self):
+        nr = self.start()['nr']
+        self.assertEqual([(k['krok'], k['stan'], k['anuluj'], k['nr']) for k in self.kroki], [('pobieranie', 'trwa', True, nr)])
+        w = aktualizacja.wynik()
+        self.assertEqual((w['stan'], w['krok'], w['nr'], w['anuluj'], w['zrodlo']), ('trwa', 'weryfikacja', nr, False, 'github'))
+        self.assertGreaterEqual(len(w['log']), 4)
+        self.run.assert_called_once()
+        with self.assertRaisesRegex(Blad, 'jeszcze trwa'):
+            self.start()
+
+    def test_zle_haslo_i_inna_wersja_niczego_nie_pobieraja(self):
+        def haslo():
+            raise Blad('Złe hasło')
+        for d, h in (({}, haslo), ({'wersja': '9.9.9'}, lambda: None)):
+            with self.assertRaises(Blad):
+                self.start(h, **d)
+        self.assertEqual((self.kroki, aktualizacja.wynik()), ([], {}))
+
+    def test_anulowanie(self):
+        self.stoj = lambda: aktualizacja.anuluj({})
+        self.start()
+        self.assertEqual(aktualizacja.wynik(), {})
+        self.run.assert_not_called()
+        with self.assertRaisesRegex(Blad, 'nie można już'):
+            aktualizacja.anuluj({})
+
+    def test_blad_pobierania_zostaje_w_wyniku(self):
+        def stoj():
+            raise Blad('Pobrana paczka jest uszkodzona albo zmieniona. Nic nie zmieniono.')
+        self.stoj = stoj
+        nr = self.start()['nr']
+        w = aktualizacja.wynik()
+        self.assertEqual((w['stan'], w['krok'], w['nr'], w['log'][-1]['tekst']), ('blad', 'pobieranie', nr, w['tekst']))
+        self.run.assert_not_called()
+
+
 class Usluga(aktualizuj.Aktualizacja):
     """systemctl zastapiony zwyklym procesem; krotsze czekanie, zeby testy nie trwaly dlugo."""
     proces = None
@@ -174,8 +236,11 @@ class Instalacja(unittest.TestCase):
     def test_dobra_wersja_z_folderami(self):
         nowe = {'panel.py': self.panel() + '# nowa\n', 'panel.html': html('let b=2'), 'assets/logo.webp': b'\r\nnowe', 'assets/nowy.webp': b'1',
                 'bakaj/__init__.py': '', 'bakaj/core/pliki.py': 'x=1', 'telewizor.lua': 'a=2', 'akt-root.py': 'x=2'}
+        jsony.zapisz(os.path.join(self.kat, 'wynik.json'), {'nr': 'abc', 'z': '1', 'na': '2', 'log': [{'t': 1, 'tekst': 'Pobrano'}]})
+        self.a.w = Usluga(self.tu, self.nowe, self.kat, 'test').w
         kod, w = self.wykonaj(nowe)
         self.assertEqual((kod, w['stan']), (0, 'ok'), w)
+        self.assertEqual((w['nr'], w['z'], w['na'], w['krok'], len(w['log'])), ('abc', '1', '2', 'restart', 6), w)
         po = zawartosc(self.tu)
         for n, b in nowe.items():
             if n != 'akt-root.py':

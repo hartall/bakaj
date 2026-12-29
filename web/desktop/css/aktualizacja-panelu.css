@@ -1,0 +1,18 @@
+/* ---------- aktualizacja BAKAJ: karta w Ustawieniach i okna krok po kroku; barwy tylko ze zmiennych motywu ---------- */
+.paTytul{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px}.paTytul .odz{padding:2px 10px;font-size:13px}
+.paMetody{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0}
+.paMetoda{display:flex;flex-direction:column;gap:9px;padding:14px 16px;border:1px solid var(--linia);border-radius:10px;background:var(--pole)}.paMetoda>*{margin:0}.paMetoda h3{display:flex;align-items:center;gap:9px;font-size:16px}
+.paMetoda input[type=text]{width:100%}.paMetoda .glowny{min-height:40px;margin-top:auto}.paMetoda>a{align-self:center;font-size:13px}
+.paIk{flex:none;width:22px;height:22px;fill:none;stroke:var(--pk-link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.paIk.paOstr{stroke:#f5a524}
+#paStrefa{display:flex;flex:1;flex-direction:column;align-items:center;justify-content:center;gap:9px;min-height:118px;padding:14px;border:1px dashed var(--pk-kreska);border-radius:9px;text-align:center}#paStrefa p{margin:0}#paStrefa.nad{border-color:var(--pk-fokus);background:var(--pk-najazd)}
+#paPlikNazwa{font-weight:600;overflow-wrap:anywhere}#paCofanie .rzad{margin:0}#paStare{flex:1 1 220px;min-width:0}
+#paOkno{max-width:520px}#paOkno .sglowa{margin-bottom:12px}#paOkTresc>*{margin:0 0 10px}#paOkTresc ul{padding-left:20px}#paOkBlad:empty{display:none}#paOkH{display:block;margin:12px 0 0}#paOkH[hidden]{display:none}#paOkH input{width:100%}
+#paOkGuziki{justify-content:flex-end;margin-top:16px}#paProcent{font-size:18px}
+.paWersje{display:flex;flex-wrap:wrap;align-items:center;gap:4px 10px;font-size:16px;font-weight:600}.paOpis{max-height:220px;overflow:auto}
+.paPasek{height:12px;border-radius:6px;background:var(--tor);overflow:hidden}.paPasek i{display:block;width:0;height:100%;border-radius:6px;background:repeating-linear-gradient(115deg,rgba(255,255,255,.2) 0 9px,transparent 9px 18px) 0 0/40px 100%,var(--pk-glowny);transition:width .5s}
+.paPasek.trwa i{animation:paPaski 1s linear infinite}.paPasek.szuka i{width:40%;animation:paSzuka 1.3s ease-in-out infinite}.paPasek.zle i{background:var(--zle)}
+@keyframes paPaski{to{background-position:42.7px 0,0 0}}@keyframes paSzuka{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+.paKroki{list-style:none;padding:0!important}.paKroki li{display:grid;grid-template-columns:22px minmax(0,1fr) auto;gap:8px;align-items:center;padding:4px 0;color:var(--slaby)}.paKroki b{font-weight:700;text-align:center}.paKroki small{font-size:12px}
+.paKroki .gotowe{color:var(--tekst)}.paKroki .gotowe b{color:#56d364}.paKroki .trwa{color:var(--tekst);font-weight:600}.paKroki .trwa b{color:var(--pk-link)}.paKroki .blad{color:var(--zle);font-weight:600}
+#paLog{max-height:180px;overflow:auto;margin:8px 0 0;padding:9px 11px;border:1px solid var(--linia);border-radius:8px;background:var(--pole);font:12px/1.5 ui-monospace,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@container tresc (max-width:632px){.paMetody{grid-template-columns:minmax(0,1fr)}}@media(prefers-reduced-motion:reduce){.paPasek i{animation:none!important;transition:none}.paPasek.szuka i{width:100%}}

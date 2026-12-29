@@ -7,6 +7,8 @@ from bakaj.services.tagi import tagi
 
 KOLEJKA = os.path.join(PANEL, 'kolejka')
 KLOG = os.path.join(PANEL, 'kopiuj.log')
+ZAPAS = 200 * 1024 * 1024  # tyle miejsca zostaje na dysku po skopiowaniu
+czekaja = set()  # zadania, o ktorych czekaniu juz napisano w dzienniku
 
 
 def klog(t):
@@ -19,6 +21,29 @@ def zadania():
         return sorted(n for n in os.listdir(KOLEJKA) if n[0] != '.')
     except FileNotFoundError:
         return []
+
+
+def czytaj_zadanie(nr):
+    """[tagi, sciezka] albo None, gdy pliku nie da sie zrozumiec."""
+    with open(os.path.join(KOLEJKA, nr), 'rb') as f:
+        cz = f.read().decode('utf-8', 'surrogateescape').split('\0')
+    return cz if len(cz) == 2 else None
+
+
+def bez_dysku(cz):
+    """Folder tagu, ktorego dysk jest teraz odpiety, albo ''."""
+    ustawienia = tagi()
+    cele = [ustawienia[t.strip()]['cel'] for t in cz[0].split(',') if t.strip() in ustawienia] if cz else []
+    return next((c for c in cele if not codziennie.podlaczony(c)), '')
+
+
+def do_zrobienia():
+    """Zadania, ktore mozna wykonac teraz. Reszta czeka na podlaczenie swojego dysku i nie blokuje panelu."""
+    return [n for n in zadania() if not bez_dysku(czytaj_zadanie(n))]
+
+
+def rozmiar(p):
+    return sum(os.path.getsize(os.path.join(g, n)) for g, _, pl in os.walk(p) for n in pl if os.path.isfile(os.path.join(g, n))) if os.path.isdir(p) else os.path.getsize(p)
 
 
 def kopiuj(nr, lista, sciezka):
@@ -42,7 +67,7 @@ def kopiuj(nr, lista, sciezka):
                     polska = name
                     klog('NAZWA bez zmian: %s (%s)' % (name, e))
             final = polska
-        d = os.path.join(DYSK, ustawienia[t]['cel'])
+        d = codziennie.pelna(ustawienia[t]['cel'])
         jest = [n for n in dict.fromkeys((name, final)) if os.path.lexists(os.path.join(d, n))]
         if jest:
             klog('POMINIETO, juz istnieje: %s/%s (z: %s)' % (t, jest[0], name))
@@ -52,6 +77,8 @@ def kopiuj(nr, lista, sciezka):
         try:
             shutil.rmtree(tmp, ignore_errors=True)  # resztka po przerwanym kopiowaniu tego zadania
             os.makedirs(tmp)
+            if shutil.disk_usage(d).free < rozmiar(src) + ZAPAS:
+                raise OSError('na dysku docelowym jest za mało miejsca')
             cel = os.path.join(tmp, final)
             if os.path.isdir(src):
                 shutil.copytree(src, cel, symlinks=True, copy_function=shutil.copyfile)
@@ -76,11 +103,16 @@ def obsluz_kolejke():
     for nr in zadania():
         if not codziennie.dysk_jest():
             return
-        p = os.path.join(KOLEJKA, nr)
-        with open(p, 'rb') as f:
-            cz = f.read().decode('utf-8', 'surrogateescape').split('\0')
-        if len(cz) == 2:
+        cz = czytaj_zadanie(nr)
+        brak = bez_dysku(cz)
+        if brak:
+            if nr not in czekaja:
+                czekaja.add(nr)
+                klog('CZEKA na podlaczenie dysku z folderem %s: %s' % (brak, cz[1]))
+            continue
+        czekaja.discard(nr)
+        if cz:
             kopiuj(nr, *cz)
         else:
             klog('BLAD: nieczytelne zadanie ' + nr)
-        os.remove(p)
+        os.remove(os.path.join(KOLEJKA, nr))

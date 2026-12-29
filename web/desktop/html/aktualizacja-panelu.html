@@ -1,0 +1,12 @@
+<section id="paKarta"><div class="sglowa"><div class="paTytul"><h2>Aktualizacja BAKAJ</h2><span id="paZnak" class="odz" role="status"></span></div><small id="paKiedy"></small></div>
+<p id="paWynik" role="status" hidden></p>
+<div class="paMetody"><div class="paMetoda"><h3><svg class="paIk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="6" cy="5" r="2.5"/><circle cx="18" cy="7" r="2.5"/><circle cx="6" cy="19" r="2.5"/><path d="M6 7.5v9M18 9.5c0 4-6 3-11 6.5"/></svg>Aktualizacja przez GitHub</h3>
+<p>Panel sam pobiera najnowsze wydanie z repozytorium.</p>
+<label for="paRepo"><small>Repozytorium GitHub</small></label><input type="text" id="paRepo" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="160">
+<p id="paGitStan"></p><button type="button" class="glowny" id="paGitSprawdz">Sprawdź aktualizacje</button><a id="paGitStrona" target="_blank" rel="noopener noreferrer">Wszystkie wydania na GitHubie ↗</a></div>
+<div class="paMetoda"><h3><svg class="paIk" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.6-9A6 6 0 0 1 18 9.6 4.2 4.2 0 0 1 17.5 18M12 20v-8m-3 3 3-3 3 3"/></svg>Wgraj plik aktualizacji</h3>
+<div id="paStrefa"><p>Przeciągnij plik tutaj albo wybierz go z komputera</p><button type="button" id="paWybierz">Wybierz plik (.zip, .tar.gz)</button><p id="paPlikNazwa" role="status" hidden></p><input type="file" id="paPlik" accept=".zip,.gz,.tgz" hidden aria-label="Paczka z panelem"></div>
+<button type="button" class="glowny" id="paZPliku" disabled>Zainstaluj z pliku</button><button type="button" id="paPobierz">Pobierz obecną wersję</button></div></div>
+<div class="paMetoda" id="paCofanie"><h3><svg class="paIk paOstr" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4 2.8 20h18.4zM12 10v4.5M12 17.3v.2"/></svg>Przywróć poprzednią wersję</h3>
+<p>Cofnij wersję tylko wtedy, gdy nowa sprawia kłopoty. Ustawienia zostaną bez zmian, ale znikną nowsze funkcje.</p>
+<div class="rzad"><select id="paStare" aria-label="Poprzednie wersje"></select><button type="button" id="paCofnij">Przywróć wybraną wersję</button></div></div></section>

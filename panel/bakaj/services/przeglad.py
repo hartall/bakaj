@@ -2,8 +2,8 @@
 import os, shutil
 import aktualizacja, biblioteka, codziennie, dyski, instalacja, kino, kopia, narzedzia, pliki, reczne, smb, telewizor
 from bakaj.core.sciezki import DYSK
-from bakaj.services import harmonogram, praca, tagi
-from bakaj.services.kopiowanie import KLOG, zadania
+from bakaj.services import harmonogram, praca, przygotowanie, tagi, uprawnienia
+from bakaj.services.kopiowanie import KLOG, do_zrobienia, zadania
 
 
 def koncowka(p, ile=40):
@@ -30,7 +30,7 @@ def dziennik():
 
 def powod():
     """Praca, ktorej nie wolno przerwac restartem panelu, jednym zdaniem; '' gdy panel jest wolny."""
-    return dyski.opis_pracy() or ('Trwa kopiowanie filmu do biblioteki.' if zadania() else 'Trwa sprawdzanie nazw albo folderów z filmami.' if praca.stan['trwa'] else '')
+    return dyski.opis_pracy() or ('Trwa przygotowanie dysku do pracy z BAKAJ.' if przygotowanie.stan_pracy['trwa'] else '') or ('Trwa zmiana ustawień administratora.' if uprawnienia.stan_pracy['trwa'] else '') or ('Trwa kopiowanie filmu do biblioteki.' if do_zrobienia() else 'Trwa sprawdzanie nazw albo folderów z filmami.' if praca.stan['trwa'] else '')
 
 
 def zajety_przed_aktualizacja():

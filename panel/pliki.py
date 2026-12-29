@@ -91,8 +91,8 @@ def lista(d):
     wpisy.sort(key=lambda w: (not w['d'], w['n'].lower()))
     dysk = os.path.realpath(codziennie.DYSK)
     return {'sciezka': p, 'wyzej': None if p == '/' else os.path.dirname(p), 'wpisy': wpisy, 'za_duzo': za_duzo, 'miejsca': m,
-            'mozna': mozna_tworzyc(p, m), 'biblioteka': os.path.relpath(p, dysk) if w_srodku(p, dysk) and codziennie.dysk_jest() else None,
-            'tagi': {os.path.join(dysk, t['cel']): n for n, t in jsony.wczytaj(codziennie.TAGI).items()}}
+            'mozna': mozna_tworzyc(p, m), 'biblioteka': os.path.relpath(p, dysk) if w_srodku(p, dysk) and codziennie.dysk_jest() else codziennie.wzgledna(p) if codziennie.numer(codziennie.wzgledna(p)) else None,
+            'tagi': {codziennie.pelna(t['cel']): n for n, t in jsony.wczytaj(codziennie.TAGI).items()}}
 
 
 def rozmiar(d):
@@ -114,7 +114,7 @@ def rozmiar(d):
 
 def w_jellyfin(p):
     """Czy folder nalezy juz do biblioteki Jellyfin. None, gdy nie da sie sprawdzic."""
-    widziane = '/media' + p[len(os.path.realpath(codziennie.DYSK)):]
+    widziane = codziennie.do_jellyfina(p)
     biblioteki = []
     for f in glob.glob(BIBLIOTEKI):
         try:

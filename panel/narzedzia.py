@@ -61,14 +61,14 @@ def cpu():
 def dyski():
     wynik = []
 
-    def dodaj(x, model):
-        model = (x.get('model') or model or '').strip()
+    def dodaj(x, model, usb):
+        model, usb = (x.get('model') or model or '').strip(), usb or x.get('tran') == 'usb'
         for d in x.get('children') or []:
-            dodaj(d, model)
+            dodaj(d, model, usb)
         if not x.get('fstype') or x['fstype'] == 'swap' or x['name'].startswith(('loop', 'zram')):
             return
         gdzie = next((m for m in x.get('mountpoints') or [] if m and m.startswith('/')), None)
-        w = {'nazwa': x['name'], 'model': model, 'gdzie': gdzie, 'system': x['fstype'], 'razem': x['size'], 'wolne': None}
+        w = {'nazwa': x['name'], 'model': model, 'gdzie': gdzie, 'system': x['fstype'], 'usb': usb, 'razem': x['size'], 'wolne': None}
         if gdzie:
             try:
                 u = shutil.disk_usage(gdzie)
@@ -77,11 +77,11 @@ def dyski():
                 pass
         wynik.append(w)
     try:
-        lista = json.loads(polecenie(['lsblk', '-J', '-b', '-o', 'NAME,SIZE,FSTYPE,MODEL,MOUNTPOINTS']))['blockdevices']
+        lista = json.loads(polecenie(['lsblk', '-J', '-b', '-o', 'NAME,SIZE,FSTYPE,MODEL,TRAN,MOUNTPOINTS']))['blockdevices']
     except (ValueError, KeyError):
         lista = []
     for x in lista:
-        dodaj(x, '')
+        dodaj(x, '', False)
     return wynik
 
 

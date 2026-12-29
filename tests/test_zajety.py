@@ -17,7 +17,7 @@ SKAN = {'typ': 'skan', 'postep': .502, 'zostalo': 3837}
 class Zajety(unittest.TestCase):
     def stan(self, praca=None, zadania=(), nazwy=False, gra=False, system=False):
         d = przeglad.dyski
-        with mock.patch.object(d, 'trwa', lambda: praca is not None), mock.patch.object(d, 'praca', praca or {}), mock.patch.object(przeglad, 'zadania', lambda: list(zadania)), \
+        with mock.patch.object(d, 'trwa', lambda: praca is not None), mock.patch.object(d, 'praca', praca or {}), mock.patch.object(przeglad, 'do_zrobienia', lambda: list(zadania)), \
                 mock.patch.dict(przeglad.praca.stan, trwa=nazwy), mock.patch.object(przeglad.telewizor, 'stan', lambda x: {'gra': gra}), mock.patch.object(przeglad.instalacja, 'trwa', lambda: system):
             return przeglad.zajety(), przeglad.zajety_przed_aktualizacja()
 

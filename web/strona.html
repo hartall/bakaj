@@ -6,6 +6,7 @@
 {{shared/css/podstawy.css}}
 {{desktop/css/wyglad-sonar.css}}
 {{desktop/css/ustawienia.css}}
+{{desktop/css/aktualizacja-panelu.css}}
 {{desktop/css/torrenty.css}}
 {{desktop/css/siec.css}}
 {{desktop/css/karty-sieciowe.css}}
@@ -13,9 +14,11 @@
 {{desktop/css/smb.css}}
 {{desktop/css/file-explorer.css}}
 {{desktop/css/foldery-i-tagi.css}}
+{{desktop/css/uprawnienia.css}}
 {{desktop/css/menu.css}}
 {{legacy/css/lista-zyczen-komputer.css}}
 {{desktop/css/pulpit.css}}
+{{desktop/css/panel-boczny.css}}
 {{shared/css/jezyk-i-widok-kompaktowy.css}}
 {{desktop/css/strony-wynikow.css}}
 {{desktop/css/kino.css}}
@@ -89,6 +92,7 @@
 {{tv/html/stopka-i-okna.html}}
 <main>
 <div id="gPas"><div id="igPasek" role="group" aria-label="Integracje"></div><div class="tryb" role="group" aria-label="Tryb ekranu"><button type="button" data-tryb="tv" title="Tryb telewizora" aria-label="Tryb telewizora"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 7h19v13h-19zM8 2.500 12 7l4-4.500"/></svg></button><button type="button" data-tryb="pc" title="Tryb komputera" aria-label="Tryb komputera"><svg class="i" viewBox="0 0 24 24"><path d="M2.500 3.500h19v13h-19zM12 16.500v4M7.500 20.500h9"/></svg></button></div><button type="button" id="gZwarty" aria-pressed="false" title="Mniejsze odstępy i napisy w całym panelu"><svg class="i"><use href="#i-zwarty"/></svg><span>Widok kompaktowy</span></button><div class="jez" role="group" aria-label="Język"><button type="button" data-jez="pl" lang="pl" title="Polski" aria-pressed="false">PL</button><button type="button" data-jez="en" lang="en" title="English" aria-pressed="false">EN</button></div></div>
+<div class="uklad"><div id="tresc">
 {{desktop/html/pulpit.html}}
 {{desktop/html/foldery-i-tagi.html}}
 {{desktop/html/kino.html}}
@@ -106,6 +110,13 @@
 {{desktop/html/ustawienia-1.html}}
 {{legacy/html/ex-instrukcja.html}}
 {{desktop/html/ustawienia-2.html}}
+{{desktop/html/aktualizacja-panelu.html}}
+{{desktop/html/ustawienia-3.html}}
+</div>
+{{desktop/html/panel-boczny.html}}
+</div>
+{{desktop/html/uprawnienia.html}}
+{{desktop/html/aktualizacja-okno.html}}
 {{desktop/html/okna.html}}
 </dialog><script>
 {{shared/js/podstawy.js}}
@@ -126,6 +137,7 @@
 {{desktop/js/biblioteka.js}}
 {{desktop/js/strony-wynikow.js}}
 {{desktop/js/foldery.js}}
+{{desktop/js/uprawnienia.js}}
 {{desktop/js/drogi-filmow.js}}
 {{desktop/js/menedzer-plikow.js}}
 {{desktop/js/karty-sieciowe.js}}
@@ -155,6 +167,7 @@
 {{desktop/js/ustawienia-bazy-filmowe.js}}
 {{legacy/js/powiadomienia.js}}
 {{desktop/js/ustawienia-system-i-kopia.js}}
+{{desktop/js/aktualizacja-panelu.js}}
 {{desktop/js/ustawienia-docker.js}}
 {{desktop/js/kino-szukanie.js}}
 {{legacy/js/ex-kino.js}}
@@ -187,6 +200,7 @@
 {{mobile/js/telefon.js}}
 {{tv/js/uklad-neon.js}}
 {{shared/js/tryb.js}}
+{{desktop/js/panel-boczny.js}}
 {{desktop/js/router.js}}
 {{shared/js/wersje.js}}
 {{shared/js/start.js}}

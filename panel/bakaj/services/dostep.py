@@ -1,8 +1,17 @@
 """Kto widzi dany folder z filmami: biblioteki Jellyfina i konta, ktore maja do nich dostep. Tylko odczyt."""
+import codziennie
 from bakaj.core.bledy import Blad
 from bakaj.integrations import jellyfin
 
-MEDIA = '/media/'  # tak kontener Jellyfina widzi dysk z filmami
+MEDIA = '/media/'  # tak kontener Jellyfina widzi glowny dysk; kolejne sa w /dyski/NAZWA
+
+
+def folder(m):
+    """Folder tak, jak zapisuja go tagi. Miejsce poza dyskami z filmami: None."""
+    if m.startswith(MEDIA):
+        return m[len(MEDIA):].strip('/')
+    f = '/'.join(m.split('/')[3:]).strip('/') if m.startswith('/dyski/') else ''
+    return f if codziennie.numer(f) else None
 
 
 def stan():
@@ -25,6 +34,6 @@ def stan():
     wynik = []
     for b in biblioteki:
         for m in b.get('Locations') or []:
-            if m.startswith(MEDIA):
-                wynik.append({'folder': m[len(MEDIA):].strip('/'), 'tytul': b.get('Name', ''), 'konta': [opis(u, p) for u, p in konta if widzi(p, b.get('ItemId') or '')]})
+            if folder(m) is not None:
+                wynik.append({'folder': folder(m), 'tytul': b.get('Name', ''), 'konta': [opis(u, p) for u, p in konta if widzi(p, b.get('ItemId') or '')]})
     return {'konta': sorted((opis(u, p) for u, p in konta), key=lambda k: (not k['pelny'], k['login'].lower())), 'biblioteki': wynik, 'blad': ''}

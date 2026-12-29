@@ -67,7 +67,7 @@ def przywroc(d, haslo):
         if not x or time.time() - x[0] > 900:
             raise Blad('Wybierz plik jeszcze raz.')
         opis, z = x[1:]
-    if praca.stan['trwa'] or kopiowanie.zadania():
+    if praca.stan['trwa'] or kopiowanie.do_zrobienia():
         raise Blad('Panel właśnie kopiuje film albo sprawdza nazwy. Spróbuj, gdy skończy.')
     if aktualizacja.wynik().get('stan') == 'trwa' or instalacja.trwa():
         raise Blad('Trwa aktualizacja. Spróbuj, gdy się skończy.')

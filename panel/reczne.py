@@ -13,9 +13,9 @@ def lista():
     stan, wynik = jsony.wczytaj(codziennie.STAN, {}), []
     for f in codziennie.foldery():
         try:
-            for n, p in codziennie.pozycje(os.path.join(codziennie.DYSK, f)):
+            for n, p in codziennie.pozycje(codziennie.pelna(f)):
                 plik = not os.path.isdir(p)
-                wpis = stan.get(str(os.lstat(p).st_ino))
+                wpis = stan.get(codziennie.nr(p))
                 if wpis == codziennie.RECZNE or (DOBRA.fullmatch(n) and not plik):
                     continue
                 if codziennie.kilka_filmow(p):
@@ -41,7 +41,7 @@ def znajdz(d):
     if not codziennie.dysk_jest():
         raise Blad('Dysk nie jest podłączony.')
     if f in codziennie.foldery():
-        katalog = os.path.join(codziennie.DYSK, f)
+        katalog = codziennie.pelna(f)
         try:
             for x, p in codziennie.pozycje(katalog):
                 if x == n:
@@ -91,11 +91,11 @@ def zmien(d):
                     raise Blad('Film ma już taką nazwę. Wpisz inną albo kliknij „Zostaw tę nazwę”.')
                 if time.time() - codziennie.ostatnia_zmiana(p) < 60:
                     raise Blad('Ten film zmienił się przed chwilą, może się jeszcze kopiować. Spróbuj za minutę.')
-                stan.pop(str(os.lstat(p).st_ino), None)
+                stan.pop(codziennie.nr(p), None)
                 p = codziennie.zmien(katalog, n, p, nowa)
                 codziennie.log('ZMIENIONO RĘCZNIE w %s: "%s" -> "%s"' % (f, n, nowa))
                 ok = 'Zmieniono nazwę na „%s”.' % nowa
-            stan[str(os.lstat(p).st_ino)] = codziennie.RECZNE
+            stan[codziennie.nr(p)] = codziennie.RECZNE
             jsony.zapisz(codziennie.STAN, stan)
             biblioteka.niewazne()
             return ok

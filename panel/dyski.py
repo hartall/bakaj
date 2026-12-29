@@ -190,7 +190,7 @@ def root(d, postep=None):
     """Wysyla polecenie i zwraca ostatnia odpowiedz. Wejscie zostaje otwarte, bo jego zamkniecie przerywa skan."""
     global proces
     if not os.path.exists(POMOCNIK):
-        raise Blad('Najpierw włącz Disk Managera poleceniem pokazanym na ekranie.')
+        raise Blad('Najpierw włącz Disk Managera przyciskiem na górze strony.')
     p = subprocess.Popen(['sudo', '-n', POMOCNIK], stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, text=True, encoding='utf-8')
     w = None
     if postep:

@@ -1,0 +1,15 @@
+<section><div class="sglowa"><h2>Składniki</h2><button type="button" id="skSprawdz" class="glowny">Sprawdź aktualizacje</button></div>
+<p id="skStan" role="status"></p><p id="inStan" role="status" hidden></p><div class="tab" id="skLista"></div><details id="skPakiety" hidden><summary></summary><div class="tab"></div></details>
+<div id="inWlacz" hidden><h3 id="inTytul">Włącz instalowanie</h3><p id="inOpis"></p><div id="inPolecenie"></div></div>
+<div id="inCofnij" class="rzad"></div>
+<p>Python, SQLite i pozostałe programy systemowe aktualizują się razem z Debianem 13, w wersjach dobranych do siebie. Przed aktualizacją Jellyfina i qBittorrenta panel zapisuje ich dane i sam wraca do poprzedniej wersji, jeśli nowa nie zadziała. Pakietów Debiana nie da się tak cofnąć.</p></section>
+<section><div class="sglowa"><h2>Kopia ustawień</h2><small id="kuRozmiar"></small></div><p id="kuWynik" role="status" hidden></p>
+<p>Jeden plik z ustawieniami panelu, bazami i logami. Nie ma w nim filmów, zapamiętanych logowań ani ustawień Jellyfina i qBittorrenta.</p>
+<form id="kuForm" autocomplete="off"><label class="pole"><input type="checkbox" id="kuTajne"><span>Dołącz zapisane hasła i klucze API (plik będzie zaszyfrowany)</span></label>
+<div id="kuHasla" hidden><label class="sw"><b>Nowe hasło do pliku</b><input type="password" id="kuPlikH" autocomplete="new-password" minlength="10"><small>Co najmniej 10 znaków. Bez niego nikt nie otworzy pliku, także panel.</small></label>
+<label class="sw"><b>Hasło do panelu</b><input type="password" id="kuPanelH" autocomplete="current-password"><small>To samo, którym się logujesz.</small></label></div>
+<div class="rzad" style="margin-top:12px"><button class="glowny" id="kuPobierz">Pobierz na komputer</button><button type="button" id="kuWgraj">Wgraj kopię z komputera</button><input type="file" id="kuPlik" accept=".tar.gz,.gz,.panel" hidden aria-label="Plik kopii"></div></form>
+<div class="sglowa" style="margin-top:22px"><h2>Kopie na Raspberry Pi</h2><button type="button" id="kuZapisz">Zapisz kopię teraz</button></div><p>Zawierają też hasła i nie opuszczają Raspberry Pi. Panel sam robi taką kopię przed każdym przywracaniem i aktualizacją panelu, trzyma 10 ostatnich.</p><div class="tab" id="kuLista"></div></section></div>
+<section data-ust="logi"><div class="sglowa"><h2>Logi</h2><small id="lRazem"></small></div><p>Bazy danych i pamięć podręczną czyścisz osobno. Rozmiar historii Ex-Torrenty obejmuje całą bazę, również ustawienia i stan pobrań. Po czyszczeniu część miejsca pozostanie zajęta.</p><div class="tab" id="lTabela"></div>
+<div id="lInst" hidden style="margin-top:12px"><p>Czyszczenie logowań SMB wymaga jednorazowej zgody administratora. Kliknij przycisk i wpisz hasło do Raspberry Pi.</p><div id="lPolecenie"></div></div>
+<div class="sstopa"><small>Wyczyszczonych logów nie da się przywrócić.</small><button type="button" id="lWszystkie" class="usun">Wyczyść podstawowe logi</button></div></section></div>

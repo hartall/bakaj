@@ -3,4 +3,4 @@
 .sglowa{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 14px;margin:0 0 12px;padding:0 0 10px;border-bottom:1px solid var(--linia)}.sglowa h2{margin:0;font-weight:700}
 .sw{display:grid;grid-template-columns:200px minmax(0,380px) minmax(0,1fr);gap:4px 18px;align-items:center;padding:9px 0;border-top:1px solid rgba(148,170,200,.12)}.sw>b{font-weight:600}.sw>input[type=time]{width:100%}.sw .szeroko{grid-column:2/4}.sw details summary{margin:0}.sw .pole{flex-wrap:wrap}.sw label.pole b{font-weight:600}
 .sstopa{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:4px;padding-top:13px;border-top:1px solid rgba(148,170,200,.12)}.sstopa small{flex:1 1 200px}#aForm{margin:0}
-@media(max-width:900px){.sw{grid-template-columns:minmax(0,1fr)}.sw .szeroko{grid-column:1}.sw input[type=number]{width:66px}}
+@container tresc (max-width:632px){.sw{grid-template-columns:minmax(0,1fr)}.sw .szeroko{grid-column:1}.sw input[type=number]{width:66px}}

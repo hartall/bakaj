@@ -92,7 +92,7 @@ def postep_kopii(z, razem):
     ustawienia = jsony.wczytaj(codziennie.TAGI, {})
     for tag in z[1]:
         cel = ustawienia.get(tag, {}).get('cel')
-        tmp = cel and os.path.join(codziennie.DYSK, cel, '.kopia.' + z[0])
+        tmp = cel and os.path.join(codziennie.pelna(cel), '.kopia.' + z[0])
         if not tmp or not os.path.isdir(tmp):
             continue
         ile = 0

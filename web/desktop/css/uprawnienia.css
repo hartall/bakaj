@@ -1,0 +1,5 @@
+/* ---------- zgoda administratora: przycisk i okno z haslem ---------- */
+.adBlok details{margin-top:12px}.adBlok summary,#adSzcz summary{cursor:pointer;color:var(--slaby)}.adBlok code{overflow-wrap:anywhere;user-select:all}.adBlok details p{margin:8px 0}
+#adOkno{width:min(520px,calc(100vw - 32px))}#adF>*{margin:0 0 12px}#adF label{display:grid;gap:6px}#adHaslo{width:100%}#adBlad:empty{display:none}#adF #adGuziki{justify-content:flex-end;margin:16px 0 0}#adLog{max-height:200px;overflow:auto;margin:8px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;font-size:12px}
+#adStan{display:flex;align-items:center;gap:10px}#adStan[hidden]{display:none}#adStan.trwa:before{content:"";flex:none;width:16px;height:16px;border:2px solid var(--linia);border-top-color:#ec4899;border-radius:50%;animation:adKrec 1s linear infinite}#adStan.ok:before{content:"✓";color:#6ee7b7;font-weight:700}@keyframes adKrec{to{transform:rotate(1turn)}}
+@media(prefers-reduced-motion:reduce){#adStan.trwa:before{animation:none}}

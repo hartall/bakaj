@@ -80,8 +80,8 @@ def z_jellyfin():
                 strumienie.setdefault(s['ItemId'], []).append({
                     'typ': t, 'kodek': s['Codec'], 'jezyk': s['Language'], 'tytul': s['Title'], 'w': s['Width'], 'h': s['Height'],
                     'kanaly': s['Channels'], 'kolor': s['ColorTransfer'], 'dv': bool(s['DvProfile']), 'wymuszone': s['IsForced']})
-        for r in b.execute("SELECT * FROM BaseItems WHERE Type LIKE '%.Movies.Movie' AND Path LIKE '/media/%'"):
-            p = codziennie.DYSK + r['Path'][len('/media'):]
+        for r in b.execute("SELECT * FROM BaseItems WHERE Type LIKE '%.Movies.Movie' AND (Path LIKE '/media/%' OR Path LIKE '/dyski/%')"):
+            p = codziennie.z_jellyfina(r['Path'])
             o = {'id': r['Id'].replace('-', '').lower(), 'tytul': r['Name'], 'rok': r['ProductionYear'], 'tmdb': tmdb.get(r['Id']),
                  'oryginal': r['OriginalTitle'] or '', 'gatunki': [g for g in (r['Genres'] or '').split('|') if g],
                  'ocena': round(r['CommunityRating'], 1) if r['CommunityRating'] else None, 'krytycy': round(r['CriticRating']) if r['CriticRating'] is not None else None,
@@ -110,11 +110,11 @@ def seriale_jellyfin():
         return {}
     try:
         obraz = dict(b.execute('SELECT ItemId, Path FROM BaseItemImageInfos WHERE ImageType = 0').fetchall())
-        return {codziennie.DYSK + r['Path'][len('/media'):]: {
+        return {codziennie.z_jellyfina(r['Path']): {
             'id': r['Id'].replace('-', '').lower() if obraz.get(r['Id']) else None, 'tytul': (r['Name'] or '').removesuffix(' (%s)' % r['ProductionYear']),
             'rok': r['ProductionYear'], 'oryginal': r['OriginalTitle'] or '', 'gatunki': [g for g in (r['Genres'] or '').split('|') if g],
             'ocena': round(r['CommunityRating'], 1) if r['CommunityRating'] else None, 'krytycy': round(r['CriticRating']) if r['CriticRating'] is not None else None}
-            for r in b.execute("SELECT * FROM BaseItems WHERE Type LIKE '%.TV.Series' AND Path LIKE '/media/%'")}
+            for r in b.execute("SELECT * FROM BaseItems WHERE Type LIKE '%.TV.Series' AND (Path LIKE '/media/%' OR Path LIKE '/dyski/%')")}
     except sqlite3.Error as e:
         raise Blad('Nie udało się odczytać biblioteki Jellyfin (%s).' % e)
     finally:
@@ -127,19 +127,19 @@ def zbierz_seriale(pomin, stare=()):
     zbadane = {(s['sciezka'], s['pierwszy']): s['wlasne'] for s in stare if s.get('wlasne')}
     korzenie = {t['cel'] for t in jsony.wczytaj(codziennie.TAGI).values()}
     for f in sorted(korzenie - set(pomin)):
-        d = os.path.join(codziennie.DYSK, f)
+        d = codziennie.pelna(f)
         for n, p in codziennie.pozycje(d) if os.path.isdir(d) else ():
-            if os.path.relpath(p, codziennie.DYSK) in korzenie:
+            if codziennie.wzgledna(p) in korzenie:
                 continue
             try:
                 pliki = [(x, os.stat(x)) for x in wideo(p)]
-                ino = str(os.lstat(p).st_ino)
+                ino = codziennie.nr(p)
             except OSError:
                 continue
             if not pliki:
                 continue
             x, st = pliki[0]
-            sciezka = os.path.relpath(x, codziennie.DYSK)
+            sciezka = codziennie.wzgledna(x)
             wlasne = zbadane.get((sciezka, st.st_size))
             if not wlasne:
                 try:
@@ -157,7 +157,7 @@ def zbierz_seriale(pomin, stare=()):
 
 def foldery_filmow(po_sciezce):
     return {t['cel'] for t in jsony.wczytaj(codziennie.TAGI).values()
-            if t['nazwy'] or any(p.startswith(os.path.join(codziennie.DYSK, t['cel'], '')) for p in po_sciezce)}
+            if t['nazwy'] or any(p.startswith(os.path.join(codziennie.pelna(t['cel']), '')) for p in po_sciezce)}
 
 
 def zbierz(stare=()):
@@ -166,7 +166,7 @@ def zbierz(stare=()):
     korzenie = foldery_filmow(po_sciezce)
     filmy = []
     for f in sorted(korzenie):
-        d = os.path.join(codziennie.DYSK, f)
+        d = codziennie.pelna(f)
         if not os.path.isdir(d):
             continue
         for n, p in codziennie.pozycje(d):
@@ -175,7 +175,7 @@ def zbierz(stare=()):
             except OSError:
                 continue
             for x, st in pliki:
-                sciezka, nazwa = os.path.relpath(x, codziennie.DYSK), os.path.basename(x)
+                sciezka, nazwa = codziennie.wzgledna(x), os.path.basename(x)
                 j = po_sciezce.get(x) or po_pliku.get((nazwa, st.st_size)) or {}
                 m = re.fullmatch(r'(.+) \(((?:19|20)\d\d)\)', n) if len(pliki) == 1 else None
                 tytul, rok = j.get('tytul') or (m[1] if m else os.path.splitext(nazwa)[0]), j.get('rok') or (int(m[2]) if m else None)
@@ -192,7 +192,7 @@ def zbierz(stare=()):
                     klucze.add(norma(tytul, rok))
                 if m:
                     klucze.add(norma(m[1], int(m[2])))
-                filmy.append({**(j.get('plik') or wlasne or opisz([], nazwa)), 'nr': str(st.st_ino), 'folder': f, 'nazwa': n, 'plik': nazwa,
+                filmy.append({**(j.get('plik') or wlasne or opisz([], nazwa)), 'nr': codziennie.nr(x, st), 'folder': f, 'nazwa': n, 'plik': nazwa,
                               'sciezka': sciezka, 'rozmiar': st.st_size, 'od': time.strftime('%F', time.localtime(st.st_mtime)),
                               'tytul': tytul, 'rok': rok, 'oryginal': j.get('oryginal', ''), 'gatunki': j.get('gatunki', []), 'ocena': j.get('ocena'), 'krytycy': j.get('krytycy'),
                               'minuty': j.get('minuty') or (wlasne or {}).get('minuty') or 0, 'id': j.get('id') if j.get('plakat') else None,
@@ -291,10 +291,10 @@ def ukryj(d):
 # ---------- usuwanie kopii ----------
 def do_usuniecia(f):
     """(sciezka pozycji, lista plikow do usuniecia, czy znika caly folder)."""
-    katalog = os.path.join(codziennie.DYSK, f['folder'])
-    p, x = os.path.join(katalog, f['nazwa']), os.path.join(codziennie.DYSK, f['sciezka'])
-    if (f['nazwa'] not in [n for n, _ in codziennie.pozycje(katalog)] or os.path.realpath(x) != os.path.join(os.path.realpath(codziennie.DYSK), f['sciezka'])
-            or not os.path.isfile(x) or str(os.stat(x).st_ino) != f['nr']):
+    katalog, dysk = codziennie.pelna(f['folder']), codziennie.korzen(f['folder'])
+    p, x = os.path.join(katalog, f['nazwa']), os.path.join(dysk, f['sciezka'])
+    if (f['nazwa'] not in [n for n, _ in codziennie.pozycje(katalog)] or os.path.realpath(x) != os.path.join(os.path.realpath(dysk), f['sciezka'])
+            or not os.path.isfile(x) or codziennie.nr(x, os.stat(x)) != f['nr']):
         raise Blad('Ta kopia zmieniła się na dysku. Odśwież stronę.')
     if os.path.isdir(p) and wideo(p) == [x]:
         return p, [os.path.join(g, n) for g, _, pliki in os.walk(p) for n in pliki], True
@@ -324,7 +324,7 @@ def usun(d):
             p, pliki, caly = do_usuniecia(f)
             zostaja = []
             for n in g:
-                x = os.path.join(codziennie.DYSK, po[n]['sciezka'])
+                x = codziennie.pelna(po[n]['sciezka'])
                 if n != nr and x not in pliki and os.path.isfile(x) and os.path.getsize(x) == po[n]['rozmiar'] > 0:
                     zostaja.append(po[n])
             if not zostaja:
@@ -333,10 +333,10 @@ def usun(d):
                 raise Blad('Ta kopia zmieniła się przed chwilą, może się jeszcze kopiować. Spróbuj za minutę.')
             bajty = sum(os.lstat(x).st_size for x in pliki)
             if d.get('tak') is not True:
-                return {'co': os.path.relpath(p if caly else pliki[0], codziennie.DYSK), 'folder': caly, 'plikow': len(pliki), 'rozmiar': bajty,
+                return {'co': codziennie.wzgledna(p if caly else pliki[0]), 'folder': caly, 'plikow': len(pliki), 'rozmiar': bajty,
                         'zostaja': [{'nazwa': z['sciezka'], 'jakosc': z['jakosc']} for z in zostaja]}
-            co = os.path.relpath(p if caly else pliki[0], codziennie.DYSK)
-            ino = str(os.lstat(p).st_ino)
+            co = codziennie.wzgledna(p if caly else pliki[0])
+            ino = codziennie.nr(p)
             try:
                 if caly:
                     shutil.rmtree(p)
@@ -373,9 +373,9 @@ def usun_film(d):
                 raise Blad('Film zmienił się na dysku. Odśwież bibliotekę.')
             f = matches[0]
             p, pliki, caly = do_usuniecia(f)
-            root = os.path.realpath(codziennie.DYSK)
+            root = os.path.realpath(codziennie.korzen(folder))
             real = os.path.realpath(p)
-            expected = os.path.join(root, folder, nazwa)
+            expected = os.path.normpath(os.path.join(root, folder, nazwa))
             if not caly or not os.path.isdir(p):
                 raise Blad('Film nie ma osobnego folderu lub folder zawiera inne filmy. Niczego nie usunięto.')
             if real != expected or real == root or os.path.commonpath([root, real]) != root or os.path.islink(p) or os.path.ismount(p):
@@ -423,7 +423,7 @@ def plakat(ident):
             return stary
     if not f:
         raise Blad('Nie ma takiego plakatu.')
-    for poczatek, katalog in (('/config/', JELLYFIN), ('/media/', codziennie.DYSK)):
+    for poczatek, katalog in (('/config/', JELLYFIN), ('/media/', codziennie.DYSK), ('/dyski/', codziennie.MNT)):
         if f['plakat'].startswith(poczatek):
             p = os.path.realpath(os.path.join(katalog, f['plakat'][len(poczatek):]))
             if p.startswith(os.path.realpath(katalog) + os.sep):

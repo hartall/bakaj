@@ -15,6 +15,10 @@ blokada = threading.Lock()
 _profil = contextvars.ContextVar('profil', default=None)  # konto profilu z telewizora (profile_tv.py); None to konto glowne
 
 
+class Brak(Blad):
+    """Jellyfin nie zna tego, o co pytamy (404)."""
+
+
 # ---------- konto ----------
 def zapisane():
     """{urzadzenie, token, uzytkownik}; bez tokenu, gdy panel nie jest polaczony."""
@@ -79,7 +83,7 @@ def api(metoda, sciezka, dane=None, timeout=20, **q):
     if r.status == 401:
         raise Blad('Połącz BAKAJ z Jellyfinem.')
     if r.status == 404:
-        raise Blad('Konto Jellyfina połączone z BAKAJ nie ma dostępu do tego tytułu.')
+        raise Brak('Konto Jellyfina połączone z BAKAJ nie ma dostępu do tego tytułu.')
     if r.status >= 400:
         raise Blad('Jellyfin zgłosił błąd (%d).' % r.status)
     try:

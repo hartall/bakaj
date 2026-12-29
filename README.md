@@ -84,8 +84,8 @@ Potem pracuje sam i pokazuje pasek postępu. Trwa to zwykle kilkanaście minut, 
 | Programy systemowe | Samba, FFmpeg, mpv, Chromium i narzędzia dysków z repozytorium systemu |
 | Docker | z oficjalnego repozytorium `download.docker.com` |
 | Jellyfin i qBittorrent | kontenery z hasłem podanym w instalatorze |
-| Foldery, tagi i hotfoldery | `Filmy` i `Seriale` albo osobno dla dorosłych i dzieci |
-| Konta w Jellyfinie | `Rodzic` widzi wszystko, `Dziecko` tylko filmy i seriale dla dzieci |
+| Foldery, tagi i hotfoldery | Na każdym dysku te same: `dysk1_rodzic`, `dysk1_dziecko` i `dysk1_wspolne`, a w nich `filmy` i `seriale`. Kolejny dysk przygotujesz w zakładce „Foldery i tagi” |
+| Konta w Jellyfinie | `Rodzic` widzi wszystko, `Dziecko` tylko foldery `dziecko` i `wspolne` |
 | Foldery sieciowe | `torrenty` (tu wrzucasz pliki `.torrent`) i `dysk` |
 
 Kolejne dyski i foldery dodasz później w panelu: **Disk Manager** oraz **Foldery i tagi**.

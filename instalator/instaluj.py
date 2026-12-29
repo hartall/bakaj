@@ -41,6 +41,7 @@ COMPOSE = '''services:
       - ./jellyfin/config:/config
       - ./jellyfin/cache:/cache
       - /mnt/media:/media:ro
+      - /mnt:/dyski:ro,rslave
     restart: unless-stopped
 
   qbittorrent:
@@ -227,23 +228,11 @@ def zapytaj_login():
         info('Taki login nie jest dozwolony.', 'Popraw')
 
 
-def zapytaj_grupe(kto, domyslna, zajeta=None):
-    while True:
-        t = uslugi.nazwa_grupy(anuluj_jesli(wpisz('Nazwa folderu z filmami dla %s.\n\nMożesz zostawić proponowaną. Do 20 znaków, bez polskich liter.' % kto, domyslna)))
-        if t and t.lower() != (zajeta or '').lower():
-            return t
-        info('Ta nazwa jest zajęta albo ma niedozwolone znaki.', 'Popraw')
-
-
 def pytania(telewizor):
     o = {'telewizor': telewizor, 'dysk': dysk.wybierz(ZRODLO)}
     kto = anuluj_jesli(wybor('Kto będzie korzystać z BAKAJ?', [('dorosli', 'Tylko dorośli'), ('dzieci', 'Dorośli i dzieci')]))
     o['dzieci'] = kto == 'dzieci'
-    if o['dzieci']:
-        a = zapytaj_grupe('dorosłych', uslugi.DOROSLI)
-        o['foldery'] = uslugi.plan(True, a, zapytaj_grupe('dzieci', uslugi.DZIECI, a))
-    else:
-        o['foldery'] = uslugi.plan(False)
+    o['foldery'] = uslugi.plan()
     o['login'] = zapytaj_login()
     o['konto'] = uslugi.RODZIC if o['dzieci'] else o['login']
     o['haslo'] = zapytaj_haslo('Hasło do BAKAJ.\n\nTo samo hasło dostaną: qBittorrent, Jellyfin (konto %s) i foldery sieciowe. Później możesz je zmienić osobno.' % o['konto'])
@@ -358,7 +347,7 @@ def k_qbittorrent(o):
 
 def k_jellyfin(o):
     okna.pasek.praca('Czekam na Jellyfina, pierwszy start trwa do kilku minut', 0, .7)
-    uslugi.jellyfin(PANEL, o['konto'], o['haslo'], o['foldery'], o['haslo_dziecka'])
+    uslugi.jellyfin(PANEL, o['konto'], o['haslo'], o['foldery'], o['haslo_dziecka'], o['dzieci'])
 
 
 def k_samba(o):

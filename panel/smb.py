@@ -85,7 +85,7 @@ def miejsca():
 
 def root(d):
     if not os.path.exists(POMOCNIK):
-        raise Blad('Najpierw włącz SMB Managera poleceniem pokazanym w panelu.')
+        raise Blad('Najpierw włącz SMB Managera przyciskiem na tej stronie.')
     try:
         r = subprocess.run(['sudo', '-n', POMOCNIK], input=json.dumps(d), capture_output=True, text=True, timeout=40)
         w = json.loads(r.stdout)
