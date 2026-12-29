@@ -1,6 +1,6 @@
 """Disk Manager: dyski, partycje, S.M.A.R.T. i testy. Odczyt listy nie wymaga uprawnien.
 
-Zmiany i testy wykonuje /usr/local/sbin/panel-dyski (root), instalowany przez partycje-instaluj.sh. To on ostatecznie pilnuje,
+Zmiany i testy wykonuje /usr/local/sbin/panel-dyski (root), instalowany przez woluminy-instaluj.sh. To on ostatecznie pilnuje,
 zeby dysku systemowego i biblioteki filmow nie dalo sie sformatowac; ochrona liczona tutaj sluzy tylko do pokazania na ekranie.
 """
 import json, os, re, shutil, subprocess, sys, threading, time
@@ -16,7 +16,7 @@ FSTAB = '/etc/fstab'
 MB = 1 << 20
 KOLUMNY = 'NAME,PATH,TYPE,SIZE,FSTYPE,LABEL,UUID,PARTUUID,PARTLABEL,MOUNTPOINTS,MODEL,SERIAL,TRAN,ROTA,RM,PTTYPE,PARTTYPE,PARTTYPENAME,START,PARTN,FSSIZE,FSUSED,RO'
 SYSTEMOWE = ('/', '/boot', '/boot/firmware', '/usr', '/var', '/home', '[SWAP]')
-NASZ = 'x-bakaj'  # znacznik wierszy dopisanych do fstab przez panel, ten sam co w partycje-root.py
+NASZ = 'x-bakaj'  # znacznik wierszy dopisanych do fstab przez panel, ten sam co w woluminy-root.py
 TYPY = ('formatuj', 'usun', 'utworz', 'dysk', 'tabela', 'rozmiar', 'etykieta', 'podlacz', 'folder', 'odlacz')
 BEZPIECZNE = ('etykieta', 'podlacz', 'folder', 'odlacz')  # nie kasuja danych, wiec wolno je robic na chronionym dysku
 TESTY = {'smart-test': 'Szybki test S.M.A.R.T.', 'skan': 'Skan powierzchni', 'predkosc': 'Test prędkości'}
@@ -162,8 +162,8 @@ def bajty(p):
 
 def stan():
     gotowe = os.path.exists(POMOCNIK)
-    return {'gotowe': gotowe, 'stary': gotowe and bajty(POMOCNIK) != bajty(os.path.join(TU, 'partycje-root.py')), 'dziennik': dziennik()[:50],
-            'polecenie': 'sudo sh ' + os.path.join(TU, 'partycje-instaluj.sh'), 'dyski': lista(), 'praca': dict(praca), 'szyfry': szyfry.stan()}
+    return {'gotowe': gotowe, 'stary': gotowe and bajty(POMOCNIK) != bajty(os.path.join(TU, 'woluminy-root.py')), 'dziennik': dziennik()[:50],
+            'polecenie': 'sudo sh ' + os.path.join(TU, 'woluminy-instaluj.sh'), 'dyski': lista(), 'praca': dict(praca), 'szyfry': szyfry.stan()}
 
 
 def dziennik():

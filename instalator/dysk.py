@@ -1,6 +1,6 @@
 """Dysk na filmy: wybor, sprawdzenie, formatowanie i stale podlaczenie w /mnt/media.
 
-Zmiany robi pomocnik Disk Managera (panel/partycje-root.py). Pilnuje on, zeby nie ruszyc dysku systemowego ani zadnego z /etc/fstab,
+Zmiany robi pomocnik Disk Managera (panel/woluminy-root.py). Pilnuje on, zeby nie ruszyc dysku systemowego ani zadnego z /etc/fstab,
 i rozpoznaje dysk po numerze seryjnym i rozmiarze, wiec zamiana dyskow w trakcie instalacji przerywa prace.
 """
 import importlib.machinery, importlib.util, json, os, time
@@ -11,15 +11,15 @@ PODGLAD = '/run/bakaj-podglad'
 ZNAK = '.bakaj-dysk'  # po tym pliku instalator poznaje dysk ze starszej instalacji BAKAJ
 SLOWO = 'FORMATUJ'
 MINIMUM = 30 * 10 ** 9
-pomocnik = None  # modul panel/partycje-root.py
+pomocnik = None  # modul panel/woluminy-root.py
 PLIK = ''
 
 
 def wczytaj(panel):
     global pomocnik, PLIK
-    PLIK = os.path.join(panel, 'partycje-root.py')
-    l = importlib.machinery.SourceFileLoader('partycje_root', PLIK)
-    pomocnik = importlib.util.module_from_spec(importlib.util.spec_from_loader('partycje_root', l))
+    PLIK = os.path.join(panel, 'woluminy-root.py')
+    l = importlib.machinery.SourceFileLoader('woluminy_root', PLIK)
+    pomocnik = importlib.util.module_from_spec(importlib.util.spec_from_loader('woluminy_root', l))
     l.exec_module(pomocnik)
 
 

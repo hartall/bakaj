@@ -601,6 +601,7 @@ HTML = {
     "Pliki w torrencie": "Files in the torrent",
 }
 JS = {
+    "Naprawione „Podłącz na stałe” w Disk Managerze: dyski znowu dają się podłączyć do folderu. Panel źle odczytywał wynik kontroli ustawień podłączania.": "Fixed “Mount permanently” in Disk Manager: disks can be mounted to a folder again. The panel misread the result of the mount settings check.",
     "Aktualizacje z GitHuba: w Ustawieniach, w zakładce „Aktualizacja systemu”, jest repozytorium i przyciski „Sprawdź aktualizację” i „Wgraj aktualizację”. Przed instalacją widać listę zmian.": "Updates from GitHub: Settings, “System update” tab, now has the repository and the “Check for update” and “Install update” buttons. The list of changes is shown before installing.",
     "Dostępna wersja ": "Version ",
     "Masz najnowszą wersję.": "You have the latest version.",

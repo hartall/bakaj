@@ -10,10 +10,11 @@ with mock.patch('threading.Thread.start'):  # narzedzia.py przy wczytaniu zaczyn
     import dyski
 from bakaj.core.bledy import Blad
 
-_l = importlib.machinery.SourceFileLoader('dyski_root', os.path.join(KORZEN, 'panel', 'partycje-root.py'))
+_l = importlib.machinery.SourceFileLoader('dyski_root', os.path.join(KORZEN, 'panel', 'woluminy-root.py'))
 sys.dont_write_bytecode = True
 root = importlib.util.module_from_spec(importlib.util.spec_from_loader('dyski_root', _l))
 _l.exec_module(root)
+PRAWDZIWY_KOD = root.kod
 
 MB, GB = 1 << 20, 10 ** 9
 FSTAB = '''proc /proc proc defaults 0 0
@@ -138,15 +139,21 @@ class Montowanie(Podstawa):
         def uruchom(*a, **k):
             if a[0] == self.psuj:
                 raise root.Blad('Próba.')
-            if a[0] == 'findmnt':
-                return '0 parse errors, %d errors, 2 warnings' % (self.psuj == 'wpis' and 'x-bakaj' in self.tresc())
             if a[0] == 'mount':
                 self.zamontowane.add(a[1])
             if a[0] == 'umount':
                 self.zamontowane.discard(a[-1])
             return udawane(*a, **k)
+
+        def kod(*a, **k):  # napisy z misc-utils/findmnt-verify.c
+            if self.psuj == 'findmnt':
+                return 1, 'findmnt: cos innego'
+            if self.psuj == 'wpis' and 'x-bakaj' in self.tresc():
+                return 1, '/mnt/kopie\n   [E] unreachable\n\n0 parse errors, 1 error, 2 warnings\n'
+            return 0, self.podsumowanie
+        self.podsumowanie = 'Success, no errors or warnings detected\n'
         self.wlasciciel = mock.Mock()
-        for m in (mock.patch.object(root, 'uruchom', uruchom), mock.patch.object(root, 'GDZIE', self.t), mock.patch.object(root.os.path, 'join', lambda *a: '/'.join(a)),
+        for m in (mock.patch.object(root, 'uruchom', uruchom), mock.patch.object(root, 'kod', kod), mock.patch.object(root, 'GDZIE', self.t), mock.patch.object(root.os.path, 'join', lambda *a: '/'.join(a)),
                   mock.patch.object(root.os.path, 'ismount', lambda p: p in self.zamontowane), mock.patch.object(root.os, 'chown', self.wlasciciel, create=True)):
             m.start()
             self.addCleanup(m.stop)
@@ -177,6 +184,18 @@ class Montowanie(Podstawa):
         self.zmien('sdb', 2, typ='odlacz')
         self.assertEqual((self.tresc(), self.zamontowane, os.path.isdir(folder)), (FSTAB, set(), False))
         self.assertEqual(root.ochrona(d), '')
+
+    def test_podsumowanie_findmnt(self):
+        for t, ile in (('Success, no errors or warnings detected\n', 0), ('\n0 parse errors, 0 errors, 1 warning\n', 0), ('\n1 parse error, 2 errors, 0 warnings\n', 3)):
+            self.podsumowanie = t
+            with self.subTest(t=t):
+                self.assertEqual(root.bledy_fstab(), ile)
+
+    def test_stderr_jest_czytany(self):
+        with mock.patch.object(root, 'SRODOWISKO', dict(os.environ)):
+            _, t = PRAWDZIWY_KOD(sys.executable, '-c', 'import sys; print("wyjscie"); sys.stderr.write("podsumowanie")')
+        self.assertIn('wyjscie', t)
+        self.assertIn('podsumowanie', t)
 
     def test_windowsowy_dysk_nalezy_do_wlasciciela(self):
         self.zmien('sdb', 1, typ='podlacz', nazwa='pendrive')

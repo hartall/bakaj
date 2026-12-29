@@ -429,7 +429,11 @@ def zapisz_fstab(tekst):
 
 
 def bledy_fstab():
-    m = re.search(r'(\d+) parse errors?, (\d+) errors?', uruchom('findmnt', '--verify', '--tab-file', FSTAB, wolno=True))
+    """Liczba bledow w fstab. findmnt pisze podsumowanie na stderr, a gdy wszystko jest dobrze, tylko „Success” na stdout."""
+    t = kod('findmnt', '--verify', '--tab-file', FSTAB, timeout=60)[1]
+    if re.search(r'^Success, no errors', t, re.M):
+        return 0
+    m = re.search(r'(\d+) parse errors?, (\d+) errors?', t)
     if not m:
         raise Blad('Nie udało się sprawdzić pliku fstab. Nic nie zmieniono.')
     return int(m[1]) + int(m[2])

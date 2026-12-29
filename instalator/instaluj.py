@@ -28,7 +28,7 @@ DOCKER = 'docker-ce docker-ce-cli containerd.io docker-compose-plugin'.split()
 GRUPY = ('adm', 'netdev', 'docker')  # dziennik systemu, karty sieciowe, stan kontenerow
 GRUPY_TV = ('video', 'input', 'render', 'audio')
 POMOCNICY = (('udzialy-instaluj.sh', 'SMB Manager'), ('siec-instaluj.sh', 'Activity Log i wykrywanie DHCP'),
-             ('partycje-instaluj.sh', 'Disk Manager'), ('szyfr-instaluj.sh', 'zaszyfrowane dyski'), ('akt-instaluj.sh', 'aktualizacje z panelu'))
+             ('woluminy-instaluj.sh', 'Disk Manager'), ('szyfr-instaluj.sh', 'zaszyfrowane dyski'), ('akt-instaluj.sh', 'aktualizacje z panelu'))
 PORTY = {8080: 'qBittorrent', 8090: 'BAKAJ', 8096: 'Jellyfin'}
 
 COMPOSE = '''services:
