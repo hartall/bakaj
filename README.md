@@ -5,6 +5,28 @@ Domowe centrum filmów na Raspberry Pi: telewizor obsługiwany pilotem, panel w 
 
 > Pobieraj i udostępniaj tylko te treści, do których masz prawa.
 
+## Jak to wygląda
+
+Filmy i plakaty na zdjęciach są wymyślone.
+
+### Na telewizorze
+
+![Biblioteka filmów z wyróżnionym filmem i kontynuowaniem oglądania](zdjecia/tv-biblioteka.webp)
+
+| | |
+|---|---|
+| ![Karty filmów w bibliotece](zdjecia/tv-siatka.webp) **Biblioteka** | ![Ekran filmu z wyborem dźwięku i napisów](zdjecia/tv-film.webp) **Ekran filmu** |
+| ![Wybór profilu: Rodzic albo Dziecko](zdjecia/tv-profile.webp) **Profile: rodzic i dziecko** | ![Postęp pobierania i ostatnio pobrane filmy](zdjecia/tv-pulpit.webp) **Pobieranie** |
+| ![Cztery sposoby szukania filmów](zdjecia/tv-szukaj.webp) **Szukanie filmów** | ![Lista filmów w kinach](zdjecia/tv-kina.webp) **Kina** |
+
+### Na komputerze
+
+![Strona Pobierz film ze stanem Raspberry Pi](zdjecia/pc-pobierz.webp)
+
+| | |
+|---|---|
+| ![Biblioteka filmów w przeglądarce](zdjecia/pc-biblioteka.webp) **Biblioteka** | ![Lista życzeń](zdjecia/pc-lista.webp) **Lista życzeń** |
+
 ## Co przygotować
 
 | Rzecz | Uwagi |
