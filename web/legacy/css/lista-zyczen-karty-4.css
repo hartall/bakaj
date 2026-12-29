@@ -1,0 +1,7 @@
+.tv .tvWishMain{grid-template-columns:minmax(0,1fr) auto;align-items:end}
+.tv .tvWishMain h3{grid-column:1/-1}
+.tv .tvWishEx{grid-column:1}
+.tv .tvWishRemove{grid-column:2;min-height:62px;padding:8px 18px;font-size:23px;font-weight:600;white-space:nowrap;color:#f5babd;background:#331c29;border:2px solid #aa6671;border-radius:12px}
+.tv .tvWishRemove:focus-visible{outline:4px solid white;outline-offset:3px;box-shadow:0 0 0 7px #ff942d}
+.tv.pion .tvWishMain{grid-template-columns:minmax(0,1fr)}
+.tv.pion .tvWishRemove{grid-column:1;min-height:42px;width:max-content;max-width:100%;font-size:20px;justify-self:end;padding:6px 12px}

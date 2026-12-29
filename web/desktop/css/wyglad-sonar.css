@@ -1,0 +1,14 @@
+/* ---------- wyglad jak w SONAR ---------- */
+body{background:var(--wzor),var(--tlo);background-attachment:fixed;font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif}
+section,#logowanie{border-radius:12px;padding:15px 20px 17px;box-shadow:0 8px 24px -16px #000c}section>h2{margin:0 0 12px!important;padding:0 0 10px;background:none;border-radius:0;font-weight:700}
+nav a,nav button{border-radius:6px;padding:7px 12px}nav a .i,nav button .i{color:var(--grupa)}nav a:hover,nav button:hover{background:var(--pk-najazd,rgba(56,139,253,.09))}nav a[aria-current]{background:var(--pk-zazn,rgba(47,129,247,.14));border-color:transparent;color:var(--pk-link,#58a6ff);box-shadow:inset 3px 0 0 var(--akcent)}nav a[aria-current] .i{color:var(--pk-link,#58a6ff)}
+button{border-radius:8px}button.glowny{background:var(--pk-glowny,linear-gradient(135deg,#1a66dd,#1f6feb));border-color:var(--pk-glowny-ramka,#2f81f7)}button.glowny:hover{background:var(--pk-glowny-na,#2f7df0)}
+button[aria-pressed=true]:not(.glowny){background:var(--pk-zazn,rgba(47,129,247,.2));border-color:var(--pk-zazn-ramka,rgba(47,129,247,.55));color:#fff}
+#speedStart{background:linear-gradient(135deg,#ea6a12,#c2410c);border-color:#f0883e}#speedStart:hover{background:#d9570f}
+#bWidoki,.wZak,#aZakres,#dZakres,#filtry{width:max-content;max-width:100%;gap:4px;padding:4px;border:1px solid var(--linia);border-radius:10px;background:var(--karta)}#aZakres,#dZakres,#filtry{background:var(--pole)}.wZak{margin-bottom:14px}
+#bWidoki button,.wZak button,#aZakres button,#dZakres button,#filtry button{border:1px solid transparent;border-radius:7px;background:none;color:var(--slaby);font-size:14px;font-weight:600;padding:6px 14px}
+#bWidoki button:hover,.wZak button:hover,#aZakres button:hover,#dZakres button:hover,#filtry button:hover{background:var(--pk-najazd,rgba(56,139,253,.12));color:var(--tekst)}
+#bWidoki button[aria-pressed=true],.wZak button[aria-pressed=true],#aZakres button[aria-pressed=true],#dZakres button[aria-pressed=true],#filtry button[aria-pressed=true]{background:var(--pk-zazn,rgba(47,129,247,.2));border-color:var(--pk-zazn-ramka,rgba(47,129,247,.5));color:#fff}
+thead th{font-size:12px;text-transform:uppercase;letter-spacing:.05em}.cechy thead th{text-transform:none;letter-spacing:0}
+.miernik{--acc:var(--pk-miernik,#58a6ff);border-top:3px solid var(--acc);background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 17%,transparent),transparent 62%),var(--karta);box-shadow:0 8px 24px -16px #000c}#mierniki1 .miernik:nth-child(2){--acc:#a78bfa}#mierniki2 .miernik:nth-child(1){--acc:#3fb950}#mierniki2 .miernik:nth-child(2){--acc:#fb923c}#mierniki2 .miernik:nth-child(2) .i{color:#fb923c!important}a.miernik:hover{border-color:var(--acc)}
+.znacznik.zly{border-radius:99px;font-weight:700}#pAlerty,#nDup{border-left-width:3px}

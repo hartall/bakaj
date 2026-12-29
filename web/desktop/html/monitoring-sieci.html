@@ -1,0 +1,12 @@
+<div data-str="monitoring" hidden><h1>Skaner sieci</h1>
+<div class="kafle" id="skTryby" role="group" aria-label="Rodzaj skanu"></div>
+<section id="skForm"><h2 id="skTytul"></h2><p id="skOpis"></p>
+<div id="skCo"><b>Co skanować</b><div class="rzad" id="skSieci"></div>
+<label id="skWlasneP"><small>Własny zakres (opcjonalnie)</small><input type="text" id="skWlasne" autocomplete="off" placeholder="np. 192.168.0.0/24, 192.168.1.10-192.168.1.50"></label></div>
+<div class="rzad dol" id="skPorty"><label><small>Porty</small><select id="skP"><option value="popularne">Popularne (ok. 120)</option><option value="tysiac">1–1024 i popularne</option><option value="wszystkie">Wszystkie 65 535 (długo)</option><option value="wlasne">Własne</option></select></label>
+<label id="skPwP" hidden><small>Które porty</small><input type="text" id="skPw" autocomplete="off" placeholder="22, 80, 8000-8100"></label></div>
+<div class="rzad"><button type="button" class="glowny" id="skStart">Uruchom</button><button type="button" id="skStop" hidden>Zatrzymaj</button><span id="skEtap" role="status"></span></div>
+<progress id="skPasek" max="1" value="0" aria-label="Postęp skanu" hidden></progress></section>
+<section id="skWynikS" hidden><div class="sglowa"><h2 id="skWTytul"></h2><div class="rzad" style="margin:0"><input type="search" id="skSzukaj" placeholder="Szukaj…" aria-label="Szukaj w wynikach" style="width:200px"><button type="button" id="skCsv">Pobierz CSV</button></div></div><p id="skWOpis"></p><div class="tab" id="skWynik"></div></section>
+<section id="skHistS"><h2>Zapisane skany</h2><div class="tab" id="skHist"></div></section></div>
+

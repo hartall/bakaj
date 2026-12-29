@@ -1,0 +1,13 @@
+/* ---------- motyw Classic Cinema: granat i fiolet, filmowe tlo ---------- */
+:root{--tapeta:url(assets/classic-cinema-background.webp) center center/cover no-repeat;--c-tlo:#060E1E;
+--c-tekst2:#C4D0E4;--c-akcent:#C9A2FF;--c-akcent2:#7CC4FF;
+--c-ramka:#465C7D;--c-ramka-panel:#3B5575;--c-ramka-wybrany:#8F7BEA;--c-linia:#2B3C54;
+--c-maly:#14233D;--c-pole:#081120;--c-puste:#16243d;--c-puste-ikona:#6f86aa;--c-tor:#35465D;--c-zazn:#1d3563;--c-licznik:#33206b;
+--c-okno:#0f1c35;--c-okno-ramka:#6d7fe0;--c-zaslona:rgba(2,6,16,.82);
+--c-fokus:#E1D9FF;--c-karta-fokus:#8FB4FF;--c-nowy:#4C8DEB;
+--g-przycisk:linear-gradient(145deg,#1B2E49,#10192D);--g-wybrany:linear-gradient(145deg,#1C4B7C,#2A2F72 60%,#3A2670);
+--g-panel:linear-gradient(180deg,rgba(20,42,69,.94),rgba(9,20,36,.96));
+--g-fokus:linear-gradient(115deg,#009FE8,#284DB5,#6636D9);--g-fokus-wiersz:linear-gradient(115deg,rgba(0,159,232,.3),rgba(40,77,181,.42),rgba(102,54,217,.42));
+--g-enter:linear-gradient(115deg,#1b5fa8,#5b35b8);--g-stopka:linear-gradient(90deg,transparent,#3d5fd0 22%,#a070ff 50%,#3d5fd0 78%,transparent);
+--cien-fokus:0 0 12px #63BFFF,0 0 26px rgba(130,70,255,.65);--cien-wiersz:inset 0 0 18px rgba(130,150,255,.45);--cien-karta:0 0 18px rgba(80,140,255,.45);
+--r-panel:26px;--r-przycisk:26px}

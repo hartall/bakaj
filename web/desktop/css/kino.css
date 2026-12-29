@@ -1,0 +1,8 @@
+/* ---------- kino: miesiac i filtry ---------- */
+.kiOkres{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.kiOkres button{min-height:42px}#kiWstecz,#kiDalej{width:42px;padding:0;justify-content:center;text-align:center;font-size:20px;line-height:1}
+.kiOkres select{width:auto;min-height:42px;padding:2px 6px;border-color:transparent;background-color:transparent;font-size:21px;font-weight:600;cursor:pointer}.kiOkres select:hover{border-color:var(--linia)}.kiOkres option{font-size:15px;font-weight:400;background:var(--karta)}
+#kiTeraz{margin-left:auto}
+.kiPola{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 14px;margin-top:12px;padding-top:12px;border-top:1px solid var(--linia)}.kiPola label{min-width:0}.kiPola small{display:block;margin-bottom:3px}.kiPola select{width:100%;min-width:0}
+#rangeDesc{display:block;margin-top:10px}#rangeDesc:empty{display:none}
+.zwarty .kiOkres select{font-size:17px}.zwarty .kiPola{gap:8px 10px;margin-top:8px;padding-top:8px}
+@media(max-width:760px){.kiPola{grid-template-columns:repeat(2,minmax(0,1fr))}.kiOkres select{font-size:18px;padding:2px 2px}.kiOkres button{min-height:44px}#kiWstecz,#kiDalej{width:44px}#kiDalej{margin-left:auto}#kiTeraz{margin-left:0;width:100%;justify-content:center;text-align:center}}

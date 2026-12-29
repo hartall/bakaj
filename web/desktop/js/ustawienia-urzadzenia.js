@@ -1,0 +1,4 @@
+// ---------- ustawienia: zapamietane urzadzenia ----------
+async function urzadzenia(){const l=(await api('urzadzenia')).urzadzenia,usun=(b,d)=>akcja(b,async()=>{const r=await api('urzadzenia-usun',d);powiedz(r.ok);await urzadzenia()});$('zInne').onclick=e=>usun(e.target,{inne:true});$('zIle').textContent='Zapamiętane: '+l.length;
+$('zTabela').replaceChildren(tabela(['Urządzenie','Adres IP','Ostatnio używane','Zapamiętane od',''],l.map(u=>{const b=el('button',{type:'button',textContent:'Usuń'});b.setAttribute('aria-label','Usuń urządzenie '+u.nazwa+' '+u.ip);b.onclick=()=>usun(b,{id:u.id});
+return[el('span',{className:'nazwa'},u.nazwa,u.to?el('span',{className:'znacznik',textContent:'to urządzenie'}):''),u.ip,tekstDaty(u.ostatnio*1000).slice(0,16),tekstDaty(u.dodane*1000).slice(0,10),b]}),'Nie ma zapamiętanych urządzeń. Przy logowaniu zaznacz „Zapamiętaj mnie na tym urządzeniu”.'))}

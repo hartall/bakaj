@@ -1,0 +1,8 @@
+/* Premiery: ten sam widok co Kina i Platformy, bez filtrow, z zakladkami Filmy i Seriale. */
+.tv:not(.pion) #tvKw{grid-template-columns:repeat(4,minmax(0,1fr))}
+#tvFi.f-prem #tvPo{display:flex}#tvFi.f-prem :is(#tvPl,#tvFp,#tvSzB,#tvKa){display:none}
+.tv:not(.pion) #tvFi.f-prem #tvPo{right:auto}#tvFi.f-prem #tvTy button{min-width:210px}
+.tv:not(.pion) #tvFi.f-prem #tvFiT{left:570px;right:74px;top:22px}
+.tv:not(.pion) #tvFi.f-prem #tvFs{left:62px;top:104px;grid-template-columns:repeat(7,minmax(0,1fr))}
+#tvFs .tvPg{display:block;color:var(--c-akcent)!important;font-weight:600;overflow:hidden;text-overflow:ellipsis}
+.tv.pion #tvFi.f-prem #tvTy button{min-width:0}

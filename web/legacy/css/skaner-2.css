@@ -1,0 +1,25 @@
+/* Compact and prominent wishlist scan status. */
+#tvStrip{top:106px;display:grid;grid-template-columns:260px minmax(0,1fr) 330px;gap:10px 24px;padding:12px 18px;border:2px solid #efae56;border-radius:18px;background:linear-gradient(90deg,#282013f5,#101925f5);box-shadow:0 0 0 3px #f4a54b18;align-items:center}
+#tvStrip #tvScan{margin:0;width:100%;min-height:63px;font-size:24px;white-space:normal}
+#tvStrip .scanText{min-width:0;display:grid;gap:6px}
+#tvStrip .scanTitle{font-size:24px;color:#fed39e}
+#tvScanMsg{font-size:19px;color:#d9cbd0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#tvCount{font-size:21px;font-weight:700;color:#fff4df}
+.scanTrack{height:10px;background:#514331;border-radius:8px;overflow:hidden}
+.scanFill{display:block;width:0;height:100%;border-radius:8px;background:#f7b258;transition:width .5s ease}
+#tvStrip[data-running="1"] .scanFill{background:repeating-linear-gradient(120deg,#f6c578 0 12px,#e99c40 12px 24px);background-size:35px 100%;animation:scanMotion .85s linear infinite}
+#tvStrip[data-indeterminate="1"] .scanFill{width:35%!important;animation:scanIndeterminate 1.2s ease-in-out infinite alternate}
+@keyframes scanMotion{to{background-position:35px 0}}
+@keyframes scanIndeterminate{to{transform:translateX(185%)}}
+#tvStrip+#tvLzL{top:216px}
+.tv.pion #tvStrip{position:static;grid-template-columns:1fr 1.35fr;gap:10px;padding:12px}
+.tv.pion #tvStrip .scanText{grid-column:2}
+.tv.pion #tvStrip #tvCount{grid-column:1/-1;font-size:19px}
+.tv.pion #tvStrip #tvScan{font-size:21px}
+.tv.pion #tvStrip+#tvLzL{top:auto}
+.tvWishAvailability{font-size:20px;font-weight:800;display:inline-flex;align-items:center;gap:8px;border:1px solid #586578;border-radius:9px;padding:6px 12px;margin-bottom:8px;color:#b9c9de;background:#182233}
+.tvWishAvailability.available{color:#93f0c2;border-color:#4bc991;background:#12392b}
+.tvWishAvailability.none{color:#b4bdce;border-color:#525b6a;background:#202632}
+#tvLzL .lzK[data-availability="available"]{border-color:#4bc991}
+.tv.pion .tvWishAvailability{font-size:18px}
+

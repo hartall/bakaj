@@ -1,0 +1,37 @@
+<div data-str="tagiStr" hidden><h1>Foldery i tagi</h1>
+<section><h2>Jak film trafia do właściwej osoby</h2>
+<p>O tym, kto zobaczy film, decydujesz już przy pobieraniu: wybierasz tag albo wrzucasz plik .torrent do odpowiedniego hotfolderu. Reszta dzieje się sama.</p>
+<div class="ftSchemat">
+<div class="ftTor ftRodzina"><b class="ftDla">Film dla całej rodziny</b><ol>
+<li><svg class="i"><use href="#i-plik"/></svg><small>Plik</small><b>bajka.torrent</b></li>
+<li><svg class="i"><use href="#i-pobierz"/></svg><small>Hotfolder i tag</small><b>Jellyfin-Filmy</b></li>
+<li><svg class="i"><use href="#i-folder"/></svg><small>Folder na dysku</small><b>Jellyfin/Filmy</b></li>
+<li><svg class="i"><use href="#i-film"/></svg><small>W Jellyfin widzą</small><span class="ftKto"><i class="tak">Rodzic</i><i class="tak">Dziecko</i></span></li></ol></div>
+<div class="ftTor ftDorosli"><b class="ftDla">Film tylko dla dorosłych</b><ol>
+<li><svg class="i"><use href="#i-plik"/></svg><small>Plik</small><b>horror.torrent</b></li>
+<li><svg class="i"><use href="#i-pobierz"/></svg><small>Hotfolder i tag</small><b>Jellyfin-Filmy_Dorosli</b></li>
+<li><svg class="i"><use href="#i-folder"/></svg><small>Folder na dysku</small><b>Jellyfin/Filmy_Dorosli</b></li>
+<li><svg class="i"><use href="#i-klodka"/></svg><small>W Jellyfin widzą</small><span class="ftKto"><i class="tak">Rodzic</i><i class="nie">Dziecko</i></span></li></ol></div></div>
+<div class="ftPojecia">
+<div><h3><svg class="i"><use href="#i-pobierz"/></svg>Hotfolder: skrzynka na pliki .torrent</h3><p>Folder, którego pilnuje qBittorrent. Wrzucasz do niego plik .torrent, a pobieranie rusza samo. Każdy hotfolder ma swój tag.</p></div>
+<div><h3><svg class="i"><use href="#i-bilet"/></svg>Tag: naklejka z adresem</h3><p>Mówi, dokąd skopiować gotowy film. Dostaje go każdy torrent z hotfolderu. Możesz go też wybrać na stronie „Pobierz film”, gdy dodajesz torrent.</p></div>
+<div><h3><svg class="i"><use href="#i-folder"/></svg>Folder na filmy: półka na dysku</h3><p>Tu leżą gotowe filmy. Jellyfin pokazuje ten folder jako bibliotekę, a na każdym koncie zaznaczasz, które biblioteki ono widzi.</p></div></div></section>
+
+<section><h2>Twoje drogi filmów</h2><p>Każda karta to jedna droga: od hotfolderu, przez folder na dysku, do osób, które zobaczą film.</p><p id="info"></p>
+<p class="uwaga" id="ftBlad" hidden></p><div id="tagi"></div><datalist id="foldery"></datalist><div id="fWolne"></div>
+<div class="rzad"><button id="zapisz" class="glowny" disabled>Zapisz zmiany</button><button id="cofnij" disabled>Cofnij zmiany</button></div>
+<p style="margin-top:12px"><small>Zmiana hotfolderów uruchamia qBittorrent ponownie (do minuty). Pobieranie wznowi się samo.</small></p></section>
+
+<section><h2>Dodaj nową drogę</h2><p>Odpowiedz na trzy pytania. Folder na filmy, hotfolder i tag powstaną za jednym razem.</p>
+<form id="ftNowa" autocomplete="off"><fieldset><legend>1. Co będziesz pobierać?</legend><label><input type="radio" name="co" value="film" checked><span>Filmy</span></label><label><input type="radio" name="co" value="serial"><span>Seriale</span></label></fieldset>
+<fieldset><legend>2. Kto ma to oglądać?</legend><label><input type="radio" name="kto" value="rodzina" checked><span>Cała rodzina</span></label><label><input type="radio" name="kto" value="dorosli"><span>Tylko dorośli</span></label></fieldset>
+<label class="ftNazwa"><span>3. Jak to nazwać?</span><input type="text" name="nazwa" maxlength="24" placeholder="np. Bajki" required></label>
+<div class="ftPlan" id="ftPlan"></div><p class="uwaga" id="ftUwaga" role="alert"></p><div class="rzad"><button class="glowny" id="ftUtworz">Utwórz wszystko</button></div></form>
+<div id="ftWynik" role="status" hidden></div>
+<details id="ftWiecej"><summary>Dla zaawansowanych: sam tag, sam folder albo sam hotfolder</summary>
+<div class="rzad"><button id="dodaj" type="button">Dodaj tag ręcznie</button></div><div class="dwa">
+<form id="fFilm"><h3>Folder na filmy lub seriale</h3><p>Powstanie na dysku z filmami. Możesz go potem wybrać jako folder tagu i dodać jako bibliotekę w Jellyfin.</p>
+<div class="rzad dol"><label><small>Utwórz w</small><select name="gdzie"></select></label><label><small>Nazwa folderu</small><input type="text" name="nazwa" maxlength="100" placeholder="np. Bajki" autocomplete="off" required></label><button>Utwórz folder</button></div></form>
+<form id="fHot"><h3>Hotfolder na pliki .torrent</h3><p>Powstanie w folderze „torrenty”. Zacznie działać, gdy dodasz dla niego tag o tej samej nazwie.</p>
+<div class="rzad dol"><label><small>Nazwa hotfolderu</small><input type="text" name="nazwa" maxlength="40" placeholder="np. Jellyfin-Bajki" autocomplete="off" required></label><button>Utwórz hotfolder</button></div></form></div>
+<div id="fWynik" role="status" hidden></div></details></section></div>

@@ -1,0 +1,40 @@
+<div data-str="ustawienia" hidden><h1>Ustawienia</h1><div class="tylkoTel" style="margin:0 0 14px"><button type="button" id="tWersja">Co nowego?</button><button type="button" id="tWyloguj">Wyloguj</button></div><p class="tylkoTel podpis" style="margin:0 0 14px">Powered by Hartall</p>
+<div id="uZakladki" role="tablist" aria-label="Strony ustawień"><button type="button" role="tab" data-z="alerty">Alerty</button><button type="button" role="tab" data-z="email">E-mail</button><button type="button" role="tab" data-z="harmonogram">Harmonogramy</button><button type="button" role="tab" data-z="siec">Sieć i wykrywanie</button><button type="button" role="tab" data-z="wtyczki">Smart plugi</button><button type="button" role="tab" data-z="api">Integracje (API)</button><button type="button" role="tab" data-z="aktywnosc">Activity Log</button><button type="button" role="tab" data-z="urzadzenia">Zapamiętane urządzenia</button><button type="button" role="tab" data-z="logi">Logi</button><button type="button" role="tab" data-z="docker">Docker</button><button type="button" role="tab" data-z="system">Aktualizacja systemu</button></div>
+<form id="aForm" novalidate>
+<section data-ust="alerty"><div class="sglowa"><h2>Kiedy zgłaszać alert</h2><small id="aMailStan"></small></div>
+<p>Panel sprawdza serwer co 5 sekund. Zaznacz, czego ma pilnować, i ustaw próg.</p><div id="aProgi"></div>
+<div class="sstopa"><small>Wykresy pokazują te progi czerwoną linią.</small><button class="glowny">Zapisz</button></div></section>
+<div data-ust="email"><section><div class="sglowa"><h2>Wysyłanie mailem przez Gmail</h2><label class="pole"><input type="checkbox" name="mwl"><span>Wysyłaj alerty mailem</span></label></div>
+<p>Każdy nowy alert przyjdzie też na maila. O tej samej rzeczy panel pisze najwyżej raz na 30 minut.</p>
+<label class="sw"><b>Adres Gmail</b><input type="email" name="adres" autocomplete="off" placeholder="nazwa@gmail.com"><small>Z tego konta będą wychodzić wiadomości.</small></label>
+<label class="sw"><b>Hasło do aplikacji</b><input type="password" name="haslo" autocomplete="new-password"><small>16 liter od Google, a nie zwykłe hasło do Gmaila. Jest zapisane tylko na Raspberry Pi i w każdej chwili możesz je unieważnić na koncie Google.</small></label>
+<label class="sw"><b>Wyślij do</b><input type="email" name="do" autocomplete="off" placeholder="Ten sam adres"><small>Puste = na ten sam adres.</small></label>
+<div class="sw"><b>Skąd wziąć hasło</b><details class="szeroko"><summary>Pokaż instrukcję</summary><ol><li>Na koncie Google włącz <a href="https://myaccount.google.com/signinoptions/twosv" target="_blank" rel="noreferrer">weryfikację dwuetapową</a>.</li><li>Otwórz <a href="https://myaccount.google.com/apppasswords" target="_blank" rel="noreferrer">hasła do aplikacji</a> i utwórz nowe, np. „BAKAJ”.</li><li>Wklej tutaj 16 liter, które pokaże Google.</li></ol></details></div>
+<div class="sstopa"><small>Testowy mail najpierw zapisuje ustawienia.</small><button type="button" id="aTest">Wyślij testowy mail</button><button class="glowny">Zapisz</button></div></section>
+<section><h2>Powiadomienia</h2>
+<div class="sw"><b>Nowe torrenty</b><select id="ntMode" disabled aria-label="Nowe torrenty"><option value="off">Wyłączone</option><option value="now">Po wykryciu nowych wydań</option><option value="week">Podsumowanie w niedzielę o 20:00 (Polska)</option></select><small>Zaznacz „Powiadom mnie” przy wybranych tytułach na liście życzeń. Pierwszy skan tworzy historię.</small></div>
+<div class="sw"><b>Zakończone pobieranie</b><label><input id="ntFinish" type="checkbox" disabled> Wyślij e-mail</label><label><input id="ntAlerts" type="checkbox" disabled> Dodaj wpis w Alertach</label></div>
+<p>Zmiany zapisują się od razu. E-maile wymagają włączonej wysyłki powyżej. Panel wykrywa zakończenie, gdy ma połączenie z qBittorrentem.</p></section></div></form>
+<div data-ust="api"><div id="igKarty"></div><section id="exSettings">
+<div class="sglowa"><h2>Ex-Torrenty</h2><small id="exSaved">Sprawdzam…</small></div>
+<p>Dostępność i wydania filmów na stronie Lista życzeń.</p>
+<div style="border:1px solid var(--linia);border-radius:9px;padding:14px;margin:12px 0">
+<h3>Dozwolone kategorie Ex-Torrenty</h3>
+<p>Panel przeszukuje tylko zaznaczone kategorie. Erotyka i nieznane kategorie są zawsze zablokowane. Filmy wymagają zgodnego tytułu i roku, seriale także oznaczenia sezonu lub odcinka.</p>
+<div id="allowedEx" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:10px;margin:12px 0"></div>
+<button type="button" id="applyEx" disabled>Zapisz kategorie</button>
+<small id="filterExInfo" role="status">Zmiana resetuje wyniki skanów, znaczniki nowości i oczekujące powiadomienia o wydaniach. Historia wykrytych identyfikatorów zostaje.</small></div>
+<p id="exHint"></p>
+<form id="exConfig" autocomplete="off" hidden>
+<details id="exCurlBox" style="margin:12px 0"><summary style="cursor:pointer;font-weight:600">Importuj z cURL</summary>
+<p>W Edge lub Chrome wybierz F12 → Sieć → odśwież stronę Ex-Torrenty → prawy przycisk na żądaniu strony → Kopiuj jako cURL (bash).</p>
+<label>Wklej polecenie z własnej sesji<textarea id="exCurl" rows="4" maxlength="65536" autocomplete="off" spellcheck="false" style="display:block;width:100%;box-sizing:border-box;background:var(--tlo);color:inherit;-webkit-text-security:disc" placeholder="curl …"></textarea></label>
+<p><small>Tekst może zawierać dane logowania. Panel odczyta lokalnie tylko cztery pola i wyczyści tekst. Polecenie nie zostanie wykonane. Po imporcie wyczyść schowek.</small></p>
+<button type="button" id="exImport">Uzupełnij pola</button> <small id="exCurlResult" role="status"></small></details>
+<div id="exFields" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px"></div>
+<p><small>Panel sprawdzi sesję przed zapisem. Dane pozostaną na Pi w pliku dostępnym dla właściciela, bez szyfrowania na dysku. Panel nie wyświetli ich ponownie.</small></p>
+</form>
+<div class="rzad"><a href="https://ex-torrenty.org/user/extras/api" target="_blank" rel="noopener noreferrer">Zaloguj się do Ex-Torrenty ↗</a><button id="exHelp" type="button">Skąd wziąć dane? Instrukcja</button>
+<button type="submit" form="exConfig" id="exSave" hidden>Sprawdź i włącz</button>
+<small role="status" id="exMessage"></small></div>
+</section><div id="apiLista"></div>

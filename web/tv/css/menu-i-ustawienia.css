@@ -1,0 +1,43 @@
+.tv:not(.pion) #tvMenu button{width:338px;left:85px;font-size:27px;gap:12px}
+.tv:not(.pion) #tvMenu button:nth-child(2){left:438px}
+.tv:not(.pion) #tvMenu button:nth-child(3){left:791px}
+.tv:not(.pion) #tvMenu button:nth-child(4){left:1144px}
+.tv:not(.pion) #tvMenu button:nth-child(5){left:1497px}
+.tv:not(.pion) #tvMenu button .i{width:44px;height:44px;flex-shrink:0}
+#tvSetup{font-size:23px;padding:4px 10px 24px}
+#tvSetup[hidden],#tvSetup [hidden]{display:none!important}
+.setupGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.setupCard{border:1px solid #795575;border-radius:20px;padding:22px 28px;background:linear-gradient(125deg,#241831e8,#151224ed);min-width:0}
+.setupCard h2{color:#f0c2d6;margin:0 0 18px;font-size:28px;font-weight:700}
+.setupLabel{color:#c7b9cd;font-size:21px;margin:12px 0 9px}
+.setupChoices{display:flex;gap:12px}
+.setupCard button{background:#332139;color:#fff;border:1px solid #926480;border-radius:12px;min-height:54px;padding:10px 18px;font-size:22px;font-weight:600;cursor:pointer}
+.setupChoices button{flex:1}
+.setupCard button[aria-pressed=true]{background:#67405b;border-color:#e3a5bd}
+.setupCard button:focus{outline:3px solid #ffe1ed;outline-offset:3px;background:#57304f}
+.setupCard button:disabled{opacity:.55}
+.setupLine{display:flex;align-items:center;gap:16px;margin:0 0 12px;flex-wrap:wrap}
+.setupLine span,.setupMetric small,.setupSpeed small{color:#c5b5c8}
+.setupLine strong{font-size:21px}
+.setupMetric{margin:11px 0 3px}
+.setupMetric>div:first-child,.setupDiskTop{display:flex;justify-content:space-between;gap:10px}
+.setupBar{height:9px;background:#403348;border-radius:12px;overflow:hidden;margin:6px 0;display:block}
+.setupBar i{display:block;width:0;height:100%;background:#db9bb9;border-radius:12px}
+.setupMetric small{font-size:17px}
+.setupDisk{margin:12px 0}
+.setupDiskTop{font-size:21px}
+.setupDisk small{font-size:17px;color:#c5b5c8}
+.setupSpeed{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.setupSpeed>div{border:1px solid #513a57;border-radius:10px;padding:11px;display:grid;gap:5px}
+.setupSpeed strong{font-size:24px}
+#setupSpeedStatus{min-height:1em;font-size:18px;color:#c5b5c8}
+#setupSpeedBtn{width:100%}
+.setupDiag{grid-column:1/-1}
+.setupDiagHead{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.setupDiagHead h2{margin:0}
+#setupTerminal{background:#080b13;color:#b8d7ce;font:19px/1.5 monospace;padding:14px 18px;border-radius:12px;white-space:pre-wrap;max-height:270px;overflow:auto;margin-top:16px}
+#setupReport{margin-top:16px}
+.setupReportTitle{font-size:25px;font-weight:bold;margin:5px 0 12px}
+.setupResult{padding:9px 0;border-top:1px solid #412f48;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.setupResult small{margin-left:auto;color:#c5b5c8;font-size:18px;overflow-wrap:anywhere}
+.setupOk{color:#78dab0}.setupWarn{color:#f2bd70}.setupFail{color:#ff9797}

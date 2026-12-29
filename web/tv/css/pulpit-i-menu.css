@@ -1,0 +1,15 @@
+.tv:not(.pion) #tvPulpit{overflow-y:auto!important;scrollbar-width:none;scroll-padding-block:20px}
+.tv:not(.pion) #tvPulpit .tvK:last-child{height:auto;max-height:none;overflow:visible;margin-bottom:32px}
+.tv:not(.pion) #tvPulpit #tvPob{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));height:auto;max-height:none;grid-auto-rows:auto;overflow:visible;gap:32px 26px;padding:12px 20px 34px;align-items:start}
+.tv:not(.pion) #tvPulpit #tvPob .tvP{display:flex;flex-direction:column;align-items:stretch;width:100%;height:auto;max-height:none;gap:8px;font-size:25px;line-height:1.16;background:transparent;text-align:center;padding:0}
+.tv:not(.pion) #tvPulpit #tvPob .tvP .im,.tv:not(.pion) #tvPulpit #tvPob .tvP .obraz{width:100%;height:auto;aspect-ratio:2/3;max-height:none;object-fit:cover;border-radius:14px}
+.tv:not(.pion) #tvPulpit #tvPob .tvP .im{display:block;position:relative}
+.tv:not(.pion) #tvPulpit #tvPob .tvP .obraz{display:block;height:100%}
+.tv:not(.pion) #tvPulpit #tvPob .tvP:focus .im{outline:5px solid var(--c-fokus);outline-offset:4px}
+.tv:not(.pion) #tvMenu button{width:421px;left:85px;font-size:33px;gap:15px;white-space:nowrap}
+.tv:not(.pion) #tvMenu button:nth-child(2){left:528px}
+.tv:not(.pion) #tvMenu button:nth-child(3){left:971px}
+.tv:not(.pion) #tvMenu button:nth-child(4){left:1414px}
+.tv:not(.pion) #tvKw{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv:not(.pion) #tvPulpit .tvK:last-child{position:relative;top:0;margin-top:304px}
+

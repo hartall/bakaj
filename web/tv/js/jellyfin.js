@@ -1,0 +1,12 @@
+// ---------- Jellyfin: ekran filmu i odtwarzacz (serwer: jf.py) ----------
+// Obraz, dzwiek i napisy przygotowuje Jellyfin, a panel je przekazuje. Klucz do Jellyfina nie trafia do przegladarki.
+const JF_IK={graj:'M7 4.500v15l12-7.500z',pauza:'M8 5v14M16 5v14',stop:'M6 6h12v12H6z',serce:'M12 20.500C5 16 3 12.500 3 9a4.500 4.500 0 0 1 9-1 4.500 4.500 0 0 1 9 1c0 3.500-2 7-9 11.500',ok:'m5 12.500 5 5 9-10',od:'M4 5v5h5M4.500 10a8 8 0 1 1-.4 4.500',tyl:'M11 6 4 12l7 6zM20 6l-7 6 7 6z',przod:'M13 6l7 6-7 6zM4 6l7 6-7 6z',
+pop:'M6 5v14M19 5 9 12l10 7z',nast:'M18 5v14M5 5l10 7-10 7z',nap:'M3 5.500h18v13H3zM6.500 14.500h5M14 14.500h3.500M6.500 11h2.500M11.500 11h6',audio:'M9 18V5l11-2v13M6.500 15.500a2.500 2.500 0 1 0 .01 0M17.500 13.500a2.500 2.500 0 1 0 .01 0',ust:'M4 7h9M17 7h3M4 17h3M11 17h9M15 4.500v5M9 14.500v5',glos:'M4 9.500v5h3.500L12 18.500v-13L7.500 9.500zM15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11',wroc:'M10 5l-7 7 7 7M3 12h18',info:'M12 3a9 9 0 1 0 .01 0M12 11v5.500M12 7.500v.01'};
+const jfB=(ik,n,f,kl)=>{const b=el('button',{type:'button',className:'jfB '+(kl||''),onclick:f},tvIk(JF_IK[ik]));if(n)b.append(el('span',{textContent:n}));return b},
+jfNazwij=(b,n)=>{b.title=n;b.setAttribute('aria-label',n);return b},jfC=s=>{s=Math.max(0,Math.floor(s||0));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=String(s%60).padStart(2,'0');return h?h+':'+String(m).padStart(2,'0')+':'+r:m+':'+r},
+jfMin=s=>{const m=Math.round(s/60);return m<60?m+' min':Math.floor(m/60)+' godz. '+m%60+' min'},jfKoniec=s=>new Date(Date.now()+s*1e3).toLocaleTimeString('pl',{hour:'2-digit',minute:'2-digit'}),
+jfObraz=(id,co,w)=>'/api/jf-v/Items/'+id+'/Images/'+co+'?maxWidth='+w+'&quality=85',jfOdcN=x=>x.sezon!=null&&x.odcinek!=null?'S'+x.sezon+':O'+x.odcinek:'';
+// Lista wyboru: [nazwa, wybrane, co zrobic].
+function jfMenu(tytul,l){const o=$('jfMenu');o.replaceChildren(el('h2',{textContent:tytul}),el('div',{className:'jfLista'},...l.map(([n,a,f])=>{const b=el('button',{type:'button'},el('span',{textContent:n}),a?tvIk(JF_IK.ok):'');if(a)b.setAttribute('aria-current','true');b.onclick=()=>{o.close();f()};return b})));if(!o.open)o.showModal();(o.querySelector('[aria-current]')||o.querySelector('button')).focus()}
+$('jfMenu').addEventListener('close',()=>{if($('jfMenu').open)return;let b=jfMenuOd;jfMenuOd=null;if($('jfGra').open){jfOsd(true);if(b&&!b.isConnected)b=$('jfGra').querySelector('[data-g="'+b.dataset.g+'"]')}if(b&&b.isConnected)b.focus({preventScroll:true})});let jfMenuOd=null;
+const jfWybor=(b,...a)=>{jfMenuOd=b;jfMenu(...a)};

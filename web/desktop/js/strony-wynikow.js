@@ -1,0 +1,41 @@
+// ---------- strony wynikow ----------
+// k: bib, kino, vod albo hit. Kazda lista ma swoja strone i liczbe wynikow, liczbe pamieta przegladarka.
+const STR_LIST={};
+function strLista(k){if(!STR_LIST[k]){let n=25;try{n=+localStorage.getItem('naStronie-'+k)}catch{}STR_LIST[k]={s:1,ile:[25,50,100].includes(n)?n:25,sig:''}}return STR_LIST[k]}
+function pasekStron(k,stron,idz){const st=strLista(k);st.idz=idz;
+for(const m of[$(k+'Str1'),$(k+'Str2')]){const klucz=stron?[st.s,stron,st.ile].join():'';if((m.dataset.stan||'')===klucz)continue;m.dataset.stan=klucz;if(!stron){m.replaceChildren();continue}
+const idzDo=n=>{n=Math.min(stron,Math.max(1,Math.round(n)||st.s));if(n==st.s){nr.value=n;return}st.s=n;const g=$(k+'Str1');st.idz(n);if(g.getBoundingClientRect().top<0||m!=g)g.scrollIntoView({block:'start'})};
+const b=(t,o,n)=>{const x=el('button',{type:'button',textContent:t,title:o,disabled:n<1||n>stron});x.setAttribute('aria-label',o);x.onclick=()=>idzDo(n);return x};
+const nr=el('input',{type:'number',min:1,max:stron,value:st.s,title:'Numer strony'}),ile=el('select',{},...[25,50,100].map(n=>el('option',{value:n,textContent:n})));nr.setAttribute('aria-label','Numer strony');nr.onchange=()=>idzDo(+nr.value);ile.value=st.ile;
+ile.onchange=()=>{const n=+ile.value;st.s=Math.floor((st.s-1)*st.ile/n)+1;st.ile=n;try{localStorage.setItem('naStronie-'+k,n)}catch{}st.idz(st.s)};
+m.setAttribute('role','group');m.setAttribute('aria-label','Strony wyników');
+m.replaceChildren(el('div',{},b('‹','Poprzednia strona',st.s-1),el('span',{textContent:'Strona '}),nr,el('span',{textContent:' z '+stron}),b('›','Następna strona',st.s+1)),el('label',{},el('small',{textContent:'Na stronie'}),ile))}}
+// Kawalek gotowej listy; zmiana filtrow (sig) wraca na strone 1.
+function naStrone(k,l,sig,rysuj){const st=strLista(k),stron=Math.max(1,Math.ceil(l.length/st.ile));if(st.sig!==sig){st.sig=sig;st.s=1}st.s=Math.min(st.s,stron);pasekStron(k,l.length?stron:0,rysuj);return l.slice((st.s-1)*st.ile,st.s*st.ile)}
+function rysujFilmy(){const q=$('bSzukaj').value.trim().toLowerCase(),od=+$('bOd').value||0,d=+$('bDo').value||9999,fo=$('bFolder').value,k=$('bKolej').value;
+const wsz=bWszystko(),ser=bSeriale().length,l=bibliotekaLista({tekst:q,od,do:d,folder:fo,kolej:k=='nowe'?'rok':k});
+$('bIle').textContent=l.length||!fo||wsz.some(f=>f.folder==fo)?(l.length==wsz.length?'Filmy: '+(l.length-ser)+(ser?' · Seriale: '+ser:''):'Pasuje '+l.length+' z '+wsz.length)+' · '+GB(bRozmiar(l)):'W folderze '+fo+' nie ma jeszcze żadnych filmów ani seriali.';
+$('bSiatka').replaceChildren(...naStrone('bib',l,[q,od,d,fo,k].join('|'),rysujFilmy).map(f=>{const z=el('span',{className:'odznaki'});if(f.serial)z.append(el('b',{textContent:'Serial'}));if(f.jakosc)z.append(el('b',{textContent:f.jakosc}));if(f.obraz&&f.obraz!='SDR')z.append(el('b',{textContent:f.obraz}));if(f.rozmiar)z.append(el('b',{className:'waga',title:'Tyle miejsca zajmuje film'},svg('svg',{class:'i','aria-hidden':'true'},svg('use',{href:'#i-dysk'})),f.rozmiar<1e8?ROZM(f.rozmiar):GB(f.rozmiar)));if(grupaFilmu(f))z.append(el('b',{className:'zly',textContent:'Duplikat'}));
+const b=el('button',{type:'button',className:'plakat'},obraz(f),el('span',{className:'nazwa',textContent:f.tytul}),el('small',{textContent:f.serial?[f.rok,bOdc(f)].filter(Boolean).join(' · '):f.rok||'Rok nieznany'}),z);b.onclick=()=>otworzFilm(f);return b}))}
+function otworzFilm(f){$('bTytul').textContent=f.tytul+(f.rok?' ('+f.rok+')':'');$('bOpis').textContent=[f.serial&&bOdc(f),f.oryginal!=f.tytul&&f.oryginal,f.gatunki.join(', '),f.ocena&&'Ocena '+f.ocena.toLocaleString('pl')].filter(Boolean).join(' · ');$('bCechy').replaceChildren(cechy([f]));$('bPorownaj').hidden=!grupaFilmu(f);$('bOkno').showModal()}
+let uNr='';
+function cechyZUsuwaniem(l){const t=cechy(l);t.querySelector('tbody').append(el('tr',{},el('th',{scope:'row'}),...l.map((f,i)=>{const b=el('button',{type:'button',className:'usun',textContent:'Usuń kopię '+(i+1)});b.onclick=()=>akcja(b,()=>pytajKopie(f));return el('td',{},b)})));return t}
+async function pytajKopie(f){const o=await kopiaOpis(f.nr);uNr=f.nr;$('uCo').textContent=o.co;
+$('uOpis').textContent=(f.jakosc?'Jakość: '+f.jakosc+'. ':'')+(o.folder?'Zniknie cały folder razem z zawartością, plików: ':'Zniknie tylko ten film i należące do niego pliki, razem: ')+o.plikow+'. Zwolni się '+ROZM(o.rozmiar)+'. Pobrany oryginał w folderze „pobrane”, jeśli jeszcze tam jest, zostanie.';
+$('uZostaje').textContent='Zostaje: '+o.zostaja.map(z=>z.nazwa+(z.jakosc?' ('+z.jakosc+')':'')).join(', ');$('uOkno').showModal();$('uNie').focus()}
+$('uNie').onclick=()=>$('uOkno').close();$('uTak').onclick=e=>akcja(e.target,async()=>{try{powiedz(await kopiaUsun(uNr))}finally{$('uOkno').close();await wczytaj(true);await biblioteka()}});
+function rysujDuplikaty(){const d=bibl().duplikaty,u=d.filter(g=>g.ukryty).length,l=d.filter(g=>!g.ukryty||$('bUkryte').checked);$('bUkryteP').hidden=!u;
+$('bGrupy').replaceChildren(...(l.length?l.map(g=>{const k=kopie(g),b=el('button',{type:'button',textContent:g.ukryty?'Pokazuj znowu':'Zostaw wszystkie kopie i ukryj'});b.onclick=()=>akcja(b,async()=>{const r=await duplikatUkryj(g,!g.ukryty);await biblioteka();await wczytaj(true);powiedz(r)});
+return el('section',{},el('h2',{},k[0].tytul+(k[0].rok?' ('+k[0].rok+')':''),el('span',{className:'znacznik',textContent:'kopie: '+k.length}),g.ukryty?el('span',{className:'znacznik',textContent:'ukryty'}):''),el('div',{className:'dup'},obraz(k[0]),el('div',{},cechyZUsuwaniem(k),el('div',{className:'rzad'},b))))}):[el('section',{},el('p',{textContent:'Nie ma duplikatów. Każdy film masz w jednej kopii.'}))]))}
+function widokBiblioteki(w){bWidok=w;document.querySelectorAll('#bWidoki button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.w==w));$('bFilmy').hidden=w!='filmy';$('bDuplikaty').hidden=w!='duplikaty';$('bNazwy').hidden=w!='nazwy'}
+async function biblioteka(){if(!bibl())$('bIle').textContent='Wczytuję filmy…';try{await bibliotekaWczytaj()}catch(e){if(!bibl())$('bIle').textContent=e.message;throw e}}
+widok('komputer',bibliotekaM,()=>{if(!bibl())return;const lista=(id,n,w)=>{const v=$(id).value;$(id).replaceChildren(el('option',{value:'',textContent:n}),...w.map(x=>el('option',{value:x,textContent:x})));if(w.some(x=>x==v))$(id).value=v},lata=bLata();
+lista('bOd','Dowolny',lata);lista('bDo','Dowolny',lata);lista('bFolder','Wszystkie',bFoldery());dane.duplikaty=bibl().duplikaty.filter(g=>!g.ukryty).length;rysujFilmy();rysujDuplikaty();rysujNazwy()});
+document.querySelectorAll('#bWidoki button').forEach(b=>b.onclick=()=>widokBiblioteki(b.dataset.w));for(const i of['bSzukaj','bOd','bDo','bFolder','bKolej'])$(i).oninput=()=>bibl()&&rysujFilmy();$('bUkryte').onchange=rysujDuplikaty;
+$('bWyczysc').onclick=()=>{for(const i of['bSzukaj','bOd','bDo','bFolder'])$(i).value='';if(bibl())rysujFilmy()};$('bGodzina').onclick=()=>location.hash='ustawienia/harmonogram/media';$('hPokaz').onclick=()=>{widokBiblioteki('nazwy');location.hash='biblioteka'};
+document.querySelectorAll('.bSkan').forEach(b=>b.onclick=()=>akcja(b,async()=>{const r=await bibliotekaSkanuj();await wczytaj(true);await biblioteka();powiedz(r)}));
+$('bZamknij').onclick=()=>$('bOkno').close();$('bPorownaj').onclick=()=>{$('bOkno').close();widokBiblioteki('duplikaty');scrollTo(0,0)};$('nPorownaj').onclick=()=>{$('nOkno').close();widokBiblioteki('duplikaty');scrollTo(0,0)};widokBiblioteki('filmy');
+function rysujReszte(){rysujNazwy();rysujFoldery();$('info').textContent=dane.dysk?'Wolne na dysku z filmami: '+dane.wolne+' GB'+(dane.kolejka?' · Czeka na skopiowanie: '+dane.kolejka:''):'Dysk z filmami nie jest podłączony!'}
+async function wczytaj(tylko){dane=await api('stan');await profilWczytaj();$('logowanie').hidden=true;$('panel').hidden=false;rysujReszte();if(!tylko){rysujTagi();$('wlaczony').checked=dane.harmonogram.wlaczony;$('godzina').value=dane.harmonogram.godzina;if(!profilDziecko())siec().catch(e=>powiedz(e.message,true));strona();if(!profilDziecko())dkLaduj().catch(()=>{})}}
+function nowyTag(tag,cel){const w=wiersz({cel,nazwy:false,hotfolder:true},true),p=w.querySelectorAll('input[type=text]');p[0].value=tag;ftOpisz(w);$('tagi').append(w);(tag?p[1]:p[0]).focus();w.scrollIntoView({block:'center'});brudne(true)}
+$('dodaj').onclick=()=>nowyTag('','');

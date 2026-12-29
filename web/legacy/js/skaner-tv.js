@@ -1,0 +1,7 @@
+/* Live scanner reporting and stable available-first ordering. */
+function tvScanDisplay(x,list){const strip=$('tvStrip'),done=Math.max(0,Number(x.done)||0),total=Math.max(0,Number(x.total)||0),running=!!x.busy;strip.dataset.running=running?'1':'0';strip.dataset.indeterminate=running&&!total?'1':'0';const track=$('tvScanTrack'),pct=total?Math.min(100,Math.round(done/total*100)):0;$('tvScanFill').style.width=(running?pct:(total?pct:0))+'%';track.setAttribute('aria-valuenow',String(pct));
+const matched=list.filter(f=>(x.results?.[f.id]?.[2]||[]).length).length,found=list.reduce((n,f)=>n+(x.results?.[f.id]?.[2]||[]).length,0);
+$('tvCount').textContent=running?stLang('Znaleziono: ','Found: ')+(x.found||0)+stLang(' torrentów · ',' torrents · ')+(x.matched||0)+stLang(' filmów',' movies'):found+stLang(' torrentów · ',' torrents · ')+matched+' / '+list.length+stLang(' filmów',' movies');
+}
+function tvWishSort(){const l=$('tvLzL'),cards=[...l.querySelectorAll(':scope > .lzK')],rank=x=>x.dataset.availability==='available'?0:x.dataset.availability==='none'?2:1,sorted=cards.slice().sort((a,b)=>rank(a)-rank(b));if(cards.every((x,i)=>x===sorted[i]))return;const a=document.activeElement,key=a?.dataset.tv,inside=l.contains(a),scroll=l.scrollTop;for(const c of sorted)l.append(c);if(inside){const b=a.isConnected?a:key?l.querySelector('[data-tv="'+CSS.escape(key)+'"]'):null;b?.focus({preventScroll:true});l.scrollTop=scroll}}
+

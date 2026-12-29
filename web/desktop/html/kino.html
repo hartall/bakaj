@@ -1,0 +1,36 @@
+<div data-str="kino" hidden><h1>Szukaj Filmów</h1>
+<div class="rzad" id="kiWidoki" role="group" aria-label="Widok kina"><button data-w="miesiace">Kino</button><button data-w="vod">Platformy streamingowe</button><button data-w="zrodla">Platformy i źródła</button></div>
+<section id="szukajka" style="margin-bottom:14px">
+<form id="titleSearch" class="rzad" role="search" style="flex-wrap:wrap;gap:8px">
+<input id="searchQuery" type="search" required maxlength="150" aria-label="Tytuł filmu" placeholder="Wpisz tytuł filmu…" style="flex:1 1 270px;min-width:0">
+<select id="searchType" hidden aria-label="Rodzaj produkcji"><option value="multi">Filmy i seriale</option><option value="movie">Filmy</option><option value="tv">Seriale</option></select>
+<button type="submit">Szukaj</button><button type="button" id="searchClear" hidden>Zamknij wyniki</button>
+</form>
+<small id="searchInfo" role="status">Szukaj w TMDB również poza repertuarem. Wybierz „Dodaj do listy życzeń”, aby zapisać film.</small>
+<div class="strony" id="hitStr1" style="margin-top:12px"></div><div id="titleHits" class="kiSiatka" style="margin-top:10px"></div>
+<div class="strony dol" id="hitStr2"></div></section>
+<div id="vodPanel" hidden>
+<section><h2>Katalog abonamentowy w Polsce</h2>
+<p>Wybierz jedną lub kilka usług. To nie zmienia Twoich abonamentów. Zapisane filmy i seriale możesz sprawdzić w Ex-Torrenty na stronie „Lista życzeń”.</p>
+<form id="vodForm">
+<div class="rzad" style="flex-wrap:wrap"><select aria-label="Rodzaj produkcji" id="vodType"><option value="movie">Filmy</option><option value="tv">Seriale</option></select>
+<button type="button" id="vodAll">Wszystkie</button><button type="button" id="vodMine">Moje abonamenty</button></div>
+<div id="vodProviders" style="margin:14px 0"></div>
+<div class="rzad" style="flex-wrap:wrap;gap:12px;align-items:end">
+<label class="pole">Gatunek<select id="vodGenre"></select></label>
+<label class="pole">Premiera od<input type="date" id="vodFrom"></label>
+<label class="pole">Premiera do<input type="date" id="vodTo"></label>
+<label class="pole">Sortowanie<select id="vodSort"><option value="popularity.desc">Popularne</option><option value="date.desc">Najnowsze premiery</option><option value="date.asc">Najstarsze premiery</option><option value="vote_average.desc">Najwyżej oceniane (min. 20 głosów)</option></select></label>
+<button id="vodGo" type="submit">Pokaż wyniki</button></div></form>
+<p>Daty dotyczą premiery filmu lub pierwszego odcinka serialu. TMDB nie podaje daty dodania do platformy. Dostępność według JustWatch za pośrednictwem TMDB.</p>
+<div id="vodInfo" role="status"></div></section>
+<div class="strony" id="vodStr1" style="margin-top:16px"></div><div class="kiSiatka" id="vodHits" style="margin:16px 0"></div><div class="strony dol" id="vodStr2"></div></div>
+<div id="kiZr" hidden></div><div id="kiMiesiace"><section class="kinoGuide"><h2>Jak znaleźć film do obejrzenia?</h2>
+<p>Przeglądaj premiery w polskich kinach według miesiąca i gatunku. Kliknij <strong>Lista życzeń</strong> pod plakatem, aby zapisać film. Panel będzie sprawdzał jego dostępność na platformach streamingowych i w Ex-Torrenty, jeśli masz włączoną integrację.</p>
+<p>Pod plakatem zobaczysz, czy film jest już w Twojej bibliotece Jellyfin i gdzie obejrzysz go w ramach abonamentu. Zaznacz opłacane serwisy w <button type="button" id="kiChooseServices">Platformy i źródła</button>. Aby zobaczyć tylko filmy dostępne bez dodatkowej opłaty, wybierz <strong>Pokaż → Bez dopłaty</strong>.</p></section>
+<section><div class="kiOkres" role="group" aria-label="Miesiąc premier"><button type="button" id="kiWstecz" aria-label="Poprzedni miesiąc" title="Poprzedni miesiąc">‹</button><select id="kiMies" aria-label="Miesiąc"></select><select id="kiRok" aria-label="Rok"></select><button type="button" id="kiDalej" aria-label="Następny miesiąc" title="Następny miesiąc">›</button><button type="button" id="kiTeraz">Teraz w kinach</button></div>
+<div class="kiPola"><label><small>Zakres</small><select id="filmMonths"></select></label><label><small>Gatunek</small><select id="filmGenre"></select></label><label><small>Pokaż</small><select id="kiFiltr"><option value="">Wszystkie</option><option value="ex2">Ex-Torrenty · zgodny tytuł i rok</option><option value="ex1">Ex-Torrenty · możliwe</option><option value="dom">Do obejrzenia w domu</option><option value="bez">Bez dopłaty</option></select></label><label><small>Kolejność</small><select id="kiKolej"><option value="popularne">Najpopularniejsze</option><option value="data">Data premiery</option><option value="ocena">Najwyżej oceniane</option><option value="tytul">Tytuł A–Z</option></select></label></div><small id="rangeDesc"></small></section>
+<section><div class="rzad"><h2>Ex-Torrenty</h2><button id="exScan" disabled>Sprawdź widoczne premiery</button><small id="exInfo" role="status"></small></div>
+<small>Skan ręczny obejmuje tylko widoczne premiery do dziś, zgodnie z filtrami. Wyniki są niezależne od listy życzeń. Dopasowanie po tytule i roku nie potwierdza zawartości ani możliwości pobrania.</small></section>
+<p id="kiIle" role="status"></p><div class="strony" id="kinoStr1"></div><div id="kiLista"></div><div class="strony dol" id="kinoStr2"></div></div><p><small>Daty premier w polskich kinach, opisy i plakaty: TMDB. Dostępność na platformach: JustWatch przez TMDB. Panel korzysta z API TMDB, ale nie jest przez TMDB wspierany ani certyfikowany.</small></p></div>
+

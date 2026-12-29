@@ -1,0 +1,6 @@
+.tv .tvWishBadges{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tv .tvWishBadges[hidden]{display:none!important}
+.tv .tvWishBadge{display:inline-block;padding:6px 12px;border-radius:8px;font-size:23px;font-weight:650;line-height:1.15}
+.tv .tvWishBadge.jelly{color:#8bf0bd;background:#103b2c;border:1px solid #48bd8a}
+.tv .tvWishBadge.queue{color:#ffd18c;background:#493318;border:1px solid #e8a34c}
+.tv.pion .tvWishBadge{font-size:19px;padding:5px 9px}

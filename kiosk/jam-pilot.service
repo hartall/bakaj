@@ -1,0 +1,11 @@
+[Unit]
+Description=Pilot telewizora w BAKAJ (HDMI-CEC)
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=/usr/bin/python3 -I %h/.local/bin/jam-pilot
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

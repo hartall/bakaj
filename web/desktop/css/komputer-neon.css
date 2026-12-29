@@ -1,0 +1,9 @@
+/* ---------- komputer w kolorach Neon: te same barwy co na telewizorze; uklad, kroje i rozmiary bez zmian ---------- */
+/* Wszystkie barwy sa w zmiennych; Lista zyczen ma swoje w zyczenia.css. Zielony, pomaranczowy i czerwony oznaczaja stan, wiec zostaja. */
+html:not(.tv){--tlo:#0b0814;--menu:#0f0b19;--karta:#151022;--naglowek:#1f1830;--pole:#0f0b19;--linia:rgba(255,255,255,.1);--ramka:rgba(255,255,255,.2);--tor:rgba(255,255,255,.12);--tekst:#f3f0fa;--slaby:#a7a3ba;--akcent:#db2777;--grupa:#94a3b8;--fiolet:#22d3ee;--bk:#a78bfa;
+--pk-miernik:#22d3ee;--pk-kreska:rgba(244,114,182,.5);--pk-link:#f472b6;--pk-guzik:#1b1529;--pk-guzik-na:#2a2040;--pk-najazd:rgba(147,51,234,.16);--pk-wiersz:#1c1530;--pk-zazn:linear-gradient(90deg,rgba(147,51,234,.42),rgba(219,39,119,.28));--pk-zazn-ramka:rgba(236,72,153,.5);--pk-glowny:linear-gradient(90deg,#9333ea,#db2777);--pk-glowny-na:linear-gradient(90deg,#a243f5,#e23585);--pk-glowny-ramka:rgba(255,255,255,.16);--pk-znak:#3d1a55;--pk-znak-tekst:#f9a8d4;--pk-okno:#1b1529;--pk-fokus:#00e5ff;
+--wzor:radial-gradient(circle at 12% 12%,rgba(123,44,191,.2),transparent 45%),radial-gradient(circle at 88% 10%,rgba(0,229,255,.07),transparent 40%),radial-gradient(circle at 50% 100%,rgba(255,0,127,.1),transparent 50%)}
+/* fala na gorze Pulpitu (kolory wpisuje internet.js) i paski dyskow, zielone jak na telewizorze */
+html:not(.tv) #falaK stop:nth-child(-n+3){stop-color:#9333ea}html:not(.tv) #falaK stop:nth-child(n+4){stop-color:#db2777}
+html:not(.tv) #dyski{--bk:#2de879}
+html:not(.tv) .tryb button[aria-pressed=true]{background:var(--pk-zazn);border-color:var(--pk-zazn-ramka)}

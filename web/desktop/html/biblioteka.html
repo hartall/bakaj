@@ -1,0 +1,17 @@
+<div data-str="biblioteka" hidden><h1>Biblioteka filmów</h1>
+<div class="rzad" id="bWidoki" role="group" aria-label="Widok biblioteki"><button data-w="filmy">Filmy i seriale</button><button data-w="duplikaty">Duplikaty<span class="znacznik" id="bIleD" hidden></span></button><button data-w="nazwy">Nazwy folderów<span class="znacznik" id="nIle" hidden></span></button></div>
+<div id="bFilmy"><section><div class="filtry"><label><small>Szukaj</small><input type="search" id="bSzukaj" placeholder="Tytuł, gatunek lub nazwa pliku"></label><label><small>Rok od</small><select id="bOd"></select></label><label><small>Rok do</small><select id="bDo"></select></label><label><small>Folder</small><select id="bFolder"></select></label>
+<label><small>Kolejność</small><select id="bKolej"><option value="tytul">Tytuł A–Z</option><option value="nowe">Rok: od najnowszych</option><option value="stare">Rok: od najstarszych</option><option value="dodane">Ostatnio dodane</option><option value="rozmiar">Największe pliki</option></select></label><button id="bWyczysc">Wyczyść filtry</button><button class="bSkan">Sprawdź bibliotekę</button></div></section>
+<p id="bIle" role="status"></p><div class="strony" id="bibStr1"></div><div id="bSiatka"></div><div class="strony dol" id="bibStr2"></div></div>
+<div id="bDuplikaty" hidden><section><h2>Szukanie duplikatów</h2><p>Panel szuka filmów, które masz w kilku kopiach, i pokazuje, czym się różnią. Sam niczego nie usuwa, wybrana kopia znika dopiero po Twoim potwierdzeniu.</p><p id="bPlan"></p>
+<div class="rzad"><button class="glowny bSkan">Szukaj duplikatów teraz</button><button id="bGodzina">Ustaw godzinę skanu</button><label class="pole" id="bUkryteP" hidden><input type="checkbox" id="bUkryte"><span>Pokaż też ukryte</span></label></div></section><div id="bGrupy"></div></div>
+<div id="bNazwy" hidden><div><section><h2>Do ręcznej zmiany</h2>
+<p>Tych folderów nie udało się nazwać automatycznie albo czekają na skan. Kliknij film, żeby wybrać lub wpisać nazwę.</p><div id="nLista"></div></section></div>
+<div><section><h2>Automatyczna zmiana nazw</h2>
+<p>Dopasowuje foldery do polskich tytułów z bazy TMDB i od razu zmienia ich nazwy. Szukanie folderów bez filmów tylko pokazuje listę i niczego nie usuwa.</p><p><span id="nPlan"></span> <a href="#ustawienia/harmonogram/media">Zmień w Ustawieniach</a></p>
+<div class="rzad"><button id="teraz" class="glowny">Sprawdź nazwy teraz</button><button id="puste">Znajdź foldery bez filmów</button></div>
+<div class="rzad"><label class="pole"><input type="checkbox" id="swieze">Sprawdź też foldery dodane w ostatniej godzinie (zaznacz, gdy kopiowanie na dysk jest skończone)</label></div>
+<progress id="pasek" value="0" max="1" aria-label="Postęp"></progress>
+<pre id="term" tabindex="0" aria-label="Przebieg sprawdzania">Gotowe do uruchomienia.</pre></section>
+<section><h2>Historia skanów</h2><div id="nHistoria" tabindex="0" role="region" aria-label="Historia skanów"></div><div class="rzad"><button id="nDziennik">Pokaż w dzienniku</button></div></section></div></div></div>
+

@@ -1,0 +1,18 @@
+#tvLzL .lzN{flex-wrap:wrap;align-items:center}
+#tvLzL .lzN small{order:5;flex:0 0 100%;text-align:left;line-height:30px}
+#tvLzL .lzN small:empty{display:none}
+#tvLzL [data-a=pow]{margin-left:auto;display:flex;align-items:center;gap:8px}
+#tvLzL .lzN b{max-width:60%}
+#tvLzL .lzN button{background:transparent;color:inherit;border:0}
+#tvLzL .lzT{overflow:visible}
+#tvLzL .exArea{margin-top:12px}
+.tv.pion #tvLzL .lzN b{max-width:100%}
+.tv.pion #tvLzL .lzN{white-space:normal}
+.tv.pion #tvLzL .exPoster .obraz{height:auto;max-height:250px}
+.tv.pion #tvLzL .exArea{overflow-wrap:anywhere}
+#tvStrip span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tvScan{flex:none}
+.fk .fkInne .exBox{display:block!important}
+.fk .exBox .exBar select{min-width:0;width:100%;max-width:100%}
+.fk .exBar button,.fk .exBar a{padding:10px 18px;font-size:inherit!important}
+@media(max-width:720px){.fk .exBar>*{flex:1 1 100%}}

@@ -1,0 +1,12 @@
+[Unit]
+Description=BAKAJ na telewizorze (pelny ekran)
+After=media-panel.service
+StartLimitIntervalSec=0
+
+[Service]
+ExecStart=%h/.local/bin/jam-kiosk
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

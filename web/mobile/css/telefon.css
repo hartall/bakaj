@@ -1,0 +1,33 @@
+/* ---------- telefon: dyski u gory, trzy przyciski, uproszczone szukanie (szerokosc 760, poziomo 1280) ---------- */
+.tv:not(.pion) :is(#telDyski,#telWroc,#telTytul,#telLista,#telOdswiez,#telPelny,#telSzF,#telDodaj),html:not(.tv) #telDyski{display:none}
+.tv.pion :is(#tvGora,#tvMenu [data-tv=m-wish],#tvMenu [data-tv=m-setup]){display:none!important}
+.tv.pion .brand-logo{left:14px;top:14px;width:212px;height:70px;object-fit:contain}
+.tv.pion #telDyski{position:absolute;left:236px;right:20px;top:18px;display:flex;gap:26px}
+#telDyski>div{flex:1 1 0;min-width:0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 10px;align-items:baseline;font-size:26px;line-height:32px}
+#telDyski span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--c-tekst2)}#telDyski b{font-size:30px}
+#telDyski .miara{grid-column:1/-1;width:auto;height:12px;margin:0}#telDyski .pelny b{color:#ff9797}
+.tv.pion #tvMenu button,html.tv.pion[data-motyw=vice] #tvMenu button{top:106px;left:16px;width:236px;height:104px;flex-direction:column;gap:6px;font-size:24px;line-height:1.1;white-space:nowrap}
+html.tv.pion[data-motyw=vice] #tvMenu button:nth-child(2){left:262px}html.tv.pion[data-motyw=vice] #tvMenu button:nth-child(3){left:508px}.tv.pion #tvMenu .i{width:38px;height:38px}
+.tv.pion #tvTresc{top:222px;bottom:58px;padding:6px 16px 20px}
+/* Pulpit: dodawanie plikow .torrent */
+.tv.pion #telDodaj{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:14px;padding:16px 0 18px;border-bottom:1px solid var(--c-linia)}
+.tv.pion #telDodaj>*{box-sizing:border-box;height:78px;margin:0;border-radius:18px;font-size:27px!important}.tv.pion #telDodaj>button{padding:0 34px;font-weight:600}
+.tv.pion #telDodaj>:is(#telWybierz,.plik){grid-column:1/-1}.tv.pion #telDodaj .plik{position:relative;display:flex;align-items:center;padding:0 22px;border:2px dashed var(--c-ramka);color:var(--c-tekst2);overflow:hidden;white-space:nowrap}
+.tv.pion #telDodaj select{width:100%;min-width:0;padding:0 18px;border:1px solid var(--c-ramka);background:var(--c-pole);color:#fff}
+/* Szukaj filmow: tytul, cztery sposoby i Lista zyczen na jednym ekranie. */
+.tv.pion #tvSzuk>:is(h1,h3){display:none}
+.tv.pion :is(#telTytul,#telLista,#telWroc){display:flex;align-items:center;justify-content:center;gap:16px;width:100%;height:88px;margin:8px 0 20px;border:2px solid #81518e;border-radius:22px;background:linear-gradient(150deg,rgba(55,28,72,.80),rgba(27,16,45,.90));color:#fff;font-size:30px;font-weight:600}
+.tv.pion :is(#telTytul,#telLista,#telWroc) .i{width:38px;height:38px;flex:none}.tv.pion #telLista{margin:20px 0 8px}
+.tv.pion #telWroc{display:none;width:auto;height:64px;margin:4px 0 14px;padding:0 26px 0 16px;gap:8px;font-size:25px}.tv.pion #telWroc .i{width:30px;height:30px}
+.tv.pion #tvTresc:has(>#tvFi:not([hidden]),>#tvLz:not([hidden])) #telWroc{display:flex}
+html.tv.pion[data-motyw=vice] #tvKw button{height:330px}
+.tv.pion #tvSz #tvSzT,.tv.pion #tvSz #tvKl{display:none}
+.tv.pion #telSzF{display:flex;gap:12px}.tv.pion #tvSz #telSz{flex:1;min-width:0;height:78px;box-sizing:border-box;padding:0 22px;border-radius:18px;font-size:34px!important}.tv.pion #telSzF button{height:78px;padding:0 24px;font-size:25px}
+.tv.pion #tvSz[open],.tv.pion #tvSz.wyn[open]{display:grid;height:94%;grid-template-rows:auto auto minmax(0,1fr)}
+.tv.pion #tvSz #tvSzG{display:flex;flex-wrap:wrap;gap:10px}.tv.pion #tvSzG>:not(.nrPage),.tv.pion #tvSz #tvSzG:not(:has(.nrPage)){display:none}
+.tv.pion #tvInfo .rzad button{display:inline-flex;align-items:center;gap:10px}.tv.pion #tvInfo .rzad .i{width:28px;height:28px}
+/* telefon obrocony poziomo */
+html.tv.pion.lezy[data-motyw=vice] #tvMenu button{top:14px;left:640px;width:200px;height:84px;font-size:22px}html.tv.pion.lezy[data-motyw=vice] #tvMenu button:nth-child(2){left:848px}html.tv.pion.lezy[data-motyw=vice] #tvMenu button:nth-child(3){left:1056px}
+.tv.pion.lezy #tvStopa{right:16px;width:auto}.tv.pion.lezy #telDyski{right:660px}.tv.pion.lezy #tvTresc{top:108px}
+.tv.pion.lezy :is(#tvKw){grid-template-columns:repeat(4,1fr)}.tv.pion.lezy #tvKw button{height:250px}
+.tv.pion.lezy #tvTresc :is(#tvBibS:not(.lista),#tvFs),.tv.pion.lezy #tvSz :is(#tvSzW){grid-template-columns:repeat(6,minmax(0,1fr))}

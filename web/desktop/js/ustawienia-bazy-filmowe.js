@@ -1,0 +1,8 @@
+async function bazyUst(){exRefresh();igKarty();const d=(await api('kino-bazy',{})).ok,link=(n,h)=>el('a',{href:h,target:'_blank',rel:'noreferrer noopener',textContent:n});
+const karta=b=>{const wyl=async()=>{const r=await api('kino-bazy-wylacz',{id:b.id});await bazyUst();powiedz(r.ok)},f=el('form',{autocomplete:'off'}),kl=el('input',{type:'password',autocomplete:'new-password',required:true}),wa=el('select',{},...b.warianty.map(([w,n])=>el('option',{value:w,textContent:n}))),ok=el('button',{className:'glowny',textContent:b.klucz?'Sprawdź i włącz':'Włącz'}),off=el('button',{type:'button',textContent:b.klucz?'Wyłącz i usuń klucz':'Wyłącz'});off.onclick=()=>akcja(off,wyl);
+f.onsubmit=e=>{e.preventDefault();akcja(ok,async()=>{const r=await api('kino-bazy-wlacz',{id:b.id,klucz:kl.value,wariant:wa.value});await bazyUst();powiedz(r.ok)})};
+if(!b.wl&&b.klucz){if(b.warianty.length)f.append(el('label',{className:'sw'},el('b',{textContent:'Skąd masz klucz'}),wa,el('small',{textContent:'Klucz trafi tylko do wybranego serwisu.'})));f.append(el('label',{className:'sw'},el('b',{textContent:'Klucz API'}),kl,el('small',{textContent:'Zostaje na Raspberry Pi i panel go już nie pokazuje.'})))}
+if(b.wl&&b.blad)f.append(el('p',{className:'uwaga',textContent:'⚠ Ostatnia próba: '+b.blad+'.'}));
+f.append(el('div',{className:'sstopa'},el('small',{},b.uwaga+' ',link(b.klucz?'Skąd wziąć klucz':'O bazie',b.skad)),b.wl?off:ok));
+return el('section',{id:'ig-'+b.id},el('div',{className:'sglowa'},el('h2',{textContent:b.nazwa}),igZnacznik(b.id)),el('p',{},b.opis+' ',igTekst(b.id)),IG_INSTR[b.id]?igInstrukcja(b.id):'',f)};
+$('apiLista').replaceChildren(...d.bazy.map(karta));igRysuj();igStan().catch(()=>{})}

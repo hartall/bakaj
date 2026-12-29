@@ -1,0 +1,14 @@
+__pycache__/
+*.tmp
+# dane i sekrety nigdy nie trafiaja do repozytorium
+*.key
+*.token
+*.crt
+*.pem
+*.db
+*.sqlite3
+*.stan
+*.log
+*.json
+!tests/**/*.json
+dist/

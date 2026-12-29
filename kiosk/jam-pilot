@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+"""Pilot telewizora w JAM: zglasza Raspberry Pi telewizorowi (HDMI-CEC) i zamienia przyciski pilota na klawisze, ktore zna przegladarka."""
+import fcntl, glob, os, struct, subprocess, sys, time
+
+# kod przycisku CEC -> klawisz Linuksa
+KLAWISZE = {0x00: 28, 0x0d: 158, 0x01: 103, 0x02: 108, 0x03: 105, 0x04: 106, 0x37: 104, 0x38: 109}  # OK=Enter, Wstecz=Back, strzalki, strony
+
+
+def ioc(kier, nr, rozmiar):
+    return kier << 30 | rozmiar << 16 | ord('E') << 8 | nr
+
+
+def nazwa(p):
+    try:
+        with open('/sys/class/input/%s/device/name' % os.path.basename(p)) as f:
+            return f.read().strip()
+    except OSError:
+        return ''
+
+
+def wejscia():
+    """Urzadzenia wejsciowe, ktore jadro tworzy dla HDMI-CEC."""
+    return [p for p in glob.glob('/dev/input/event*') if nazwa(p).startswith('vc4-hdmi-') and 'Jack' not in nazwa(p)]
+
+
+def mapuj(p):
+    """struct input_keymap_entry: flags, len, index, keycode, scancode[32]"""
+    f = os.open(p, os.O_RDWR | os.O_NONBLOCK)
+    try:
+        for cec, klawisz in KLAWISZE.items():
+            fcntl.ioctl(f, ioc(1, 0x04, 40), struct.pack('=BBHI32s', 0, 4, 0, klawisz, struct.pack('=I', cec)))
+    finally:
+        os.close(f)
+
+
+def zglos(d):
+    r = subprocess.run(['cec-ctl', '-d', d, '--playback', '--osd-name', 'BAKAJ'], capture_output=True, text=True, timeout=30)
+    return 'Playback Device' in r.stdout
+
+
+def zajety(d):
+    """Czy urzadzenie ma juz adres (po odlaczeniu telewizora ginie)."""
+    r = subprocess.run(['cec-ctl', '-d', d], capture_output=True, text=True, timeout=30)
+    return 'Playback Device' in r.stdout or 'f.f.f.f' in r.stdout
+
+
+if __name__ == '__main__':
+    for p in wejscia():
+        mapuj(p)
+        print('pilot:', p, nazwa(p), flush=True)
+    while True:
+        for d in sorted(glob.glob('/dev/cec*')):
+            try:
+                if not zajety(d):
+                    print(d, 'zgloszone' if zglos(d) else 'brak telewizora', flush=True)
+            except (OSError, subprocess.SubprocessError) as e:
+                print(d, repr(e), file=sys.stderr, flush=True)
+        time.sleep(20)

@@ -1,0 +1,22 @@
+// Plakat torrentu: szukany po tytule w TMDB, zapamietany w przegladarce telewizora.
+let tvPlak={},tvPlakQ=Promise.resolve();try{tvPlak=JSON.parse(localStorage.getItem('tvPlakaty')||'{}')}catch{}const tvPytane=new Set();
+function tvPlakat(t){if(tvPlak[t.hash])return tvTmdb(tvPlak[t.hash]);if(!tvPytane.has(t.hash)){tvPytane.add(t.hash);tvPlakQ=tvPlakQ.then(()=>tvZnajdz(t)).catch(()=>{})}return''}
+async function tvZnajdz(t){const x=tvNazwa(t.nazwa),w=x.t.split(' '),p=Math.ceil(w.length/2),calosc=' '+uprosc(x.t)+' ',type=x.sezon!=null?'tv':'movie';
+for(const q of new Set([x.t,w.slice(0,p).join(' '),w.slice(0,Math.max(1,p-1)).join(' '),w.slice(p).join(' ')])){if(q.length<2)continue;const l=(await api('kino-szukaj',{q:q.slice(0,150),type,page:1,size:25})).ok.results;
+const f=l.find(f=>tvTmdb(f.plakat)&&(!x.rok||!f.data||Math.abs(+f.data.slice(0,4)-x.rok)<2)&&[f.tytul,f.oryginal].some(n=>n&&uprosc(n)&&calosc.includes(' '+uprosc(n)+' ')));
+if(f){tvPlak[t.hash]=f.plakat;const k=Object.keys(tvPlak);if(k.length>200)delete tvPlak[k[0]];try{localStorage.setItem('tvPlakaty',JSON.stringify(tvPlak))}catch{}tvUzyte.tor='';widokiRysuj();return}}}
+const tvFolder=f=>(f||'').replace(/^Jellyfin\//,'');
+// Pasek rusza plynnie od poprzedniej wartosci, choc wiersz jest rysowany od nowa.
+const tvPasy={};function tvPasek(k,p){const s=tvPasy[k],m=miara(s==null?p:s);tvPasy[k]=p;m.firstChild.style.animationDelay=-(Date.now()%1000)+'ms';if(s!=null&&s!=p)requestAnimationFrame(()=>requestAnimationFrame(()=>{m.firstChild.style.width=Math.min(100,Math.max(0,p))+'%'}));return m}
+const tvGb=b=>(b/1e9).toLocaleString('pl',{maximumFractionDigits:1});
+widok(['tv','telefon'],torrentyM,({lista:l,blad})=>{if(blad!=null){tvUzyte.tor='';tvWstaw('tvTor',el('p',{textContent:'⚠ '+blad}));return}const j=JSON.stringify(l);if(tvUzyte.tor===j)return;tvUzyte.tor=j;
+tvWstaw('tvTor',...(l.length?l.map(t=>{const x=tvNazwa(t.nazwa),o=torrentOpis(t),{gotowy:g,zle}=o,k=t.kopia,p=k?kopiaProcent(k):o.procent,s=o.stan||(g?['Gotowy']:['']);
+const opis=k?(k.trwa?'Kopiowanie '+tvGb(k.gotowe)+' / '+tvGb(k.razem)+' GB':'Czeka na kopiowanie'):t.bezpieczny?'✓ Można usunąć':[p.toLocaleString('pl')+'% ('+GB(t.rozmiar)+')',zostalo(t.zostalo)&&!g?zostalo(t.zostalo):s[0]].filter(Boolean).join(' · ');
+const b=el('button',{type:'button',className:'tvW'},tvObraz(tvPlakat(t)),el('span',{className:'tvO'},el('b',{textContent:x.t+(x.rok?' ('+x.rok+')':x.sezon!=null?', sezon '+x.sezon:'')}),el('small',{textContent:x.reszta||t.tagi.replace(/Jellyfin-/g,'')})),
+el('span',{className:'tvM'+(k?' kopia'+(k.trwa?' trwa':''):'')},tvPasek(t.hash+(k?'k':''),p),el('small',{className:zle?'zle':t.bezpieczny?'mozna':'',textContent:opis})),
+el('span',{className:'tvS'},el('span',{textContent:'↓ '+predkosc(t.pobieranie)}),el('small',{},'Seedy: ',el('b',{className:zrodla(t.seedy),textContent:t.seedy}),t.seedy_razem>=0?' ('+t.seedy_razem+')':'')),
+el('span',{className:'tvS'},el('span',{textContent:'↑ '+predkosc(t.wysylanie)}),el('small',{textContent:'Seed: '+o.seed})));
+b.dataset.tv='t'+t.hash;b.setAttribute('aria-label','Pokaż pliki w torrencie '+t.nazwa);b.onclick=()=>pokazPliki(t);const u=el('button',{type:'button',className:'tvKosz'+(t.bezpieczny?' mozna':'')},ikona('kosz'));u.dataset.tv='u'+t.hash;u.setAttribute('aria-label','Usuń torrent '+t.nazwa);u.onclick=()=>{pytajUsun(t);$('tUsunNie').focus()};return el('div',{className:'tvT'},b,u)}):[el('p',{textContent:'Brak aktywnych pobrań'})]))});
+widok(['tv','telefon'],historiaM,d=>{const j=String(tvWideMenu())+JSON.stringify(d);if(tvUzyte.his===j)return;tvUzyte.his=j;const l=d.pobrania.slice(0,tvWideMenu()?16:20);
+tvWstaw('tvPob',...(l.length?l.map((x,i)=>{const ok=x.jest,b=tvKafel('h'+x.torrent,x.id?'/api/plakat/'+x.id:'',x.tytul,(x.rok?'('+x.rok+')':'')+(x.sezon!=null?(x.rok?', ':'')+'sezon '+x.sezon:''),ok?el('span',{className:'zn'},svg('svg',{class:'i',viewBox:'0 0 24 24'},svg('path',{d:'m5 12.500 5 5 9-10'}))):'');
+b.onclick=async()=>{let f=null;try{await bibliotekaGotowa();f=bPoId(x.id)}catch{}if(f)return tvPokazFilm(f);tvOkno(x.id?'/api/plakat/'+x.id:'',x.tytul+(x.rok?' ('+x.rok+')':''),'',[['Folder',tvFolder(x.folder)],['Rozmiar',x.rozmiar?GB(x.rozmiar):''],['Pobrany',kiedyPl(x.kiedy)],['Stan',x.wynik=='blad'?'Błąd kopiowania':x.jest?'W bibliotece':d.dysk?'Nie ma na dysku':'Dysk odłączony']])};return b}):[el('p',{textContent:'Nie ma jeszcze pobranych filmów.'})]))});

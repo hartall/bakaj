@@ -1,0 +1,43 @@
+/* ---------- motyw Vice City: tropikalny zachod slonca i neony ---------- */
+.tv[data-motyw=vice]{--bg-primary:#10091F;--bg-panel:#261333;--accent-pink:#FF249B;--accent-purple:#922CE8;--accent-orange:#FF784D;--accent-gold:#FFC36B;--accent-cyan:#48E5FF;
+--text-primary:#FFF5F8;--text-secondary:#D8C6DF;--success:#2DE879;--gradient-sunset:linear-gradient(135deg,#922CE8,#FF249B,#FF784D,#FFC36B);
+--gradient-panel:linear-gradient(145deg,rgba(45,20,65,.94),rgba(16,9,31,.96));--radius-panel:24px;--radius-button:22px;
+--tapeta:linear-gradient(180deg,rgba(16,9,31,0) 28%,rgba(16,9,31,.6) 72%),url(assets/vice-city-background.webp) center center/cover no-repeat;--c-tlo:var(--bg-primary);
+--c-tekst2:var(--text-secondary);--c-akcent:#FF8FCB;--c-akcent2:var(--accent-cyan);
+--c-ramka:#7A4596;--c-ramka-panel:#8A3F94;--c-ramka-wybrany:var(--accent-pink);--c-linia:#4B2A5E;
+--c-maly:#2A153B;--c-pole:#160A26;--c-puste:#2B1640;--c-puste-ikona:#A873BE;--c-tor:#4A2F5C;--c-zazn:#5A1D7A;--c-licznik:#8A1C74;
+--c-okno:#1C0E2B;--c-okno-ramka:var(--accent-pink);--c-zaslona:rgba(10,4,20,.84);
+--c-fokus:#FFF0FA;--c-karta-fokus:#FF6DB8;--c-nowy:var(--accent-orange);
+--g-przycisk:linear-gradient(145deg,#371A4F,#1A0D2C);--g-wybrany:linear-gradient(145deg,#6B2296,#8B1B72);--g-panel:var(--gradient-panel);
+--g-fokus:linear-gradient(115deg,#8A28DE,#E81D8C 62%,#F0603F);--g-fokus-wiersz:linear-gradient(115deg,rgba(146,44,232,.38),rgba(255,36,155,.34),rgba(255,120,77,.3));
+--g-enter:linear-gradient(115deg,#922CE8,#E81D8C);--g-stopka:linear-gradient(90deg,transparent,#922CE8 18%,#FF249B 45%,#FF784D 65%,#FFC36B 82%,transparent);
+--cien-fokus:0 0 10px #FF249B,0 0 24px rgba(255,36,155,.65);--cien-wiersz:inset 0 0 18px rgba(255,36,155,.5);--cien-karta:0 0 18px rgba(255,36,155,.5);
+--r-panel:var(--radius-panel);--r-przycisk:var(--radius-button);
+--karta:#1D0F2C;--linia:#5B3573;--tekst:#FFF5F8;--slaby:#D8C6DF}
+/* pochylone naglowki; opisy i dane zostaja prostym krojem */
+.tv[data-motyw=vice] :is(#tvPulpit h2,#tvKatP h2,#tvLzG h2>span,#tvFiT span:first-child,#tvFp h3,#tvSzuk h1,#tvKw b,#tvSzG h2){font-style:italic;font-weight:900;letter-spacing:-.4px}
+.tv[data-motyw=vice] :is(#tvPulpit h2,#tvKatP h2,#tvLzG h2>span,#tvFiT span:first-child,#tvFp h3,#tvSzuk h1){text-transform:uppercase}
+.tv[data-motyw=vice] #tvMenu button{font-style:italic;font-weight:800}
+.tv[data-motyw=vice] dialog h2{font-style:italic;font-weight:800}
+.tv[data-motyw=vice] :is(#tvPulpit h2,#tvKatP h2,#tvLzG h2) .i{color:var(--accent-gold)}
+.tv[data-motyw=vice] #tvMenu button:not([aria-current]):not(:focus) .i{color:#FF9AD0}
+.tv[data-motyw=vice] #tvMenu button[aria-current]:not(:focus){box-shadow:0 0 14px rgba(255,36,155,.35)}
+.tv[data-motyw=vice] #tvTryb{border-color:rgba(255,160,215,.4);background:rgba(38,19,51,.8)}.tv[data-motyw=vice] #tvTryb button[aria-pressed=true]{background:#7A1F86;border-color:#FF6DB8}
+.tv[data-motyw=vice] #tvTryb button{color:var(--text-secondary)}.tv[data-motyw=vice] #tvTryb button[aria-pressed=true]{color:#fff}
+/* plakat pod fokusem: pomaranczowa i rozowa obwodka */
+.tv[data-motyw=vice] :is(#tvPob,#tvBibS,#tvFs,#tvSzW) .tvP:focus{outline:0;box-shadow:none}
+.tv[data-motyw=vice] :is(#tvPob,#tvBibS,#tvFs,#tvSzW) .tvP:focus .obraz{outline:4px solid var(--accent-orange);outline-offset:0;box-shadow:0 0 0 7px var(--accent-pink),0 0 24px 6px rgba(255,36,155,.7)}
+.tv[data-motyw=vice] .tvP .zn.gw{background:var(--accent-pink)}
+/* okna */
+.tv[data-motyw=vice] dialog button:not(.tvP,.glowny,[aria-pressed=true],.ent,#tvSort button,#tvWy button){background:#2D1642;border-color:#7A4596;color:#fff}
+.tv[data-motyw=vice] dialog button.glowny{background:linear-gradient(115deg,#922CE8,#E81D8C);border-color:#FF8FCB;color:#fff}
+/* kafelki Szukaj filmow */
+.tv[data-motyw=vice] #tvSzuk h1 span{background:linear-gradient(90deg,#FFF5F8 8%,#FFB3DC 48%,#FF9E7C 74%,#FFC36B);-webkit-background-clip:text;background-clip:text;padding:0 12px 6px 0}
+.tv[data-motyw=vice] #tvSzuk h1 svg{stroke:#FF4FAE;filter:none}
+.tv[data-motyw=vice] #tvKw .ik,.tv[data-motyw=vice] #tvKw .fala{display:none}
+.tv[data-motyw=vice] #tvKw button{--g:none;justify-content:flex-end;padding:0 14px 24px;border-radius:32px;background:linear-gradient(180deg,rgba(16,9,31,0) 52%,rgba(16,9,31,.72) 72%,rgba(16,9,31,.92)) padding-box,var(--g) center top/100% auto no-repeat padding-box,linear-gradient(#10091F,#10091F) padding-box,var(--gradient-sunset) border-box;box-shadow:0 0 16px rgba(255,36,155,.32)}
+.tv[data-motyw=vice] #tvKw [data-kw=kina]{--g:url(assets/kafelek-kina.webp)}.tv[data-motyw=vice] #tvKw [data-kw=vod]{--g:url(assets/kafelek-platformy.webp)}
+.tv[data-motyw=vice] #tvKw [data-kw=kat]{--g:url(assets/kafelek-kategorie.webp)}.tv[data-motyw=vice] #tvKw [data-kw=moje]{--g:url(assets/kafelek-lista-zyczen.webp)}
+.tv[data-motyw=vice] #tvKw b{height:84px;margin:0 0 6px;place-items:end center;font-size:40px;line-height:42px;color:#fff}
+.tv[data-motyw=vice] #tvKw button span{height:62px;max-width:none;font-size:24px;line-height:31px;color:#F3E6F6}
+.tv[data-motyw=vice] #tvKw button:focus{outline:5px solid #FFF0FA;box-shadow:0 0 14px #FF249B,0 0 46px rgba(255,36,155,.85)}

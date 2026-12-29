@@ -1,0 +1,14 @@
+<div data-str="pulpit"><div class="glowka"><svg id="fala" viewBox="0 0 900 118" preserveAspectRatio="none" aria-hidden="true"></svg>
+<h1>Pobierz film</h1>
+<button id="odswiezPulpit" class="kwadrat" aria-label="Odśwież" title="Odśwież"><svg class="i"><use href="#i-odswiez"/></svg></button></div>
+<a id="pAlerty" href="#alerty" class="uwaga" role="status" hidden></a>
+
+<div class="uklad"><div style="min-width:0"><section id="tKarta"><h2><svg class="i"><use href="#i-pobierz"/></svg>Torrenty<span id="tSuma"></span></h2>
+<form id="tForm" class="tdodaj"><button type="button" id="tWybierz" class="neon">Dodaj plik torrent</button><label class="plik"><input type="file" id="tPlik" accept=".torrent" multiple><span id="tNazwa">Wybierz lub upuść plik .torrent</span></label><select id="tTag" aria-label="Tag i folder docelowy" required></select><button class="glowny">Wyślij</button></form>
+<div class="tlista" id="tLista" tabindex="0" role="region" aria-label="Lista torrentów"></div></section><section id="tHist" hidden></section></div>
+<div><section aria-label="Stan serwera"><div class="bSrv"><div class="tytul"><h2 id="tytul">Serwer</h2><span id="online" class="stan" role="status">Online</span></div><p id="model"></p></div><div id="bPier" class="bPier"></div><div id="bOpis" class="bOpis"></div></section><section id="bPrad"><h2><svg class="i"><use href="#i-prad"/></svg>Zasilanie</h2><div id="bPradD"></div></section><section><h2><svg class="i"><use href="#i-glob"/></svg>Internet</h2><div class="net" id="internet"></div>
+<div class="test"><select data-karty id="speedKarta" aria-label="Karta sieciowa do testu"></select><button id="speedStart" class="glowny"><svg class="i"><use href="#i-graj"/></svg>Uruchom test</button></div>
+<p>Cloudflare · ok. 25 s · ponad 1 GB danych</p><progress id="speedPasek" max="1" value="0" aria-label="Postęp speed testu" hidden></progress><div id="speedEtap" role="status"></div><details id="speedHistoria" hidden><summary id="speedOstatni"></summary><div class="tab" id="speedWyniki"></div></details></section>
+<section><h2><svg class="i"><use href="#i-dyski"/></svg>Dyski</h2><div id="dyski"></div></section>
+<section><h2><svg class="i"><use href="#i-siec"/></svg>Sieć lokalna</h2><div id="lacza"></div></section></div></div></div>
+

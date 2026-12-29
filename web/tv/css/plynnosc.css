@@ -1,0 +1,14 @@
+/* ---------- plynnosc na telewizorze (zmierzone na Raspberry Pi 5, 28.12.2026) ---------- */
+/* Zostawic na koncu stylow telewizora. Kazda klatka animacji ramki rysuje od nowa caly fragment ekranu w 4K: przewijanie mialo 11 klatek na sekunde,
+   bez przejsc 17, a po zdjeciu polprzezroczystych ramek i przycinania rogow z kart 23. Nie dodawac kartom: transition, rozmytych cieni, overflow:hidden z zaokragleniem. */
+html.tv:not(.pion)[data-layout=neon] #tv :is(button,button *,#tvMenu,#neMarka,#neMarka *){transition:none!important}
+html.tv:not(.pion)[data-layout=neon]{--cien-fokus:none;--cien-karta:none;--cien-wiersz:none}
+html.tv:not(.pion)[data-layout=neon] #tv.neOtwarte #tvMenu{box-shadow:1px 0 0 rgba(232,28,255,.3)}
+html.tv:not(.pion)[data-layout=neon] #tv #tvMenu button:focus{box-shadow:none}
+/* karty: bez ramki, okladka ma wlasne zaokraglenie zamiast przycinania cala karta */
+html.tv:not(.pion)[data-layout=neon] #tv :is(#tvBibS .neK,#tvPulpit #tvPob .tvP){overflow:visible;border-color:transparent;background-clip:border-box}
+html.tv:not(.pion)[data-layout=neon] #tv #tvBibS .neK .obraz{border-radius:23px 23px 0 0}html.tv:not(.pion)[data-layout=neon] #tv #tvPulpit #tvPob .tvP .obraz{border-radius:21px 21px 0 0}
+html.tv:not(.pion)[data-layout=neon] #tv :is(.neW,.neD,#tvLzL .tvWishCard){border-color:transparent}
+html.tv:not(.pion)[data-layout=neon] #tv :is(#tvBibS .neK,#tvPulpit #tvPob .tvP):focus{outline:5px solid var(--c-fokus);outline-offset:3px;box-shadow:none}
+html.tv:not(.pion)[data-layout=neon] #tv #tvLzL .tvWishCard:is(:focus,:focus-within){border-color:#00e5ff;box-shadow:none}
+html.tv:not(.pion)[data-layout=neon] #tv #tvLz :is(#tvStrip,#tvLzL) button:focus,html.tv:not(.pion)[data-layout=neon] #tv #tvLzL :is(.tvWishPoster,.exBlue){box-shadow:none!important}

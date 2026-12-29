@@ -1,0 +1,38 @@
+/* BAKAJ: calm, coordinated TV navigation; the wallpaper and other themes stay as before. */
+#tvKw .kwSoftIcon,#tvKw .kwSoftCopy{display:none}
+html.tv[data-motyw=vice] #tvMenu button{
+ background:linear-gradient(150deg,rgba(55,28,72,.80),rgba(27,16,45,.90));
+ border:2px solid #81518e;color:#fff;box-shadow:none;outline:0;
+}
+html.tv[data-motyw=vice] #tvMenu button .i{color:#e4a0ac;filter:none}
+html.tv[data-motyw=vice] #tvMenu button[aria-current]{
+ background:linear-gradient(145deg,rgba(78,36,82,.94),rgba(49,23,61,.96));border-color:#b86b9c;box-shadow:none
+}
+html.tv[data-motyw=vice] #tvMenu button:focus{
+ border:3px solid #edb3cd;outline:2px solid #bd78aa;outline-offset:2px;
+ background:linear-gradient(145deg,rgba(78,36,82,.96),rgba(49,23,61,.96));box-shadow:none
+}
+html.tv[data-motyw=vice] #tvMenu button[aria-current]:not(:focus) .i,
+html.tv[data-motyw=vice] #tvMenu button:focus .i{color:#f1bac5}
+html.tv[data-motyw=vice] #tvKw button{
+ height:420px;min-width:0;justify-content:center;gap:14px;padding:30px 24px;
+ border:3px solid #795087;border-radius:32px;
+ background:linear-gradient(145deg,rgba(51,25,66,.85),rgba(26,15,43,.93));
+ box-shadow:none;outline:0;transform:none;
+}
+html.tv[data-motyw=vice] #tvKw button .kwSoftIcon{
+ display:block;flex:none;width:184px;height:164px;color:#dc97a7;
+ fill:none;filter:none;stroke-width:4.5;overflow:visible;
+}
+html.tv[data-motyw=vice] #tvKw .kwOriginalCopy{display:none}
+html.tv[data-motyw=vice] #tvKw button .kwSoftCopy{display:block;height:auto;max-width:none;color:#cdb9d3;font-size:26px;line-height:1.28;margin:0;font-weight:400}
+html.tv[data-motyw=vice] #tvKw b{display:block;height:auto;margin:8px 0 0;line-height:1.12;font-style:normal;font-weight:700;font-size:42px}
+html.tv[data-motyw=vice] #tvKw button:focus{
+ border-color:#e29cbc;outline:3px solid #dc8cb9;outline-offset:2px;
+ background:linear-gradient(145deg,rgba(67,30,77,.9),rgba(34,17,50,.96));box-shadow:none;transform:none;
+}
+html.tv.pion[data-motyw=vice] #tvKw button{height:365px;gap:10px;padding:18px 14px;border:2px solid #795087;border-radius:26px}
+html.tv.pion[data-motyw=vice] #tvKw button .kwSoftIcon{width:160px;height:140px}
+html.tv.pion[data-motyw=vice] #tvKw b{font-size:35px;line-height:1.13}
+html.tv.pion[data-motyw=vice] #tvKw button .kwSoftCopy{font-size:24px;line-height:1.26}
+html.tv.pion[data-motyw=vice] #tvKw button:focus{border-color:#e29cbc;outline:2px solid #dc8cb9;outline-offset:1px}

@@ -1,0 +1,4 @@
+/* ---------- strony wynikow ---------- */
+.strony{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:0 0 14px;scroll-margin-top:64px}.strony:empty{display:none}.strony.dol{margin:18px 0 0}
+.strony>div,.strony>label{display:flex;align-items:center;gap:8px;white-space:nowrap}.strony button{width:38px;min-height:36px;padding:0;justify-content:center;text-align:center;font-size:18px;line-height:1}.strony input,.strony select{width:auto;min-height:36px;padding:2px 8px}.strony input{width:64px;text-align:center}
+.zwarty .strony{margin-bottom:9px}.zwarty .strony.dol{margin:12px 0 0}@media(max-width:760px){.strony button{width:46px;min-height:44px}.strony input,.strony select{min-height:44px}}

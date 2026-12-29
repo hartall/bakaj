@@ -1,0 +1,2 @@
+nav b.marka{justify-content:center;padding:0 0 10px}nav b.marka .pc-brand-logo{display:block;width:100%;max-width:245px;height:auto;object-fit:contain}#logowanie .pc-brand-logo{display:block;width:min(380px,100%);height:auto;object-fit:contain}
+.pc-brand-logo,.brand-logo{filter:drop-shadow(0 0 5px rgba(255,0,127,.45)) drop-shadow(0 0 10px rgba(0,229,255,.22))}

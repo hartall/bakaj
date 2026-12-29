@@ -1,0 +1,11 @@
+<div data-str="wish" hidden><h1>Lista życzeń</h1>
+<div id="zyZak" role="navigation" aria-label="Lista życzeń"><a href="#wish"><svg class="i"><use href="#i-klaps"/></svg><span><b>Szukaj filmów</b><small id="zyIleF"></small></span><span class="znacznik" id="zyNoweF" hidden></span></a><a href="#wish/seriale"><svg class="i"><use href="#i-serial"/></svg><span><b>Szukaj seriali</b><small id="zyIleS"></small></span><span class="znacznik" id="zyNoweS" hidden></span></a></div>
+<section id="zySzukaj"><form id="srForm" class="rzad" role="search"><input id="srQ" type="search" required maxlength="150" aria-label="Tytuł filmu" placeholder="Wpisz tytuł filmu…"><button type="submit" class="glowny">Szukaj</button><button type="button" id="zyZamknij" hidden>Wróć do listy</button></form>
+<small id="srInfo" role="status"></small></section>
+<div id="zyCofnij" role="status" hidden></div>
+<div id="srLista" class="kiSiatka"></div>
+<div id="zyFilmy" hidden><div class="rzad" id="zyFiltry"><b>Wydania</b><label class="pole"><span>Jakość</span><select id="zyJakosc"><option value="">Wszystkie</option><option>4K</option><option>1080p</option><option>720p</option><option>SD</option></select></label><label class="pole"><span>Język</span><select id="zyJezyk"></select></label><small id="zyFiltrInfo" role="status"></small></div><div id="kiMoje"></div></div>
+<div id="srSerial" hidden><section class="srGora"><div id="srPlakat"></div><div><button type="button" id="srWroc">‹ Wróć</button><h2 id="srTytul"></h2><p id="srPod"></p><div class="rzad" id="srZyczenie"></div>
+<div class="rzad"><label class="pole"><span>Sezon</span><select id="srSezon"></select></label><label class="pole"><span>Jakość</span><select id="srJakosc"><option value="">Wszystkie</option><option>4K</option><option>1080p</option><option>720p</option><option>SD</option></select></label><label class="pole"><span>Język</span><select id="srJezyk"></select></label><label class="pole"><span>Dodaj do</span><select id="srTag"></select></label><button type="button" id="srOdswiez">Szukaj ponownie</button></div>
+<small id="srStan" role="status"></small></div></section>
+<div id="srWyniki"></div></div></div>

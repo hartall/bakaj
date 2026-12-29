@@ -1,0 +1,14 @@
+#tvStrip{position:absolute;top:116px;left:74px;right:74px;display:flex;align-items:center;gap:28px;padding:7px 18px;font-size:22px;border:2px solid #ff922b;background:#081324;border-radius:16px}
+#tvStrip strong{color:#ffac52}#tvScan,#watchScan{margin-left:auto;background:#ff942d!important;color:#150d05!important;border-radius:12px;padding:10px 24px;font-weight:800;font-size:inherit}
+#tvStrip+#tvLzL{top:192px}
+#tvLzL .lzK{height:auto;min-height:300px;background:#091425ed}
+.exPoster .obraz{width:100%;height:250px;object-fit:cover;border-radius:12px}.exPoster button{width:100%;font-size:20px}
+.exArea,.fk .fkInne{border-top:1px solid #678099;margin-top:12px;padding-top:10px;display:block;min-width:0}
+.exArea{font-size:22px}.exBar,.exFoot{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:8px}
+.exBar>:first-child{flex:1 1 320px;min-width:0;width:auto!important;overflow-wrap:anywhere}
+.exBlue{background:#096bea!important;color:white!important;font-weight:800}
+.exDialog{max-width:85vw;max-height:80vh;overflow:auto}.exDialog button{display:block;width:100%;margin:10px 0}
+#tvLz .lzK button,.exDialog button{padding:9px 14px;font-size:21px;border-radius:10px}
+#tvLz button:focus,.exDialog button:focus{outline:4px solid white!important;outline-offset:3px;box-shadow:0 0 18px var(--c-fokus)!important}
+.tv.pion #tvStrip{position:static;flex-wrap:wrap;gap:10px}.tv.pion #tvStrip+#tvLzL{top:auto}
+.tv.pion .exBar>*{flex-basis:100%}.exBox small[hidden]{display:none!important}

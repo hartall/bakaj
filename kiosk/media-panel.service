@@ -1,0 +1,10 @@
+[Unit]
+Description=BAKAJ (https://ADRES:8090)
+
+[Service]
+ExecStart=/usr/bin/python3 %h/media-server/qbittorrent/panel.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=default.target

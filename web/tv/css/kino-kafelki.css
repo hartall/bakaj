@@ -1,0 +1,16 @@
+/* ---------- Szukaj filmow: 4 kafelki ---------- */
+#tvSzuk{position:absolute;inset:0;text-align:center}#tvSzuk h1{display:flex;align-items:center;justify-content:center;gap:52px;height:96px;margin:14px 0 0;font-size:84px;font-weight:700;line-height:1;letter-spacing:-1px}
+#tvSzuk h1 span{padding-bottom:6px;background:linear-gradient(180deg,#fff 40%,#bccbff);-webkit-background-clip:text;background-clip:text;color:transparent}
+#tvSzuk h1 svg{width:104px;height:96px;fill:none;stroke:url(#kwgL);stroke-width:9;stroke-linecap:round;filter:drop-shadow(0 0 12px rgba(80,140,255,.75))}
+.tv #tvSzuk h3{margin:14px 0 0;padding:0;border:0;font-size:33px;font-weight:400;line-height:44px;color:var(--c-tekst2)}
+#tvKw{position:absolute;left:74px;top:202px;width:1772px;display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+#tvKw button{position:relative;box-sizing:border-box;height:484px;display:flex;flex-direction:column;align-items:center;padding:34px 30px 0;border:4px solid transparent;border-radius:38px;color:#fff;white-space:normal;overflow:visible;text-align:center}
+#tvKw .nb{background:radial-gradient(95% 78% at 0 0,rgba(0,150,240,.95),rgba(4,82,170,.75) 38%,transparent 76%) padding-box,radial-gradient(85% 55% at 100% 100%,rgba(112,34,214,.85),transparent 72%) padding-box,linear-gradient(#030B26,#030B26) padding-box,linear-gradient(135deg,#12C4FF,#8FD4FF 30%,#4C8DEB 58%,#C9A2FF) border-box;box-shadow:0 0 20px rgba(24,150,255,.5)}
+#tvKw .fi{background:radial-gradient(95% 78% at 0 0,rgba(146,32,244,.95),rgba(84,20,170,.75) 38%,transparent 76%) padding-box,radial-gradient(85% 55% at 100% 100%,rgba(92,36,214,.85),transparent 72%) padding-box,linear-gradient(#080622,#080622) padding-box,linear-gradient(135deg,#B04BFF,#E3B8FF 30%,#7F63E6 58%,#D39BFF) border-box;box-shadow:0 0 20px rgba(150,60,255,.5)}
+#tvKw .ik{flex:none;width:146px;height:138px;overflow:visible;fill:none;stroke:url(#kwgN);stroke-width:7;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 9px rgba(60,160,255,.9))}#tvKw .fi .ik{stroke:url(#kwgF);filter:drop-shadow(0 0 9px rgba(180,80,255,.9))}
+#tvKw .ik .pe{fill:#EAF2FF;stroke:none}
+#tvKw b{display:grid;place-items:center;height:112px;margin:12px 0 8px;font-size:45px;font-weight:700;line-height:49px;text-wrap:balance}#tvKw span{position:relative;z-index:1;font-size:27px;font-weight:400;line-height:35px;color:#E2E8F8;text-wrap:balance}
+#tvKw .fala{position:absolute;left:0;bottom:0;width:100%;height:112px;border-radius:0 0 33px 33px;overflow:hidden}
+#tvKw button:focus{outline:5px solid #fff;outline-offset:5px;transform:scale(1.025);z-index:1}#tvKw .nb:focus{box-shadow:0 0 18px #63C8FF,0 0 56px rgba(24,150,255,.95)}#tvKw .fi:focus{box-shadow:0 0 18px #C98BFF,0 0 56px rgba(150,60,255,.95)}
+.tv #tvKw button{transition:transform .15s,box-shadow .15s,outline-color .15s}
+#tvKw [data-kw=kina] span{max-width:240px}

@@ -1,0 +1,38 @@
+/* Jellyfin: ekran filmu, odtwarzacz i listy wyboru. */
+.tv :is(#jfFilm,#jfGra){zoom:1;position:fixed;inset:0;margin:0;width:100%!important;height:100%;max-width:none!important;max-height:none!important;border:0;border-radius:0;box-sizing:border-box}
+.tv #jfFilm{padding:64px 90px 80px;background:var(--c-tlo);overflow-y:auto;font-size:22px}
+.jfTlo{position:fixed;inset:0;background-size:cover;background-position:center 20%;opacity:.34;pointer-events:none;mask-image:linear-gradient(#000 55%,transparent)}
+.jfUkl{position:relative;display:grid;grid-template-columns:380px minmax(0,1fr);gap:52px;align-items:start}
+.jfUkl>.obraz{display:grid;place-items:center;width:380px;aspect-ratio:2/3;border-radius:20px;object-fit:cover;background:var(--c-puste);box-shadow:0 18px 50px #000a}
+.tv #jfFilm h2{font-size:56px;line-height:1.1;margin:0 0 8px}.tv #jfFilm h3{font-size:30px;margin:44px 0 16px}
+.tv #jfFilm p{margin:8px 0;font-size:23px!important;line-height:1.45}.jfPod{color:var(--c-tekst2)}
+.jfMeta{display:flex;flex-wrap:wrap;gap:8px 26px;margin:14px 0;font-size:24px;font-weight:600}.jfMeta .jfWiek{border:2px solid var(--c-ramka);border-radius:8px;padding:0 10px}
+#jfGra.mpv .jfGora,#jfGra.mpv .jfDol{display:none}.jfHaslo{font-style:italic;color:var(--c-akcent)}
+.jfRzad{display:flex;flex-wrap:wrap;gap:12px;margin:24px 0}.tv #jfFilm .jfRzad button{display:inline-flex;align-items:center;gap:10px;min-height:64px;padding:12px 20px;font-size:23px}.tv .jfB .i,.tv .jfB.glowny .i{width:30px!important;height:30px!important;flex:none;margin:0}
+.jfB[aria-pressed=true] .i{fill:currentColor;color:#ff5fa8}.jfB.jfOk[aria-pressed=true] .i{fill:none;color:var(--zielen)}
+.jfDane{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 28px;margin:22px 0;font-size:22px;align-items:center}.jfDane dt{color:var(--c-tekst2)}.jfDane dd{margin:0;overflow-wrap:anywhere}
+.tv #jfFilm .jfDane button{min-height:52px;padding:8px 22px;font-size:22px;text-align:left}
+.jfPas{height:8px;border-radius:4px;background:#fff3;overflow:hidden;max-width:620px}.jfPas i{display:block;height:100%;background:var(--c-akcent)}
+.jfLudzie{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:22px;position:relative}.jfLudzie div{text-align:center;font-size:19px;line-height:1.25}.jfLudzie .obraz{display:grid;place-items:center;width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:var(--c-puste);margin-bottom:10px}.jfLudzie small{display:block;color:var(--c-tekst2);font-size:17px!important}
+.jfPodobne{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:26px;position:relative;padding:8px}
+.jfOdc{position:relative;display:grid;gap:14px}.tv #jfFilm .jfOdc button{display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px;align-items:center;text-align:left;padding:12px;font-size:23px}.jfOdc .obraz{display:grid;place-items:center;width:230px;aspect-ratio:16/9;border-radius:12px;object-fit:cover;background:var(--c-puste)}.jfOdc small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;color:var(--c-tekst2);margin-top:6px}.jfOdc .jfPas{margin-top:10px}
+.jfKod{font-size:110px;font-weight:800;letter-spacing:.18em;margin:30px 0;color:var(--c-akcent)}
+.tv #jfMenu{width:auto;min-width:520px;max-height:84%;overflow-y:auto}#jfMenu .jfLista{display:grid;gap:10px}.tv #jfMenu button{display:flex;justify-content:space-between;align-items:center;gap:26px;text-align:left}#jfMenu .i{width:26px;height:26px}
+/* odtwarzacz */
+.tv #jfGra{padding:0;background:#000;overflow:hidden;color:#fff}.tv #jfGra::backdrop{background:#000}
+#jfGra video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}#jfGra.wyp video{object-fit:cover}#jfGra.roz video{object-fit:fill}
+#jfGra:not(.osd){cursor:none}
+.jfNap{position:absolute;left:8%;right:8%;bottom:70px;text-align:center;font-size:46px;line-height:1.3;font-weight:600;white-space:pre-line;text-shadow:0 0 6px #000,0 2px 4px #000,0 0 14px #000;pointer-events:none}.osd .jfNap{bottom:290px}
+.jfGora,.jfDol{position:absolute;left:0;right:0;padding:44px 70px;transition:opacity .2s;box-sizing:border-box}
+.jfGora{top:0;display:flex;align-items:center;gap:26px;background:linear-gradient(#000c,transparent)}.jfGora b{font-size:36px}.jfGora small{display:block;font-size:22px!important;color:#ddd}.jfGora time{margin-left:auto;font-size:32px}
+.jfDol{bottom:0;background:linear-gradient(transparent,#000d 45%)}
+#jfGra:not(.osd) :is(.jfGora,.jfDol){opacity:0;pointer-events:none}
+.jfCzas{display:flex;justify-content:space-between;font-size:24px;margin-top:12px}
+.jfSuwak{position:relative;height:14px;border-radius:7px;background:#fff4;cursor:pointer;outline:none}.jfSuwak:after{content:"";position:absolute;inset:-18px 0}.jfSuwak i,.jfSuwak u{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:#fff4}.jfSuwak i{background:var(--c-akcent)}.jfSuwak i:after{content:"";position:absolute;right:-13px;top:-6px;width:26px;height:26px;border-radius:50%;background:#fff}
+.jfSuwak:focus{box-shadow:0 0 0 4px var(--c-fokus)}
+.jfGuz{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:22px}.tv #jfGra button{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-width:72px;min-height:68px;padding:10px 18px;font-size:21px;background:#0008!important;border:1px solid #fff4!important}.tv #jfGra button:focus{background:#fff!important;color:#111!important}#jfGra button:focus .i{color:#111}#jfGra button .i{width:34px;height:34px;flex:none}
+.tv #jfGra button:focus[aria-pressed=true] .i{color:#d6156c}.jfSp{flex:1 1 0}
+.jfCzek{position:absolute;left:50%;top:50%;width:90px;height:90px;margin:-45px;border:8px solid #fff3;border-top-color:#fff;border-radius:50%;animation:jfOb 1s linear infinite}.jfCzek[hidden]{display:none}@keyframes jfOb{to{transform:rotate(1turn)}}
+.jfBlad{position:absolute;left:15%;right:15%;top:38%;text-align:center;font-size:30px}.jfBlad:empty{display:none}
+.tv.pion :is(#jfFilm){padding:26px 24px 60px}.tv.pion .jfUkl{grid-template-columns:1fr;gap:22px}.tv.pion .jfUkl>.obraz{width:300px;margin:auto}.tv.pion #jfFilm h2{font-size:42px}.tv.pion .jfLudzie{grid-template-columns:repeat(4,minmax(0,1fr))}.tv.pion .jfPodobne{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tv.pion .jfKod{font-size:84px}.tv.pion #jfMenu{min-width:0}.tv.pion :is(.jfGora,.jfDol){padding:24px}.tv.pion .jfNap{font-size:32px;bottom:26%}.tv.pion .jfSp{display:none}.tv.pion .jfGora time{display:none}

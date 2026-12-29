@@ -1,0 +1,26 @@
+.tv #tvLzG,.tv #tvLzP{display:none!important}
+.tv #tvLz #tvStrip{top:4px;left:74px;right:74px;min-height:70px;gap:22px;box-sizing:border-box}
+.tv #tvLz #tvStrip #tvScan{min-height:54px;font-size:26px;white-space:nowrap;flex-shrink:0}
+.tv #tvLz #tvStrip #tvScan:focus-visible,.tv #tvLz .tvWishActions button:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:0 0 0 7px #ff942d}
+.tv #tvLz #tvStrip+#tvLzL{top:92px}
+.tv #tvLzL .tvWishCard{display:grid;grid-template-columns:144px minmax(0,1fr);align-items:center;min-height:0;height:auto;gap:26px;padding:18px 24px;margin-bottom:16px;border:2px solid #4d607d;border-radius:20px;background:#091425}
+.tv #tvLzL .tvWishCard:focus-within,.tv #tvLzL .tvWishCard:focus{border-color:#ff942d;outline:none}
+.tv .tvWishPoster{width:100%;aspect-ratio:2/3;align-self:center;overflow:hidden;border-radius:12px;background:#152238}
+.tv .tvWishPoster .obraz{width:100%;height:100%;object-fit:cover;display:block}
+.tv .tvWishMain{min-width:0;display:grid;gap:12px}
+.tv .tvWishMain h3{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:0;color:#fff;font-size:38px;line-height:1.15;font-weight:700}
+.tv .tvWishMain h3 small{font-size:.68em;font-weight:400;color:#b5c3d6}
+.tv .tvWishEx{display:grid;gap:12px;min-width:0;border:0;padding:0;margin:0;background:transparent}
+.tv .tvWishStatus{font-size:25px;line-height:1.2;color:#b8c5d6}
+.tv .tvWishStatus.good{color:#77e6bf}.tv .tvWishStatus.possible{color:#ffb85b}
+.tv .tvWishActions{display:grid;grid-template-columns:minmax(0,1fr) 250px;gap:18px;align-items:stretch}
+.tv .tvWishActions button{min-width:0;min-height:62px;border:2px solid #879ab5;border-radius:12px;background:#12243c;color:white;font-size:25px;font-weight:600;white-space:normal;overflow-wrap:anywhere;padding:8px 18px}
+.tv .tvWishActions .exBlue{background:#0866df;border-color:#0866df;display:flex;justify-content:center;align-items:center;gap:12px}
+.tv.pion #tvLz #tvStrip{position:static;gap:8px;padding:12px;margin-bottom:8px;font-size:20px}
+.tv.pion #tvLz #tvStrip #tvScan{font-size:22px;min-height:48px}
+.tv.pion #tvLz #tvStrip+#tvLzL{top:auto}
+.tv.pion #tvLzL .tvWishCard{grid-template-columns:116px minmax(0,1fr);gap:14px;padding:12px;align-items:start}
+.tv.pion .tvWishMain h3{font-size:30px;gap:6px}
+.tv.pion .tvWishStatus{font-size:21px}
+.tv.pion .tvWishActions{grid-template-columns:1fr;gap:10px}
+.tv.pion .tvWishActions button{min-height:48px;font-size:21px;padding:8px}

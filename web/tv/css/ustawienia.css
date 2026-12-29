@@ -1,0 +1,17 @@
+/* Settings: single server overview above real tabs. */
+#tvSetup .setupGrid{display:block}
+#tvSetup .setupHero{margin-bottom:20px}
+.setupHeroGrid{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:24px}
+.setupHeroGrid>div{min-width:0}
+.setupHeroGrid h3{margin:0 0 12px;color:#ddd;font-size:22px}
+.setupHeroGrid .setupDiskTop{font-size:20px}
+.setupTabs{display:flex;gap:12px;margin:16px 0}
+.setupTab{flex:1;background:var(--c-maly);color:#fff;border:1px solid var(--c-ramka);border-radius:12px;font-size:23px;font-weight:700;padding:14px}
+.setupTab[aria-selected=true]{border:2px solid var(--c-akcent);background:var(--g-wybrany)}
+.setupTab:focus{outline:4px solid white;outline-offset:3px}
+.setupPane{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.setupPane[hidden]{display:none!important}
+.setupPane .setupCard{min-width:0}
+.setupWallpaper{display:flex;flex-wrap:wrap;gap:12px}
+.setupWallpaper button{flex:1}
+.setupHelp{font-size:18px;color:#c5b5c8;margin:9px 0}

@@ -1,0 +1,12 @@
+/* ---------- profile z Jellyfina: przycisk w menu, okno wyboru, PIN i ekran profilu ograniczonego ---------- */
+.prObraz{position:relative;display:grid;place-items:center;flex:none;overflow:hidden;width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,#9333ea,#db2777);color:#fff;font-weight:700;font-size:22px}
+.prObraz img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.prObraz .i{width:28px;height:28px;padding:0;color:#fff!important}
+html.tv:not(.pion)[data-layout=neon] #tvMenu{padding-bottom:116px}html.tv:not(.pion)[data-layout=neon] #tvMenu #tvProfilB{margin-top:auto;padding:0 16px;gap:22px}
+#tvProfil{width:max-content;min-width:860px;max-width:1500px;padding:48px 60px;text-align:center}#tvProfil h2{margin:0 0 10px;font-size:44px}#tvProfil p{min-height:32px;margin:10px 0;font-size:24px;color:var(--c-tekst2)}#tvProfil .rzad{justify-content:center;margin-top:14px}
+.prLista{display:flex;flex-wrap:wrap;justify-content:center;gap:32px;margin:34px 0 10px}
+#tv #tvProfil .prKarta{display:flex;flex-direction:column;align-items:center;gap:8px;width:270px;height:auto;padding:30px 16px 24px;border:1px solid rgba(255,255,255,.12);border-radius:26px;background:#191326;color:#fff}
+.prKarta .prObraz{width:150px;height:150px;margin-bottom:12px;font-size:66px}.prKarta b{font-size:30px}.prKarta small{font-size:21px;color:#a7a3ba}#tv #tvProfil .prKarta[aria-current]{border-color:rgba(244,114,182,.6)}.prKarta[aria-current] small{color:#f472b6}
+#tv #tvProfil button:focus{outline:4px solid #00e5ff;outline-offset:4px}
+.prKropki{display:flex;justify-content:center;gap:26px;margin:20px 0 30px}.prKropki i{width:26px;height:26px;border:3px solid #a7a3ba;border-radius:50%}.prKropki i.jest{border-color:#f472b6;background:#f472b6}
+.prKlawisze{display:grid;grid-template-columns:repeat(3,140px);justify-content:center;gap:16px}#tv #tvProfil .prKlawisze button{height:88px;padding:0;border:1px solid rgba(255,255,255,.12);border-radius:20px;background:#231c33;color:#fff;font-size:36px;font-weight:600}#tv #tvProfil .prKlawisze .prMaly{font-size:24px}
+html.dziecko :is(#tvMenu button:not([data-tv=m-biblioteka],#tvProfilB),#neStan,#tvTryb [data-tryb]){display:none!important}

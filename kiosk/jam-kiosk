@@ -1,0 +1,28 @@
+#!/bin/bash
+# JAM na pelnym ekranie telewizora. Wlacza go usluga jam-kiosk (systemctl --user).
+export XDG_RUNTIME_DIR=${XDG_RUNTIME_DIR:-/run/user/$(id -u)}
+export WAYLAND_DISPLAY=${WAYLAND_DISPLAY:-wayland-0}
+CERT=$HOME/.config/media-panel/tls8090/panel.crt
+URL=https://127.0.0.1:8090/
+SKALA=2.5
+
+# pulpit i panel wstaja po starcie w roznej kolejnosci
+until [ -S "$XDG_RUNTIME_DIR/$WAYLAND_DISPLAY" ]; do sleep 2; done
+until curl -s -o /dev/null --cacert "$CERT" --insecure --max-time 5 "$URL"; do sleep 2; done
+
+# wyjatek tylko dla klucza z certyfikatu JAM; inne strony sa sprawdzane normalnie
+KLUCZ=$(openssl x509 -in "$CERT" -pubkey -noout | openssl pkey -pubin -outform der | openssl dgst -sha256 -binary | base64)
+[ -n "$KLUCZ" ] || exit 1
+
+# osobny profil: bez tlumacza i bez pytania o zapisanie hasla
+P=$HOME/.local/share/jam-kiosk/Default
+if [ ! -e "$P/Preferences" ]; then
+  mkdir -p "$P"; chmod 700 "$HOME/.local/share/jam-kiosk"
+  echo '{"translate":{"enabled":false},"credentials_enable_service":false,"profile":{"password_manager_enabled":false},"intl":{"accept_languages":"pl,en"}}' > "$P/Preferences"
+fi
+
+export LANGUAGE=pl
+exec chromium --kiosk --ozone-platform=wayland --user-data-dir="$HOME/.local/share/jam-kiosk" \
+  --ignore-certificate-errors-spki-list="$KLUCZ" --force-device-scale-factor=$SKALA \
+  --password-store=basic --autoplay-policy=no-user-gesture-required --enable-spatial-navigation --no-first-run --noerrdialogs --disable-session-crashed-bubble --hide-crash-restore-bubble \
+  --disable-features=Translate,WebRtcPipeWireCamera --lang=pl "$URL"

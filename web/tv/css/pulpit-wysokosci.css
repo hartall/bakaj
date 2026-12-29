@@ -1,0 +1,6 @@
+html.tv:not(.pion) #tvPulpit .tvK:first-child{height:314px}
+html.tv:not(.pion) #tvTor{height:234px}
+html.tv:not(.pion) #tvTor .tvT{height:116px}
+html.tv:not(.pion) #tvTor .tvW{grid-template-columns:160px minmax(0,1fr) 316px 164px 190px;height:114px}
+html.tv:not(.pion) #tvTor .tvW .obraz{width:160px;height:102.5px;aspect-ratio:128/82;object-fit:cover}
+html.tv:not(.pion) #tvPulpit .tvK:last-child{margin-top:348px}

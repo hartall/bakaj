@@ -1,0 +1,29 @@
+/* ---------- Lista zyczen na komputerze: zakladki, filtry, kafle i karty filmow w kolorach Neon ---------- */
+#zyZak{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 14px;max-width:760px}
+#zyZak a{display:flex;align-items:center;gap:14px;padding:14px 18px;border:1px solid var(--linia);border-radius:14px;background:var(--karta);color:var(--slaby);text-decoration:none;transition:border-color .15s,background .15s,color .15s}
+#zyZak a:hover{border-color:var(--ramka);background:var(--pk-wiersz);color:var(--tekst)}#zyZak a[aria-current]{background:var(--pk-zazn);border-color:var(--pk-zazn-ramka);color:#fff;box-shadow:0 6px 24px rgba(147,51,234,.22)}
+#zyZak .i{width:26px;height:26px;flex:none}#zyZak a>span:nth-of-type(1){flex:1;min-width:0}#zyZak b{display:block;font-size:17px}#zyZak small{color:inherit;opacity:.8}
+#zyCofnij{display:flex;align-items:center;justify-content:space-between;gap:14px;margin:0 0 14px;padding:10px 16px;border:1px solid var(--pk-zazn-ramka);border-radius:12px;background:var(--pk-okno)}#zyCofnij[hidden]{display:none}#zyCofnij span{overflow-wrap:anywhere;min-width:0}
+#zyFiltry{gap:10px 18px;margin:0 0 12px}#zyFiltry .pole{margin:0}#zyFiltry select{width:auto}#zyFiltry small{color:var(--slaby)}
+.zyKafel{border:1px solid var(--linia);border-radius:12px;background:var(--karta);overflow:hidden}.zyKafel:hover{border-color:var(--pk-zazn-ramka)}.zyKafel .plakat{border:0;background:none;width:100%}.zyZn{display:flex;flex-wrap:wrap;gap:6px;padding:0 10px}.zyZn:empty{display:none}.zyKafel>button:last-child{margin:10px}
+html:not(.tv) .zyUsun{background:none;border-color:var(--ramka);color:var(--slaby)}html:not(.tv) .zyUsun:hover{border-color:#f87171;color:#fca5a5;background:rgba(248,113,113,.1)}
+#srZyczenie{margin:8px 0;gap:8px 16px}
+/* karty filmow i pasek skanu: style w web/legacy maja barwy wpisane na stale */
+html:not(.tv) #kiMoje .fk.filmRef{background:var(--karta);border:1px solid var(--linia);border-radius:16px;color:var(--tekst)}html:not(.tv) #kiMoje .fk.filmRef:hover{border-color:var(--ramka)}html:not(.tv) #kiMoje .fk.filmRef.nowy{border-color:var(--pk-zazn-ramka)}
+html:not(.tv) #kiMoje .filmRef .fkNazwa small{color:var(--bk)}html:not(.tv) #kiMoje .fk summary:hover{background:var(--pk-najazd)}html:not(.tv) #kiMoje .fkDzwonek .i{color:var(--pk-link)}
+html:not(.tv) #kiMoje .fkMenu{background:var(--pk-okno)}html:not(.tv) #kiMoje :is(.fkMenu>a,.fkMenu>button):hover{background:var(--pk-najazd)}
+html:not(.tv) #kiMoje .filmRef .fkZnak.mam{background:rgba(16,185,129,.16);border:1px solid rgba(52,211,153,.55);color:#a7f3d0}html:not(.tv) #kiMoje .filmRef .fkZnak.abo{background:var(--pk-znak);border:1px solid var(--pk-zazn-ramka);color:var(--pk-znak-tekst)}
+html:not(.tv) #kiMoje .filmRef .exBar :is(button,a,select){background:var(--pole);border:1px solid var(--ramka)!important;border-radius:10px;color:var(--tekst)}html:not(.tv) #kiMoje .filmRef .exBar :is(button,a):hover{background:var(--pk-guzik-na)}
+html:not(.tv) #kiMoje .filmRef .exBar .exBlue,html:not(.tv) #kiMoje #watchScan{background:var(--pk-glowny)!important;border:1px solid var(--pk-glowny-ramka)!important;color:#fff!important}html:not(.tv) #kiMoje :is(.exBar .exBlue,#watchScan):hover:enabled{background:var(--pk-glowny-na)!important}
+html:not(.tv) #kiMoje .filmRef :is(.exFoot,.exFoot small,.releaseStatus,.releaseStatus button){color:var(--slaby)}html:not(.tv) #kiMoje .filmRef .exFoot small{border-color:var(--ramka)}html:not(.tv) #kiMoje .filmRef .releaseStatus strong:after{background:var(--akcent)}html:not(.tv) #kiMoje .filmRef .releaseStatus mark{background:var(--fiolet);color:#0b0814}
+html:not(.tv) #kiMoje :is(#watchInfo,#ntTiming,#scanToggle:disabled){color:var(--slaby)}html:not(.tv) #kiMoje :is(#watchCount,#scanToggle:enabled){color:var(--pk-link)}html:not(.tv) #kiMoje .scanBrand:before{background:var(--akcent)}html:not(.tv) #kiMoje .watchTrack{background:var(--tor)}html:not(.tv) #kiMoje #watchFill{background:linear-gradient(90deg,#9333ea,#22d3ee)}
+@media(max-width:560px){#zyZak{gap:8px}#zyZak a{padding:10px;gap:8px;flex-wrap:wrap}#zyZak b{font-size:15px}}
+html:not(.tv) #kiMoje .filmRef .fkInne{border-color:var(--linia)}
+/* logo Ex-Torrenty zamiast nazwy */
+.exLogo{display:block;width:auto;height:24px;max-width:100%}html:not(.tv) #kiMoje .scanBrand:before,html:not(.tv) #kiMoje .filmRef .releaseStatus strong:after{display:none}
+/* mniejsze karty filmow: stale rozmiary zamiast rosnacych z szerokoscia okna */
+html:not(.tv) #kiMoje .filmRef .fkTresc{font-size:14px}html:not(.tv) #kiMoje .filmRef .fkNazwa button{font-size:20px}html:not(.tv) #kiMoje .filmRef .fkNazwa span{font-size:15px}html:not(.tv) #kiMoje .filmRef .fkNazwa small{font-size:14px}
+html:not(.tv) #kiMoje .filmRef .fkZnaki{margin-top:8px;gap:6px 8px}html:not(.tv) #kiMoje .filmRef .fkZnak{padding:3px 10px;font-size:12.5px;border-radius:7px}html:not(.tv) #kiMoje .filmRef .fkOpis{margin-top:8px;padding-top:8px;font-size:13px}
+html:not(.tv) #kiMoje .filmRef .fkInne{margin-top:8px;padding-top:8px}html:not(.tv) #kiMoje .filmRef .releaseStatus{padding:2px 0 8px}html:not(.tv) #kiMoje .filmRef .releaseStatus strong{font-size:15px}
+html:not(.tv) #kiMoje .filmRef .exBar{margin-top:0;gap:10px}html:not(.tv) #kiMoje .filmRef .exBar :is(button,a,select){min-height:38px;padding:6px 14px!important;font-size:14px!important}html:not(.tv) #kiMoje .filmRef .exFoot{margin-top:6px}html:not(.tv) #kiMoje .filmRef .exFoot :is(button,small){font-size:13px;min-height:0}
+@media(min-width:721px){html:not(.tv) #kiMoje .fk.filmRef{grid-template-columns:120px minmax(0,1fr);gap:20px;padding:14px 18px;margin-bottom:12px}}
