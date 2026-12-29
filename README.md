@@ -1,4 +1,5 @@
-# BAKAJ
+# BAKAJ 
+# an Automated Home Media Center, like Plex or Jellyfin but far better!
 
 Domowe centrum filmów na Raspberry Pi: telewizor obsługiwany pilotem, panel w przeglądarce, Jellyfin i qBittorrent. Instalator przygotowuje wszystko sam, a Ty odpowiadasz na kilka pytań.
 
